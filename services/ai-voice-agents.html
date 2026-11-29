@@ -521,6 +521,53 @@
       </div>
     </section>
 
+    <!-- SECTION: VOICE AGENT TELEPHONY STACK & LATENCY SCORECARD -->
+    <section class="voice-agent-telephony-box" style="background:var(--color-surface); border:1.5px solid var(--color-border); border-radius:12px; padding:1.75rem; margin:2.25rem 0; box-shadow:0 2px 10px rgba(15,23,42,0.03);">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; border-bottom:1px solid var(--color-border-subtle); padding-bottom:1.25rem; margin-bottom:1.25rem;">
+        <div>
+          <span style="display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:#eff6ff; color:#1d4ed8; padding:0.2rem 0.55rem; border-radius:4px; border:1px solid #bfdbfe; margin-bottom:0.4rem;">Conversational Telephony Stack</span>
+          <h2 style="font-size:1.3rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.25rem;">Voice Agent Architecture &amp; Latency Benchmarks</h2>
+          <div style="font-size:0.82rem; color:var(--color-text-muted);">
+            Engine: <strong>Vapi / Retell AI</strong> • Telephony: <strong>Twilio / Telnyx SIP Trunking</strong>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.75rem; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:10px; padding:0.75rem 1.25rem;">
+          <div style="width:52px; height:52px; border-radius:50%; background:#ecfdf5; border:3px solid #10b981; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#047857; font-weight:800; font-size:1.05rem; line-height:1;">
+            480ms
+          </div>
+          <div>
+            <div style="font-size:0.95rem; font-weight:700; color:var(--color-text-title);">Total Voice Latency</div>
+            <div style="font-size:0.75rem; color:#15803d; font-weight:600;">✓ Natural Human Conversational Flow</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Latency Pipeline Decomposition -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin-bottom:1.25rem;">
+        <div style="background:#f8fafc; border:1px solid var(--color-border); border-radius:8px; padding:1rem;">
+          <div style="font-size:0.75rem; color:var(--color-text-muted); text-transform:uppercase; font-weight:700;">1. Speech-to-Text</div>
+          <div style="font-size:1.15rem; font-weight:800; color:var(--color-text-title); margin:0.25rem 0;">110ms</div>
+          <div style="font-size:0.75rem; color:#0284c7; font-weight:600;">Deepgram Nova-2 (Urdu + English)</div>
+        </div>
+        <div style="background:#f8fafc; border:1px solid var(--color-border); border-radius:8px; padding:1rem;">
+          <div style="font-size:0.75rem; color:var(--color-text-muted); text-transform:uppercase; font-weight:700;">2. LLM Reasoning</div>
+          <div style="font-size:1.15rem; font-weight:800; color:var(--color-text-title); margin:0.25rem 0;">220ms</div>
+          <div style="font-size:0.75rem; color:#0284c7; font-weight:600;">Claude 3.5 Sonnet / Llama 3.3</div>
+        </div>
+        <div style="background:#f8fafc; border:1px solid var(--color-border); border-radius:8px; padding:1rem;">
+          <div style="font-size:0.75rem; color:var(--color-text-muted); text-transform:uppercase; font-weight:700;">3. Voice Synthesis</div>
+          <div style="font-size:1.15rem; font-weight:800; color:var(--color-text-title); margin:0.25rem 0;">150ms</div>
+          <div style="font-size:0.75rem; color:#0284c7; font-weight:600;">Cartesia Sonic / ElevenLabs Turbo</div>
+        </div>
+        <div style="background:#f8fafc; border:1px solid var(--color-border); border-radius:8px; padding:1rem;">
+          <div style="font-size:0.75rem; color:var(--color-text-muted); text-transform:uppercase; font-weight:700;">4. Human Warm Transfer</div>
+          <div style="font-size:1.15rem; font-weight:800; color:#15803d; margin:0.25rem 0;">Zero Disconnect</div>
+          <div style="font-size:0.75rem; color:#15803d; font-weight:600;">SIP live bridge to staff phone</div>
+        </div>
+      </div>
+    </section>
+
+
     <!-- SECTION: THREE TRANSPARENT PRICING TIERS -->
     <section>
       <div style="text-align:center; max-width:700px; margin:0 auto 1.5rem;">
