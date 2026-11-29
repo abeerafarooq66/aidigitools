@@ -136,18 +136,66 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Will my website go down while switching nameservers?",
+          "name": "Will my website go down while switching nameservers to Cloudflare?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. We pre-populate all DNS records before updating nameservers, ensuring 100% seamless zero-downtime propagation."
+            "text": "No. We audit and pre-populate your complete DNS zone file (A, AAAA, CNAME, MX, TXT) into Cloudflare before changing nameservers at your registrar, ensuring 100% uninterrupted uptime and zero dropped visitors."
           }
         },
         {
           "@type": "Question",
-          "name": "Does this protect against WordPress admin hacks?",
+          "name": "Why is Cloudflare Flexible SSL dangerous and how does Full Strict fix it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes! We configure specific WAF rules protecting `/wp-admin` and `/wp-login.php` with rate-limiting and challenge pages."
+            "text": "Flexible SSL only encrypts traffic between the browser and Cloudflare, leaving the connection between Cloudflare and your web server unencrypted in plain text—vulnerable to man-in-the-middle interception. We install authenticated Cloudflare Origin Certificates and enforce Full (Strict) SSL with TLS 1.3, guaranteeing end-to-end cryptographic security."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Cloudflare WAF protect WordPress or custom CMS admin panels?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We deploy custom Web Application Firewall (WAF) rule expressions that protect vulnerable endpoints (like `/wp-login.php`, `/wp-admin`, and XML-RPC). We enforce rate-limiting, managed bot challenges, and geographical or IP whitelisting to stop brute-force attacks before they reach your server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Origin IP cloaking and why is it essential?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If an attacker discovers your server's direct IP address, they can bypass Cloudflare's WAF entirely and attack your server directly. We audit DNS history, configure authenticated origin pull, and provide host firewall rules (UFW/iptables) so your server only accepts traffic originating from verified Cloudflare IP proxies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will Cloudflare edge caching speed up my website in Pakistan and worldwide?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. By serving cached static assets (images, CSS, JS, HTML) from Cloudflare's Anycast edge network (including local edge points in Karachi, Lahore, and regional hubs), your server TTFB (Time to First Byte) drops significantly, reducing server bandwidth consumption by up to 80%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Cloudflare stop scraper bots and malicious crawlers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We configure Cloudflare Bot Fight Mode and bespoke WAF expressions targeting known malicious user-agents, automated headless browser scripts, and rogue content scrapers, forcing suspicious visitors to pass non-intrusive cryptographic challenges (Turnstile) while letting verified search engines (Google, Bing) crawl freely."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to pay Cloudflare a monthly subscription after your setup?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. 95% of small and medium businesses get comprehensive protection on Cloudflare's robust Free plan. Our one-time hardening sprint configures advanced features natively available on the platform without requiring a $20/month Cloudflare Pro upgrade."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if legitimate customers get blocked by mistake?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We calibrate WAF sensitivity to avoid false positives. In the rare event a legitimate customer encounters a challenge, our security audit logs capture the exact Ray ID and firewall rule trigger, allowing us to fine-tune the rule expression instantly during your 30-day warranty window."
           }
         }
       ]
@@ -200,50 +248,145 @@
       color: var(--color-text-title);
       margin: 0 0 0.5rem;
     }
-    .pricing-cta-strip {
-      background: var(--bg-surface);
+
+    /* Three-Tier Transparent Pricing Cards */
+    .pricing-tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .tier-card {
+      background: var(--color-surface);
       border: 1.5px solid var(--color-border);
       border-radius: 12px;
-      padding: 1.5rem 1.75rem;
-      margin: 1.75rem 0;
+      padding: 1.75rem 1.5rem;
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      gap: 1.25rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .price-display {
-      font-size: 1.85rem;
+    .tier-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-primary);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .tier-card.popular {
+      border: 2px solid var(--brand-primary);
+      background: linear-gradient(180deg, rgba(3, 105, 161, 0.02) 0%, var(--color-surface) 100%);
+    }
+    .tier-tag {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .tier-title {
+      font-size: 1.2rem;
       font-weight: 800;
       color: var(--color-text-title);
+      margin: 0 0 0.35rem;
     }
-    .price-display span {
-      font-size: 0.88rem;
+    .tier-price {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--color-text-title);
+      margin: 0.5rem 0 0.25rem;
+    }
+    .tier-price span {
+      font-size: 0.85rem;
       font-weight: 500;
       color: var(--color-text-muted);
-      display: block;
-      margin-top: 0.15rem;
     }
-    .btn-main-order {
-      min-height: 48px;
+    .tier-desc {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+    .tier-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.5rem;
+      font-size: 0.86rem;
+      color: var(--color-text-body);
+      line-height: 1.6;
+    }
+    .tier-features li {
+      padding: 0.35rem 0 0.35rem 1.4rem;
+      position: relative;
+    }
+    .tier-features li svg {
+      position: absolute;
+      left: 0;
+      top: 0.45rem;
+      stroke: #047857;
+    }
+    .btn-tier {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--brand-primary);
-      color: #FFFFFF;
-      font-size: 1rem;
+      width: 100%;
+      min-height: 44px;
+      padding: 0.75rem 1.2rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      padding: 0.85rem 1.6rem;
       border-radius: 8px;
       text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
       transition: background 0.15s ease;
+      background: var(--bg-subtle);
+      color: var(--color-text-title);
+      border: 1px solid var(--color-border);
     }
-    .btn-main-order:hover {
+    .tier-card.popular .btn-tier {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      border: none;
+    }
+    .btn-tier:hover {
       background: #0284C7;
       color: #FFFFFF;
+    }
+
+    /* Security & Privacy Banner */
+    .security-guarantee-banner {
+      background: rgba(16, 185, 129, 0.05);
+      border: 1.5px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin: 2.5rem 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .security-pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+    .security-pillar svg {
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+    }
+    .security-pillar h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-text-title);
+      margin: 0 0 0.25rem;
+    }
+    .security-pillar p {
+      font-size: 0.82rem;
+      color: var(--color-text-body);
+      margin: 0;
+      line-height: 1.45;
     }
     
     /* Architectural Decision Card */
@@ -305,7 +448,7 @@
       outline: 2px solid var(--brand-primary);
       outline-offset: 2px;
     }
-    .btn-main-order:active {
+    .btn-tier:active {
       transform: scale(0.98);
     }
     .pill-badge {
@@ -314,7 +457,6 @@
     .pill-badge:hover {
       border-color: var(--brand-primary);
     }
-    
   </style>
 </head>
 
@@ -341,7 +483,7 @@
         <a href="../deals.html">Deals</a>
         <a href="../blog.html">Blog</a>
         <a href="../contact.html">Contact</a>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20Cloudflare%20WAF%2C%20DDoS%20Protection%20%26%20Speed%20Hardening." 
+        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20Cloudflare%20Security%20Hardening." 
            target="_blank" rel="noopener noreferrer" class="nav-cta" style="text-decoration:none;">
           <span>WhatsApp Concierge</span>
         </a>
@@ -353,112 +495,173 @@
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
       <a href="../index.html">Home</a> &gt; 
       <a href="../services.html">Services &amp; Packages</a> &gt; 
-      <a href="../services.html#cloud">Cloud Infrastructure & Security</a> &gt; 
-      <span aria-current="page">Cloudflare WAF, DDoS Protection & Speed Hardening</span>
+      <a href="../services.html#cloud">Cloud, Security &amp; Email</a> &gt; 
+      <span aria-current="page">Cloudflare WAF, DDoS Protection &amp; Speed Hardening</span>
     </nav>
 
     <section class="service-detail-hero">
       <div style="font-size:0.8rem; font-weight:700; color:var(--brand-primary); text-transform:uppercase; letter-spacing:0.04em;">
-        Cloud Infrastructure & Security • 24 Hours SLA
+        Cloud, Security &amp; Email • 24–48 Hours SLA
       </div>
-      <h1 class="service-detail-title">Cloudflare WAF, DDoS Defense & Speed Hardening</h1>
+      <h1 class="service-detail-title">Cloudflare WAF, DDoS Protection &amp; Speed Hardening in Pakistan</h1>
 
       <article class="direct-answer-card" aria-labelledby="answer-header" itemscope itemtype="https://schema.org/Answer">
-        <h2 id="answer-header">How much does Cloudflare security hardening cost and what protection does it provide?</h2>
+        <h2 id="answer-header">How does Cloudflare security hardening protect your website from attacks and speed it up?</h2>
         <p class="quick-answer" itemprop="text" style="margin:0; line-height:1.6; color:var(--color-text-body);">
-          Cloudflare Security Hardening from AIDigiTools costs <strong>Rs. 3,500 PKR ($25 USD) one-time</strong>. We implement enterprise-grade firewall protection: Cloudflare WAF custom rules, DDoS attack mitigation, Bot Fight Mode, Strict SSL/TLS encryption, and edge caching rules to prevent server crashes, stop scrapers, and accelerate website load speeds by 2x–5x.
+          Cloudflare hardening from AIDigiTools starts from a flat <strong>Rs. 3,500 PKR ($12 USD)</strong> one-time setup. We configure custom Web Application Firewall (WAF) rules, shield your origin IP, install Full (Strict) SSL encryption, block malicious scrapers and DDoS attacks at the edge, and optimize cache rules to drop page loading times by up to <strong>70% with zero downtime</strong>.
         </p>
       </article>
 
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.25rem;">
-        
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">ENTERPRISE WAF RULES</span>
-  
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">FULL (STRICT) SSL ENCRYPTION</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">CUSTOM WAF BRUTE-FORCE SHIELD</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">ORIGIN IP CLOAKING</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">SUB-100MS EDGE TTFB BOOST</span>
+      </div>
+    </section>
 
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">A+ SSL ENCRYPTION GRADE</span>
-  
-
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">BOT FIGHT SCRAPER SHIELD</span>
-  
-
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">ZERO DOWNTIME GUARANTEE</span>
-  
+    <!-- SECTION: THREE TRANSPARENT PRICING TIERS -->
+    <section>
+      <div style="text-align:center; max-width:700px; margin:0 auto 1.5rem;">
+        <h2 style="font-size:1.6rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Cloudflare Hardening Engineering Tiers</h2>
+        <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Transparent one-time setup sprints with zero monthly agency retainer. Settle locally in PKR or globally via Wise/Stripe.</p>
       </div>
 
-      <div class="pricing-cta-strip">
-        <div>
-          <div class="price-display">Rs. 3,500 PKR <span>~$25.00 USD (One-Time)</span></div>
-          <div style="font-size:0.82rem; color:var(--color-text-muted); margin-top:0.25rem;">EasyPaisa, JazzCash, SadaPay, Bank IBFT, Wise &amp; USDT accepted</div>
+      <div class="pricing-tiers-grid">
+        <!-- Tier 1 -->
+        <div class="tier-card">
+          <div>
+            <div class="tier-title">Essential Edge Shield</div>
+            <div class="tier-desc">Ideal for blogs, landing pages, and portfolio sites needing SSL Full Strict and baseline DDoS defense.</div>
+            <div class="tier-price">Rs. 3,500 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:1rem;">~$12 USD • 24 Hours Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Zero-Downtime Nameserver Migration</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Full (Strict) SSL / TLS 1.3 Encryption</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Automatic HTTPS Rewrites &amp; HSTS Shield</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Bot Fight Mode &amp; Spam Protection</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Brotli Compression &amp; Speed Minification</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 14-Day Post-Delivery Warranty</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Essential%20Edge%20Shield%20(Rs.%203%2C500%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Order Essential Shield →
+          </a>
         </div>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20Cloudflare%20WAF%2C%20DDoS%20Protection%20%26%20Speed%20Hardening%20(Rs.%203%2C500%20PKR).%20Please%20guide%20me." 
-           target="_blank" rel="noopener noreferrer" class="btn-main-order">
-          <span>Order via WhatsApp (+92 332 6861112) →</span>
-        </a>
+
+        <!-- Tier 2 -->
+        <div class="tier-card popular">
+          <div class="tier-tag">MOST POPULAR</div>
+          <div>
+            <div class="tier-title">Professional WAF Suite</div>
+            <div class="tier-desc">Full application firewall protection for WordPress, WooCommerce, and custom web apps against hackers.</div>
+            <div class="tier-price">Rs. 7,500 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--brand-primary); font-weight:600; margin-bottom:1rem;">~$27 USD • 24–48 Hours Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Everything in Essential Edge Shield</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Custom WAF Rules (/wp-login &amp; /admin Rate Limit)</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Origin IP Cloaking &amp; Subdomain Clean-Up</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Advanced Page Rules &amp; Cache Everything Caching</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Early Hints (103) &amp; HTTP/3 (QUIC) Activation</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 30-Day Threat Monitoring Support</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Professional%20WAF%20Suite%20(Rs.%207%2C500%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Order Professional WAF →
+          </a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="tier-card">
+          <div>
+            <div class="tier-title">Enterprise Zero-Trust</div>
+            <div class="tier-desc">Complete Zero-Trust tunnel architecture, authenticated origin pull, and Cloudflare Access SSO for dev teams.</div>
+            <div class="tier-price">Rs. 15,000 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:1rem;">~$55 USD • 2-3 Days Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Everything in Professional WAF Suite</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Cloudflare Tunnel (cloudflared) Zero Open Ports</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Cloudflare Access (SSO / OTP Login for Admin)</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Authenticated Origin Pull (mTLS Certificate)</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Host UFW / Iptables Firewall Configuration</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 60-Day Priority Security SLA</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Enterprise%20Zero-Trust%20Security%20(Rs.%2015%2C000%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Deploy Zero-Trust Armor →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: TRIPLE SECURITY & PRIVACY GUARANTEE -->
+    <section class="security-guarantee-banner" aria-label="Security and Privacy Guarantee">
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div>
+          <h4>100% Zero-Downtime Guarantee</h4>
+          <p>We pre-populate all DNS records before switching nameservers. Your website, email, and subdomains experience zero minutes of downtime.</p>
+        </div>
+      </div>
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8l-8 8"/><path d="M8 8l8 8"/></svg>
+        <div>
+          <h4>Origin IP Cloaking Guarantee</h4>
+          <p>We eliminate direct origin IP leaks from MX, mail records, and headers, ensuring attackers cannot bypass Cloudflare's edge firewall.</p>
+        </div>
+      </div>
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <div>
+          <h4>Sub-100ms Global Edge Speed</h4>
+          <p>We tune Cloudflare edge cache rules, HTTP/3, and Brotli compression, dramatically reducing server load and accelerating PageSpeed scores.</p>
+        </div>
       </div>
     </section>
 
     <!-- SECTION: ARCHITECTURAL DECISION MATRIX -->
     <section class="decision-matrix-card">
       <div class="matrix-eyebrow">ARCHITECTURAL SELECTION MATRIX</div>
-      <h2>Web Security Architecture Decision Matrix: Cloudflare Edge vs Server-Level Firewalls</h2>
-      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Standardized evaluation criteria based on production reliability, compliance, and total cost of ownership.</p>
+      <h2>Web Application Security Architecture: Hardened Cloudflare vs Sucuri vs Wordfence</h2>
+      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Standardized comparison of attack blocking location, server CPU impact, and recurring SaaS cost.</p>
       
       <div class="table-container">
         <table class="decision-table">
           <thead>
             <tr>
-              
-    <th style="width:28%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Security Layer</th>
-  
-    <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">DDoS Protection Scale</th>
-  
-    <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Server Overhead</th>
-  
-    <th style="width:26%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Setup Complexity</th>
-  
+              <th style="width:28%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Security Solution</th>
+              <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Blocking Layer</th>
+              <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Server Resource Impact</th>
+              <th style="width:26%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Pricing Structure</th>
             </tr>
           </thead>
           <tbody>
-            
-    <tr style="background:rgba(3, 105, 161, 0.03);">
-      <td style="font-weight:700; color:var(--brand-primary); font-size:0.9rem;">
-        <span class="badge-recommended" style="display:inline-block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:#ECFDF5; color:#047857; padding:0.18rem 0.45rem; border-radius:4px; margin-right:0.35rem; border:1px solid #A7F3D0;">Recommended</span>Cloudflare Edge Reverse Proxy
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">Multi-terabit global absorption at edge</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">Zero server load (attacks dropped before reaching origin)</td>
-      <td style="font-size:0.88rem; font-weight:600; color:#047857;">Fast: 24-hour non-invasive DNS cutover</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        AWS WAF / Shield
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">High enterprise-grade mitigation</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">Tied to AWS cloud resources and billing</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Complex: Requires dedicated DevOps engineers & high monthly fees</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        Server-Level Firewall (Fail2ban/UFW)
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">Low (Server crashes when network bandwidth saturates)</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">High CPU usage analyzing malicious attack packets</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Manual command-line Linux server configuration</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        WordPress Security Plugins (Wordfence)
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">Low (Plugin only activates after server processes request)</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">High PHP & MySQL resource drain</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Vulnerable to memory exhaustion during distributed HTTP floods</td>
-    </tr>
-  
+            <tr style="background:rgba(3, 105, 161, 0.03);">
+              <td style="font-weight:700; color:var(--brand-primary); font-size:0.9rem;">
+                <span class="badge-recommended" style="display:inline-block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:#ECFDF5; color:#047857; padding:0.18rem 0.45rem; border-radius:4px; margin-right:0.35rem; border:1px solid #A7F3D0;">Recommended</span>Hardened Cloudflare (AIDigiTools)
+              </td>
+              <td style="font-size:0.88rem; color:#047857; font-weight:600;">Global Anycast Edge (Before hitting server)</td>
+              <td style="font-size:0.85rem; color:#047857; font-weight:600;">Zero CPU/RAM load on origin host</td>
+              <td style="font-size:0.88rem; font-weight:600; color:#047857;">One-time Rs. 3,500 ($0/mo recurring)</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">Wordfence Security (Plugin)</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">PHP Application Layer (Runs on your server)</td>
+              <td style="font-size:0.85rem; color:#DC2626; font-weight:600;">Heavy (Crashes CPU during traffic attacks)</td>
+              <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">$119–$490/year recurring subscription</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">Sucuri Cloud Proxy</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">Regional Cloud Proxy</td>
+              <td style="font-size:0.85rem; color:var(--color-text-muted);">Moderate (Adds 150ms–250ms latency)</td>
+              <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">$120–$300/year recurring subscription</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">Default Unconfigured Cloudflare</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">Basic DNS Edge (Origin IP frequently exposed)</td>
+              <td style="font-size:0.85rem; color:var(--color-text-muted);">Low (Bypass attacks hit origin directly)</td>
+              <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Free but vulnerable to trivial IP bypass</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -469,120 +672,86 @@
       <div class="details-box">
         <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
         <ul style="list-style:none; padding:0; margin:0;">
-          
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Full DNS migration with zero website or email downtime
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Custom WAF firewall rules blocking suspicious countries, crawlers, and SQL injections
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Strict SSL/TLS encryption, Automatic HTTPS rewrites, and HSTS policy
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Edge Cache rules optimizing Core Web Vitals (LCP & TTFB)
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Security audit report detailing blocked threats and optimization scores
-    </li>
-  
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Full DNS zone audit, cleaning orphaned records, and proxying all web endpoints
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Configuration of Cloudflare Origin Certificates and Full (Strict) SSL with HSTS
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Custom WAF rule expressions preventing SQL injection, XSS, and login brute-forcing
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Edge caching optimization (Cache Everything, Tiered Cache, Brotli, Early Hints)
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Origin server IP cloaking audit and post-hardening penetration verification report
+          </li>
         </ul>
       </div>
 
       <div class="details-box">
         <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Execution &amp; Handover Process</h2>
         <ol style="padding-left:1.25rem; margin:0; line-height:1.7; font-size:0.9rem; color:var(--color-text-body);">
-          <li><strong>Step 1 (Intake):</strong> Send project specifications or document to our WhatsApp desk (+92 332 6861112).</li>
-          <li><strong>Step 2 (Settlement):</strong> Settle the transparent PKR or USD quote locally via EasyPaisa, JazzCash, SadaPay, or Stripe/Wise.</li>
-          <li><strong>Step 3 (Engineering):</strong> Our technical or editorial desk processes your order within the guaranteed SLA window (24 Hours SLA).</li>
-          <li><strong>Step 4 (Handover):</strong> Receive your verified deliverable, telemetry report, or Git repository with post-delivery warranty support.</li>
+          <li><strong>Step 1 (Intake):</strong> Send website URL and registrar access or invite to our WhatsApp desk (+92 332 6861112).</li>
+          <li><strong>Step 2 (Settlement):</strong> Confirm project tier and settle locally in PKR via EasyPaisa, JazzCash, SadaPay, or IBFT.</li>
+          <li><strong>Step 3 (Hardening):</strong> We execute zero-downtime DNS transfer, calibrate WAF rules, and optimize edge cache within 24 hours.</li>
+          <li><strong>Step 4 (Handover):</strong> We provide a before-and-after TTFB speed report, security audit summary, and activate 30-day warranty.</li>
         </ol>
       </div>
     </section>
 
-    <!-- SECTION: BENCHMARK COMPARISON MATRIX -->
-    <section style="margin:2.5rem 0;">
-      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.4rem;">Hardened Cloudflare Shield vs Unprotected Direct Server IP</h2>
-      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0 0 1.25rem;">Side-by-side comparison illustrating why verified engineering standards outperform unmanaged alternatives.</p>
-      
-      <div class="table-container">
-        <table class="decision-table">
-          <thead>
-            <tr>
-              <th style="width:25%; background:var(--bg-subtle);">Dimension</th>
-              <th style="width:40%; background:var(--bg-subtle); color:#047857;">Hardened Cloudflare Shield</th>
-              <th style="width:35%; background:var(--bg-subtle); color:var(--color-text-muted);">Unprotected Direct Server IP</th>
-            </tr>
-          </thead>
-          <tbody>
-            
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">DDoS Mitigation</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Absorbs multi-gigabit traffic spikes at Cloudflare edge</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Server crashes and hosting provider suspends account</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Origin IP Masking</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Origin server IP hidden behind Cloudflare reverse proxy</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Server IP exposed, vulnerable to direct port scanning</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Scraper & Bot Defense</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Blocks automated scrapers and brute-force login attacks</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Hackers blast wp-login and contact forms continuously</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Bandwidth Consumption</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Edge caching saves 60%–80% of server bandwidth</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">100% of image and script requests hit origin server</td>
-    </tr>
-  
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- SECTION: FAQS -->
+    <!-- SECTION: 8 COMPREHENSIVE FAQS -->
     <section style="margin:2.5rem 0;">
       <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
       
-    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-      <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Will my website go down while switching nameservers?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">No. We pre-populate all DNS records before updating nameservers, ensuring 100% seamless zero-downtime propagation.</p>
-    </div>
-  
-
-    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-      <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Does this protect against WordPress admin hacks?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes! We configure specific WAF rules protecting `/wp-admin` and `/wp-login.php` with rate-limiting and challenge pages.</p>
-    </div>
-  
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Will my website go down while switching nameservers to Cloudflare?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">No. We audit and pre-populate your complete DNS zone file (A, AAAA, CNAME, MX, TXT) into Cloudflare before changing nameservers at your registrar, ensuring 100% uninterrupted uptime and zero dropped visitors.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Why is Cloudflare Flexible SSL dangerous and how does Full Strict fix it?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Flexible SSL only encrypts traffic between the browser and Cloudflare, leaving the connection between Cloudflare and your web server unencrypted in plain text—vulnerable to man-in-the-middle interception. We install authenticated Cloudflare Origin Certificates and enforce Full (Strict) SSL with TLS 1.3, guaranteeing end-to-end cryptographic security.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How does Cloudflare WAF protect WordPress or custom CMS admin panels?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We deploy custom Web Application Firewall (WAF) rule expressions that protect vulnerable endpoints (like `/wp-login.php`, `/wp-admin`, and XML-RPC). We enforce rate-limiting, managed bot challenges, and geographical or IP whitelisting to stop brute-force attacks before they reach your server.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What is Origin IP cloaking and why is it essential?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">If an attacker discovers your server's direct IP address, they can bypass Cloudflare's WAF entirely and attack your server directly. We audit DNS history, configure authenticated origin pull, and provide host firewall rules (UFW/iptables) so your server only accepts traffic originating from verified Cloudflare IP proxies.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Will Cloudflare edge caching speed up my website in Pakistan and worldwide?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes. By serving cached static assets (images, CSS, JS, HTML) from Cloudflare's Anycast edge network (including local edge points in Karachi, Lahore, and regional hubs), your server TTFB (Time to First Byte) drops significantly, reducing server bandwidth consumption by up to 80%.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How does Cloudflare stop scraper bots and malicious crawlers?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We configure Cloudflare Bot Fight Mode and bespoke WAF expressions targeting known malicious user-agents, automated headless browser scripts, and rogue content scrapers, forcing suspicious visitors to pass non-intrusive cryptographic challenges (Turnstile) while letting verified search engines (Google, Bing) crawl freely.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Do I need to pay Cloudflare a monthly subscription after your setup?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">No. 95% of small and medium businesses get comprehensive protection on Cloudflare's robust Free plan. Our one-time hardening sprint configures advanced features natively available on the platform without requiring a $20/month Cloudflare Pro upgrade.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What happens if legitimate customers get blocked by mistake?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We calibrate WAF sensitivity to avoid false positives. In the rare event a legitimate customer encounters a challenge, our security audit logs capture the exact Ray ID and firewall rule trigger, allowing us to fine-tune the rule expression instantly during your 30-day warranty window.</p>
+      </div>
     </section>
 
     <!-- SECTION: RETURN TO HUB -->
     <section style="background:var(--bg-surface); border:1.5px solid var(--color-border); border-radius:12px; padding:2rem; text-align:center; margin:3rem 0;">
-      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Need a Custom Scope or Bundled Package?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Explore our complete catalog of 16 digital domains or choose an all-in-one bundled package to save up to 40% on overall project cost.</p>
+      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Need Complete Server &amp; Email Hardening?</h3>
+      <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Combine Cloudflare Hardening with Zero-Cost Business Email and Coolify Docker VPS hosting for full operational sovereignty.</p>
       <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
-        <a href="../services.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem;">
-          View All Services &amp; Bundled Packages →
+        <a href="zero-cost-custom-email.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600;">
+          Explore Zero-Cost Email →
         </a>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20have%20a%20custom%20service%20inquiry." target="_blank" rel="noopener noreferrer" class="btn-main-order" style="font-size:0.92rem;">
-          Custom Project Consultation
+        <a href="coolify-docker-vps.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600;">
+          Explore Coolify Docker VPS →
+        </a>
+        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20Cloudflare%20Security%20Hardening." target="_blank" rel="noopener noreferrer" class="btn-main-order" style="font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; background:var(--brand-primary); color:#FFFFFF;">
+          Order on WhatsApp (Rs. 3,500)
         </a>
       </div>
     </section>
@@ -597,11 +766,11 @@
       <div>
         <h4 style="font-size:0.92rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Related Services</h4>
         <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem; line-height:1.8;">
-          <li><a href="turnitin-plagiarism-report.html" style="color:var(--color-text-body); text-decoration:none;">Turnitin Similarity Check</a></li>
-          <li><a href="google-play-20-testers.html" style="color:var(--color-text-body); text-decoration:none;">Google Play 20-Testers QA</a></li>
-          <li><a href="ai-voice-agents.html" style="color:var(--color-text-body); text-decoration:none;">AI Voice Phone Agents</a></li>
-          <li><a href="n8n-workflow-automation.html" style="color:var(--color-text-body); text-decoration:none;">n8n Workflow Automation</a></li>
-          <li><a href="launch-package.html" style="color:var(--color-text-body); text-decoration:none;">Launch Startup Package</a></li>
+          <li><a href="zero-cost-custom-email.html" style="color:var(--color-text-body); text-decoration:none;">Zero-Cost Custom Email</a></li>
+          <li><a href="coolify-docker-vps.html" style="color:var(--color-text-body); text-decoration:none;">Coolify &amp; Docker VPS PaaS</a></li>
+          <li><a href="saas-cost-optimization.html" style="color:var(--color-text-body); text-decoration:none;">SaaS Stack Cost Optimization</a></li>
+          <li><a href="custom-web-development.html" style="color:var(--color-text-body); text-decoration:none;">Custom Web Development</a></li>
+          <li><a href="secure-save-package.html" style="color:var(--color-text-body); text-decoration:none;">Secure &amp; Save Package</a></li>
         </ul>
       </div>
       <div>
