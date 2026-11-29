@@ -5,7 +5,7 @@ const repoRoot = path.join(__dirname, '..');
 const results = {
   timestamp: new Date().toISOString(),
   test_suite: "AIDigiTools Quality Gate & Regression CI",
-  total_tests: 9,
+  total_tests: 10,
   passed_tests: 0,
   failed_tests: 0,
   failures: [],
@@ -189,6 +189,70 @@ runTest("test_09_robots_and_sitemap_compliance", () => {
   const sitemap = fs.readFileSync(path.join(repoRoot, 'sitemap.xml'), 'utf8');
   if (sitemap.includes('/admin/')) throw new Error('Admin portal must NOT be in sitemap.xml');
   if (sitemap.includes('404.html')) throw new Error('404.html must NOT be in sitemap.xml');
+});
+
+// 10. Services and Packages integrity, schemas, and AEO citability
+runTest("test_10_services_and_packages_integrity", () => {
+  const servicesHub = path.join(repoRoot, 'services.html');
+  if (!fs.existsSync(servicesHub)) throw new Error('Missing services.html');
+  const hubContent = fs.readFileSync(servicesHub, 'utf8');
+  if (!hubContent.includes('Full-Stack Digital, AI &amp; Business Automation Services')) throw new Error('services.html missing title content');
+
+  const servicesDir = path.join(repoRoot, 'services');
+  if (!fs.existsSync(servicesDir)) throw new Error('Missing services/ directory');
+  const serviceFiles = fs.readdirSync(servicesDir).filter(f => f.endsWith('.html'));
+  if (serviceFiles.length !== 19) {
+    throw new Error(`Expected 19 service pages, found ${serviceFiles.length}`);
+  }
+
+  serviceFiles.forEach(f => {
+    const filePath = path.join(servicesDir, f);
+    const content = fs.readFileSync(filePath, 'utf8');
+    
+    // Exactly 1 h1 tag
+    const h1Matches = content.match(/<h1[^>]*>[\s\S]*?<\/h1>/gi);
+    if (!h1Matches || h1Matches.length !== 1) {
+      throw new Error(`Expected exactly 1 <h1> in services/${f}, found ${h1Matches ? h1Matches.length : 0}`);
+    }
+
+    // Must have Service schema
+    if (!content.includes('"@type": "Service"')) {
+      throw new Error(`Missing Service schema in services/${f}`);
+    }
+
+    // Must have FAQPage schema
+    if (!content.includes('"@type": "FAQPage"')) {
+      throw new Error(`Missing FAQPage schema in services/${f}`);
+    }
+
+    // Must have AEO direct answer card
+    if (!content.includes('class="direct-answer-card"')) {
+      throw new Error(`Missing direct-answer-card in services/${f}`);
+    }
+
+    // Must have Architectural Decision Matrix
+    if (!content.includes('ARCHITECTURAL SELECTION MATRIX')) {
+      throw new Error(`Missing Architectural Decision Matrix in services/${f}`);
+    }
+
+    // Must have responsive table container
+    if (!content.includes('table-container')) {
+      throw new Error(`Missing table-container in services/${f}`);
+    }
+
+    // Check link in services.html
+    const expectedLink = `services/${f}`;
+    if (!hubContent.includes(expectedLink)) {
+      throw new Error(`services.html missing link to ${expectedLink}`);
+    }
+  });
+
+  // Check llms.txt contains links to services
+  const llms = fs.readFileSync(path.join(repoRoot, 'llms.txt'), 'utf8');
+  if (!llms.includes('https://aidigitools.tech/services/turnitin-plagiarism-report.html') ||
+      !llms.includes('https://aidigitools.tech/services/google-play-20-testers.html')) {
+    throw new Error('llms.txt missing deep links to service pages');
+  }
 });
 
 // Write output JSON

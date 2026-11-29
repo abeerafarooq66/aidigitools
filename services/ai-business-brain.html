@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <!-- Google tag (gtag.js) -->
@@ -122,6 +125,7 @@
         "@type": "Offer",
         "price": "75000",
         "priceCurrency": "PKR",
+        "priceValidUntil": "2026-12-31",
         "availability": "https://schema.org/InStock",
         "url": "https://aidigitools.tech/services/ai-business-brain.html"
       }
@@ -221,6 +225,10 @@
       margin-top: 0.15rem;
     }
     .btn-main-order {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: var(--brand-primary);
       color: #FFFFFF;
       font-size: 1rem;
@@ -263,6 +271,8 @@
 
     .table-container {
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
       margin-top: 1.25rem;
       border: 1px solid var(--color-border);
       border-radius: 8px;
@@ -337,9 +347,9 @@
       </div>
       <h1 class="service-detail-title">AI Business Brain: Enterprise RAG & Knowledge Systems</h1>
 
-      <article class="direct-answer-card" aria-labelledby="answer-header">
+      <article class="direct-answer-card" aria-labelledby="answer-header" itemscope itemtype="https://schema.org/Answer">
         <h2 id="answer-header">What is an AI Business Brain and how does it protect company intellectual property?</h2>
-        <p class="quick-answer" style="margin:0; line-height:1.6; color:var(--color-text-body);">
+        <p class="quick-answer" itemprop="text" style="margin:0; line-height:1.6; color:var(--color-text-body);">
           An AI Business Brain from AIDigiTools starts from <strong>Rs. 75,000 PKR ($450 USD)</strong>. It is a centralized Retrieval-Augmented Generation (RAG) system that connects company PDFs, standard operating procedures (SOPs), manuals, and internal databases into a single verified intelligence core. Staff and client-facing bots get instant, source-cited answers with zero hallucinations, and data can run on private local LLMs (Ollama) so trade secrets never leave your servers.
         </p>
       </article>

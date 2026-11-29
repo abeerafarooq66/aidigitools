@@ -60,15 +60,36 @@
 
 ## Digital, AI & Automation Services Hub
 
-- [Full-Stack Digital, AI & Automation Services](https://aidigitools.tech/services.html): Complete digital solutions and turnkey business packages.
-  - **Turnitin Plagiarism & Similarity Report**: Official PDF similarity reports with strict 100% No-Repository Privacy Guarantee (never saved in database). 10–15 min delivery. (Pricing: Rs. 450)
-  - **Google Play 20-Testers Closed Testing**: Mandatory 14-day continuous testing on 20 verified real Android devices with daily logs and production questionnaire support. (Pricing: Rs. 8,500 / $35)
-  - **AI Content Humanization & Detection Removal**: Rewriting and polishing AI-drafted text to score 0% AI detection on Turnitin, GPTZero, and Winston AI. (Pricing: Rs. 1,200 / 1k words)
-  - **Custom Web & SaaS Development**: High-performance React & Next.js applications, e-commerce stores, and custom APIs with 28-day bug-fixing warranty. (Pricing: From Rs. 45,000 / $250)
-  - **AI Voice Agents (Vapi / Retell)**: Inbound receptionist and outbound qualifying phone bots with real-time calendar and CRM booking sync. (Pricing: From Rs. 35,000 / $250)
-  - **n8n & Make Workflow Automation**: Multi-app autonomous pipelines connecting webhooks, databases, and AI models with full .json workflow ownership. (Pricing: From Rs. 20,000 / $120)
-  - **Zero-Cost Custom Domain Business Email**: Cloudflare email routing setup forwarding unlimited addresses to Gmail for lifetime $0/mo fees. (Pricing: Rs. 2,500 / $19)
-  - **Turnkey Bundled Packages**: Launch Package (Rs. 45,000), Grow Package (Rs. 55,000), Automate Package (Rs. 65,000), Business Brain Package (Rs. 120,000), and Secure & Save Package (Rs. 35,000).
+- [Full-Stack Digital, AI & Automation Services Hub](https://aidigitools.tech/services.html): Complete digital solutions, turnkey packages, and engineering concierge.
+  
+### Academic & Integrity Services
+- [Turnitin Similarity & Plagiarism Report Check (No Repository)](https://aidigitools.tech/services/turnitin-plagiarism-report.html): Official Turnitin PDF similarity report with 100% No-Repository guarantee (never saved to database). 10–15 min delivery. (Pricing: Rs. 450 / $2)
+- [Turnitin AI Writing & ChatGPT Detection Report](https://aidigitools.tech/services/turnitin-ai-detection.html): Granular Turnitin AI detection percentage breakdown with highlighted sentence-level markers. 10–15 min delivery. (Pricing: Rs. 450 / $2)
+- [AI Content Humanization & Detection Removal](https://aidigitools.tech/services/ai-content-humanization.html): Rewrite and restructure AI drafts to score 0% AI detection on Turnitin, GPTZero, and Winston AI. (Pricing: Rs. 1,200 / 1k words)
+
+### Developer & QA Services
+- [Google Play 20-Testers Closed Testing Service](https://aidigitools.tech/services/google-play-20-testers.html): 14 continuous days of testing on 20 verified real Android devices for Google Play Console production track approval. (Pricing: Rs. 8,500 / $35)
+- [Custom Web & Full-Stack SaaS Development](https://aidigitools.tech/services/custom-web-development.html): Modern React, Next.js, and Node web apps and landing pages with 28-day bug-fixing warranty. (Pricing: From Rs. 45,000 / $250)
+- [Vibe Coding Rescue & Bug Fixing](https://aidigitools.tech/services/vibe-coding-rescue.html): Debugging and stabilizing AI-generated code from Cursor, Lovable, Replit, or Bolt. (Pricing: From Rs. 8,000 / $40)
+
+### AI & Automation Services
+- [AI Voice Phone Agents (Vapi & Retell)](https://aidigitools.tech/services/ai-voice-agents.html): 24/7 autonomous voice receptionist and qualifying phone agents with calendar & CRM sync. (Pricing: From Rs. 35,000 / $250)
+- [WhatsApp Business Automation & CRM Chatbots](https://aidigitools.tech/services/whatsapp-automation.html): Automated customer support, lead qualification, and order routing bots for WhatsApp. (Pricing: From Rs. 15,000 / $90)
+- [n8n & Make Advanced Workflow Automation](https://aidigitools.tech/services/n8n-workflow-automation.html): Custom multi-app autonomous workflow pipelines with full .json workflow code export. (Pricing: From Rs. 20,000 / $120)
+- [AI Business Brain & Private Knowledge Base (RAG)](https://aidigitools.tech/services/ai-business-brain.html): Custom private knowledge retrieval base for company SOPs, catalogs, and documentation. (Pricing: From Rs. 50,000 / $350)
+
+### Cloud, Email & Infrastructure
+- [Zero-Cost Custom Domain Business Email Setup](https://aidigitools.tech/services/zero-cost-custom-email.html): Lifetime $0/mo business email using Cloudflare email routing and free Gmail forwarding. (Pricing: Rs. 2,500 / $19)
+- [Cloudflare Security Hardening & Speed Optimization](https://aidigitools.tech/services/cloudflare-security-hardening.html): DDoS defense, WAF rules, SSL, and cache optimization for zero origin leaks. (Pricing: Rs. 7,500 / $45)
+- [Coolify & Docker Self-Hosted VPS Deployment](https://aidigitools.tech/services/coolify-docker-vps.html): Open-source PaaS setup replacing Heroku and Vercel with unlimited container hosting. (Pricing: Rs. 12,000 / $70)
+- [SaaS Cost Optimization & Architecture Audit](https://aidigitools.tech/services/saas-cost-optimization.html): Detailed software stack audit identifying 40%–80% savings via open-source alternatives. (Pricing: Rs. 15,000 / $90)
+
+### Turnkey Business Packages
+- [Launch Package: Complete Digital Identity](https://aidigitools.tech/services/launch-package.html): Domain, Cloudflare, custom email, fast landing page, and analytics. 3–5 days delivery. (Pricing: Rs. 45,000 / $250)
+- [Grow Package: E-Commerce & Lead Engine](https://aidigitools.tech/services/grow-package.html): High-converting e-commerce or lead generation website with WhatsApp CRM automation. (Pricing: Rs. 55,000 / $320)
+- [Automate Package: Operations On Autopilot](https://aidigitools.tech/services/automate-package.html): End-to-end multi-app workflow pipelines, webhooks, and AI task routing. (Pricing: Rs. 65,000 / $380)
+- [Business Brain Package: Enterprise AI Suite](https://aidigitools.tech/services/business-brain-package.html): Custom RAG private AI assistant, voice bot integration, and staff training. (Pricing: Rs. 120,000 / $700)
+- [Secure & Save Package: Cloud Cost Reducer](https://aidigitools.tech/services/secure-save-package.html): Coolify VPS setup, Cloudflare WAF, zero-cost email, and SaaS audit. (Pricing: Rs. 35,000 / $200)
 
 ## Tool Category Hubs
 

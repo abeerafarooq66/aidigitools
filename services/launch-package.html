@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <!-- Google tag (gtag.js) -->
@@ -122,6 +125,7 @@
         "@type": "Offer",
         "price": "45000",
         "priceCurrency": "PKR",
+        "priceValidUntil": "2026-12-31",
         "availability": "https://schema.org/InStock",
         "url": "https://aidigitools.tech/services/launch-package.html"
       }
@@ -221,6 +225,10 @@
       margin-top: 0.15rem;
     }
     .btn-main-order {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: var(--brand-primary);
       color: #FFFFFF;
       font-size: 1rem;
@@ -263,6 +271,8 @@
 
     .table-container {
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
       margin-top: 1.25rem;
       border: 1px solid var(--color-border);
       border-radius: 8px;
@@ -337,9 +347,9 @@
       </div>
       <h1 class="service-detail-title">The Launch Package: Complete Brand & Web Setup</h1>
 
-      <article class="direct-answer-card" aria-labelledby="answer-header">
+      <article class="direct-answer-card" aria-labelledby="answer-header" itemscope itemtype="https://schema.org/Answer">
         <h2 id="answer-header">What is included in the Launch Package and what is the cost in Pakistan?</h2>
-        <p class="quick-answer" style="margin:0; line-height:1.6; color:var(--color-text-body);">
+        <p class="quick-answer" itemprop="text" style="margin:0; line-height:1.6; color:var(--color-text-body);">
           The Launch Package from AIDigiTools costs <strong>Rs. 45,000 PKR ($250 USD)</strong>. It delivers everything required to take a new business from scratch to a revenue-ready online presence in <strong>7 to 10 business days</strong>: custom domain, high-speed hosting, responsive website or e-commerce store, vector logo design, brand kit, zero-cost business email, and local payment checkout hooks.
         </p>
       </article>

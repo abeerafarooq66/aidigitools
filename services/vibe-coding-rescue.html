@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <!-- Google tag (gtag.js) -->
@@ -122,6 +125,7 @@
         "@type": "Offer",
         "price": "15000",
         "priceCurrency": "PKR",
+        "priceValidUntil": "2026-12-31",
         "availability": "https://schema.org/InStock",
         "url": "https://aidigitools.tech/services/vibe-coding-rescue.html"
       }
@@ -221,6 +225,10 @@
       margin-top: 0.15rem;
     }
     .btn-main-order {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: var(--brand-primary);
       color: #FFFFFF;
       font-size: 1rem;
@@ -263,6 +271,8 @@
 
     .table-container {
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
       margin-top: 1.25rem;
       border: 1px solid var(--color-border);
       border-radius: 8px;
@@ -337,9 +347,9 @@
       </div>
       <h1 class="service-detail-title">Vibe-Coding Rescue & AI Codebase Hardening</h1>
 
-      <article class="direct-answer-card" aria-labelledby="answer-header">
+      <article class="direct-answer-card" aria-labelledby="answer-header" itemscope itemtype="https://schema.org/Answer">
         <h2 id="answer-header">What is Vibe-Coding Rescue and how much does it cost to fix an AI-generated codebase?</h2>
-        <p class="quick-answer" style="margin:0; line-height:1.6; color:var(--color-text-body);">
+        <p class="quick-answer" itemprop="text" style="margin:0; line-height:1.6; color:var(--color-text-body);">
           Vibe-Coding Rescue at AIDigiTools starts from <strong>Rs. 15,000 PKR ($80 USD)</strong>. When prototypes built with AI tools (Cursor, Claude Code, Lovable, Bolt.new, v0, Replit) become too complex, break, or fail to deploy, our senior engineers step in to debug syntax errors, restructure databases, eliminate security holes, and take your MVP to production.
         </p>
       </article>

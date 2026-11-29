@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <!-- Google tag (gtag.js) -->
@@ -122,6 +125,7 @@
         "@type": "Offer",
         "price": "45000",
         "priceCurrency": "PKR",
+        "priceValidUntil": "2026-12-31",
         "availability": "https://schema.org/InStock",
         "url": "https://aidigitools.tech/services/custom-web-development.html"
       }
@@ -221,6 +225,10 @@
       margin-top: 0.15rem;
     }
     .btn-main-order {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: var(--brand-primary);
       color: #FFFFFF;
       font-size: 1rem;
@@ -263,6 +271,8 @@
 
     .table-container {
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
       margin-top: 1.25rem;
       border: 1px solid var(--color-border);
       border-radius: 8px;
@@ -337,9 +347,9 @@
       </div>
       <h1 class="service-detail-title">Custom Web & SaaS Application Development</h1>
 
-      <article class="direct-answer-card" aria-labelledby="answer-header">
+      <article class="direct-answer-card" aria-labelledby="answer-header" itemscope itemtype="https://schema.org/Answer">
         <h2 id="answer-header">How much does custom web development cost in Pakistan and what is included?</h2>
-        <p class="quick-answer" style="margin:0; line-height:1.6; color:var(--color-text-body);">
+        <p class="quick-answer" itemprop="text" style="margin:0; line-height:1.6; color:var(--color-text-body);">
           Custom web and SaaS development at AIDigiTools starts from <strong>Rs. 45,000 PKR ($250 USD)</strong> for high-converting marketing sites and portals. Every project is built on Next.js/React with sub-second page loads, 100/100 Core Web Vitals, mobile-first responsive architecture, full source code ownership, and a <strong>28-day free bug-fixing warranty</strong>.
         </p>
       </article>
