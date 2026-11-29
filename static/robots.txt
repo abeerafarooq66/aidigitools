@@ -1,0 +1,162 @@
+# robots.txt for aidigitools.tech
+# Google Search Central, Bing Webmaster & Generative Engine Compliant
+# Reference: Universal Web Search & SEO Master Book V2
+
+User-agent: *
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+# Prevent query-parameter combinations from creating duplicate indexable URLs
+Disallow: /*?*q=
+Disallow: /*?*search=
+Disallow: /*?*sort=
+Disallow: /*?*filter=
+Disallow: /*?*category=
+Disallow: /*?*price=
+Allow: /assets/
+Allow: /
+
+# Major Traditional Search Engine Crawlers
+User-agent: Googlebot
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+User-agent: Bingbot
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+# Generative AI Search & Answer Engine Crawlers (Allow Search & Citations, Disallow Admin)
+User-agent: OAI-SearchBot
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+User-agent: Claude-SearchBot
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+User-agent: PerplexityBot
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+User-agent: Applebot
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+# Interactive Live Search & User-Triggered Fetchers
+User-agent: ChatGPT-User
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+User-agent: Claude-User
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+# Foundation Model Pre-Training & Content Scrapers
+User-agent: Google-Extended
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+User-agent: GPTBot
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+User-agent: ClaudeBot
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+User-agent: CCBot
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+User-agent: Applebot-Extended
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+User-agent: Amazonbot
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+User-agent: cohere-ai
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+User-agent: DuckDuckBot
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+User-agent: YandexBot
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+User-agent: Bytespider
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+User-agent: Diffbot
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+User-agent: Twitterbot
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+User-agent: LinkedInBot
+Disallow: /admin/
+Disallow: /private/
+Disallow: /data/previews/
+Allow: /
+
+# Sitemaps & Feeds
+Sitemap: https://aidigitools.tech/sitemap.xml
