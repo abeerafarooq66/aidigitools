@@ -136,18 +136,66 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Can the bot transfer hot leads to my personal phone?",
+          "name": "What is included in the Automate Package?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes! When a prospect indicates high buying intent or requests human support, the bot immediately triggers an instant WhatsApp notification with the customer summary."
+            "text": "The Automate Package includes a 24/7 autonomous WhatsApp Business AI concierge (Meta Cloud API), automated lead qualification and conversational FAQ handling, 2-way Google Calendar meeting booking, self-hosted n8n workflow pipelines on your private VPS, real-time Google Sheets/CRM sync, instant founder WhatsApp escalation alerts, and 30 days of warranty tuning."
           }
         },
         {
           "@type": "Question",
-          "name": "Do I get ownership of the automation workflows?",
+          "name": "How does the WhatsApp AI bot book meetings into Google Calendar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. All n8n workflows and prompt architectures are exported and handed over with full documentation."
+            "text": "Using bi-directional function calling, the AI agent checks real-time slot availability directly against your Google Calendar mid-chat, presents open time slots to the prospect, locks in their chosen time, generates the Google Meet invitation, and dispatches SMS/WhatsApp confirmations automatically."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the bot understand Roman Urdu and localized Pakistani queries?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Our AI models are engineered with customized phonetic dictionaries and prompt guardrails that understand English, conversational Roman Urdu (e.g. 'bhai rate kya hai', 'appointment kab mil sakti hai'), and standard Urdu script with remarkable context accuracy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when a customer requests a human or is ready to pay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When a customer requests a human representative, raises an edge-case complaint, or expresses high intent to purchase, the bot instantly triggers a hot-lead webhook that dispatches a formatted alert with the conversation summary and customer phone number to your personal WhatsApp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are the automation workflows hosted and are there task limits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All automation workflows are hosted on your own dedicated Virtual Private Server (VPS) running Dockerized n8n. Because the server is entirely yours, you can execute hundreds of thousands of webhook runs and background automations with zero per-task surcharges."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can this connect to our existing Google Sheets, HubSpot, or Shopify?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. n8n integrates seamlessly with over 400 platforms, including Google Sheets, Airtable, HubSpot, Shopify, WooCommerce, Slack, Telegram, and relational SQL databases (PostgreSQL/MySQL)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What ongoing software fees will our business have to pay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You only pay the raw cost of your VPS server (~$5 to $10/month) and your direct WhatsApp/OpenAI API usage at cost price (typically a few dollars per month). You never pay monthly subscription fees to AIDigiTools, Zapier, or ManyChat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does implementation take and what warranty is included?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The complete Automate Package is deployed, tested, and handed over within 7 to 10 business days. Following live launch, you receive 30 days of complimentary engineering warranty covering prompt tuning, workflow adjustments, and staff training."
           }
         }
       ]
@@ -200,50 +248,145 @@
       color: var(--color-text-title);
       margin: 0 0 0.5rem;
     }
-    .pricing-cta-strip {
-      background: var(--bg-surface);
+
+    /* Three-Tier Transparent Pricing Cards */
+    .pricing-tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .tier-card {
+      background: var(--color-surface);
       border: 1.5px solid var(--color-border);
       border-radius: 12px;
-      padding: 1.5rem 1.75rem;
-      margin: 1.75rem 0;
+      padding: 1.75rem 1.5rem;
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      gap: 1.25rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .price-display {
-      font-size: 1.85rem;
+    .tier-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-primary);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .tier-card.popular {
+      border: 2px solid var(--brand-primary);
+      background: linear-gradient(180deg, rgba(3, 105, 161, 0.02) 0%, var(--color-surface) 100%);
+    }
+    .tier-tag {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .tier-title {
+      font-size: 1.2rem;
       font-weight: 800;
       color: var(--color-text-title);
+      margin: 0 0 0.35rem;
     }
-    .price-display span {
-      font-size: 0.88rem;
+    .tier-price {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--color-text-title);
+      margin: 0.5rem 0 0.25rem;
+    }
+    .tier-price span {
+      font-size: 0.85rem;
       font-weight: 500;
       color: var(--color-text-muted);
-      display: block;
-      margin-top: 0.15rem;
     }
-    .btn-main-order {
-      min-height: 48px;
+    .tier-desc {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+    .tier-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.5rem;
+      font-size: 0.86rem;
+      color: var(--color-text-body);
+      line-height: 1.6;
+    }
+    .tier-features li {
+      padding: 0.35rem 0 0.35rem 1.4rem;
+      position: relative;
+    }
+    .tier-features li svg {
+      position: absolute;
+      left: 0;
+      top: 0.45rem;
+      stroke: #047857;
+    }
+    .btn-tier {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--brand-primary);
-      color: #FFFFFF;
-      font-size: 1rem;
+      width: 100%;
+      min-height: 44px;
+      padding: 0.75rem 1.2rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      padding: 0.85rem 1.6rem;
       border-radius: 8px;
       text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
       transition: background 0.15s ease;
+      background: var(--bg-subtle);
+      color: var(--color-text-title);
+      border: 1px solid var(--color-border);
     }
-    .btn-main-order:hover {
+    .tier-card.popular .btn-tier {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      border: none;
+    }
+    .btn-tier:hover {
       background: #0284C7;
       color: #FFFFFF;
+    }
+
+    /* Security & Privacy Banner */
+    .security-guarantee-banner {
+      background: rgba(16, 185, 129, 0.05);
+      border: 1.5px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin: 2.5rem 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .security-pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+    .security-pillar svg {
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+    }
+    .security-pillar h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-text-title);
+      margin: 0 0 0.25rem;
+    }
+    .security-pillar p {
+      font-size: 0.82rem;
+      color: var(--color-text-body);
+      margin: 0;
+      line-height: 1.45;
     }
     
     /* Architectural Decision Card */
@@ -305,7 +448,7 @@
       outline: 2px solid var(--brand-primary);
       outline-offset: 2px;
     }
-    .btn-main-order:active {
+    .btn-tier:active {
       transform: scale(0.98);
     }
     .pill-badge {
@@ -314,7 +457,6 @@
     .pill-badge:hover {
       border-color: var(--brand-primary);
     }
-    
   </style>
 </head>
 
@@ -341,7 +483,7 @@
         <a href="../deals.html">Deals</a>
         <a href="../blog.html">Blog</a>
         <a href="../contact.html">Contact</a>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20Automate%20Package%3A%20WhatsApp%20AI%20Bot%2C%20n8n%20Workflows%20%26%20CRM%20Sync." 
+        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Automate%20Package." 
            target="_blank" rel="noopener noreferrer" class="nav-cta" style="text-decoration:none;">
           <span>WhatsApp Concierge</span>
         </a>
@@ -354,111 +496,172 @@
       <a href="../index.html">Home</a> &gt; 
       <a href="../services.html">Services &amp; Packages</a> &gt; 
       <a href="../services.html#packages">Turnkey Bundled Packages</a> &gt; 
-      <span aria-current="page">Automate Package: WhatsApp AI Bot, n8n Workflows & CRM Sync</span>
+      <span aria-current="page">Automate Package: WhatsApp AI Bot, n8n Workflows &amp; CRM Sync</span>
     </nav>
 
     <section class="service-detail-hero">
       <div style="font-size:0.8rem; font-weight:700; color:var(--brand-primary); text-transform:uppercase; letter-spacing:0.04em;">
-        Turnkey Bundled Packages • 10–14 Days SLA
+        Turnkey Bundled Packages • 7–10 Days SLA
       </div>
-      <h1 class="service-detail-title">The Automate Package: Autonomous Business Operations</h1>
+      <h1 class="service-detail-title">Automate Package: Business Process Automation in Pakistan</h1>
 
       <article class="direct-answer-card" aria-labelledby="answer-header" itemscope itemtype="https://schema.org/Answer">
-        <h2 id="answer-header">What is included in the Automate Package and how many hours does it save?</h2>
+        <h2 id="answer-header">What is included in the Automate Package and how does it save labor costs?</h2>
         <p class="quick-answer" itemprop="text" style="margin:0; line-height:1.6; color:var(--color-text-body);">
-          The Automate Package from AIDigiTools costs <strong>Rs. 65,000 PKR ($400 USD)</strong>. Delivered in 10 to 14 business days, it automates daily operations: a 24/7 AI WhatsApp auto-reply concierge bot, automated lead qualification, 3 custom n8n workflow pipelines, automated client invoicing, and two-way Google Calendar / CRM synchronization, saving owners 15 to 30 hours of manual work every week.
+          The Automate Package from AIDigiTools costs <strong>Rs. 65,000 PKR ($400 USD)</strong>. It integrates an intelligent 24/7 WhatsApp AI business concierge, <strong>2-way Google Calendar slot booking</strong>, a dedicated self-hosted n8n automation VPS with unlimited runs, and real-time CRM/Sheets sync with <strong>$0/month per-task fees</strong>.
         </p>
       </article>
 
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.25rem;">
-        
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">24/7 WHATSAPP CONCIERGE</span>
-  
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">24/7 WHATSAPP AI CONCIERGE</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">2-WAY GOOGLE CALENDAR SYNC</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">SELF-HOSTED N8N VPS ($0/MO TASK TAX)</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">HOT-LEAD FOUNDER NOTIFICATIONS</span>
+      </div>
+    </section>
 
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">3 CUSTOM N8N PIPELINES</span>
-  
-
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">CALENDAR & CRM AUTO-SYNC</span>
-  
-
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">30-DAY WARRANTY & TUNING</span>
-  
+    <!-- SECTION: THREE TRANSPARENT PRICING TIERS -->
+    <section>
+      <div style="text-align:center; max-width:700px; margin:0 auto 1.5rem;">
+        <h2 style="font-size:1.6rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Business Automation Package Tiers</h2>
+        <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Flat turnkey implementation with zero monthly platform lock-in. Settle locally in PKR or globally via Wise/Stripe.</p>
       </div>
 
-      <div class="pricing-cta-strip">
-        <div>
-          <div class="price-display">Rs. 65,000 PKR <span>~$400 USD Complete</span></div>
-          <div style="font-size:0.82rem; color:var(--color-text-muted); margin-top:0.25rem;">EasyPaisa, JazzCash, SadaPay, Bank IBFT, Wise &amp; USDT accepted</div>
+      <div class="pricing-tiers-grid">
+        <!-- Tier 1 -->
+        <div class="tier-card">
+          <div>
+            <div class="tier-title">Inbound Concierge</div>
+            <div class="tier-desc">Ideal for small clinics, consultants, and retail shops needing automated WhatsApp answering and lead triage.</div>
+            <div class="tier-price">Rs. 45,000 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:1rem;">~$250 USD • 5-7 Days Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> WhatsApp Business Cloud API Verification</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Conversational AI Prompting (Urdu &amp; English)</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Automated Lead Capture to Google Sheets</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Instant Founder Alert on Hot Buyer Leads</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Basic Keyword &amp; Menu Fallback Safeguards</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 14-Day Post-Delivery Warranty</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Inbound%20Concierge%20(Rs.%2045%2C000%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Order Inbound Concierge →
+          </a>
         </div>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20Automate%20Package%3A%20WhatsApp%20AI%20Bot%2C%20n8n%20Workflows%20%26%20CRM%20Sync%20(Rs.%2065%2C000%20PKR).%20Please%20guide%20me." 
-           target="_blank" rel="noopener noreferrer" class="btn-main-order">
-          <span>Order via WhatsApp (+92 332 6861112) →</span>
-        </a>
+
+        <!-- Tier 2 -->
+        <div class="tier-card popular">
+          <div class="tier-tag">MOST POPULAR</div>
+          <div>
+            <div class="tier-title">Complete Automate Suite</div>
+            <div class="tier-desc">Complete full-stack automation: WhatsApp AI + 2-way Calendar booking + self-hosted n8n VPS pipelines.</div>
+            <div class="tier-price">Rs. 65,000 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--brand-primary); font-weight:600; margin-bottom:1rem;">~$400 USD • 7-10 Days Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Everything in Inbound Concierge</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 2-Way Google Calendar / Cal.com Slot Booking</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Dedicated Self-Hosted n8n VPS Installation ($0/mo task fee)</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Up to 6 Core Business Workflows (CRM sync, invoices, alerts)</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Telegram / WhatsApp Automated Error Catch Alerts</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 30-Day Prompt Tuning &amp; SLA Support</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Complete%20Automate%20Suite%20(Rs.%2065%2C000%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Order Automate Suite →
+          </a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="tier-card">
+          <div>
+            <div class="tier-title">Autonomous Enterprise</div>
+            <div class="tier-desc">Adds autonomous AI Voice phone agent (Vapi/Retell) for complete voice + text multichannel automation.</div>
+            <div class="tier-price">Rs. 95,000 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:1rem;">~$550 USD • 10-14 Days Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Everything in Complete Automate Suite</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Inbound AI Voice Phone Agent (Vapi / Retell AI)</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Sub-600ms Voice Latency with Human Warm Transfer</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Multichannel Voice + WhatsApp Unified CRM History</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Unlimited n8n Workflows &amp; Redis Worker Queues</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 60-Day Priority Engineering SLA</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Autonomous%20Enterprise%20(Rs.%2095%2C000%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Deploy Autonomous Enterprise →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: TRIPLE SECURITY & PRIVACY GUARANTEE -->
+    <section class="security-guarantee-banner" aria-label="Security and Privacy Guarantee">
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div>
+          <h4>100% Direct Account Ownership</h4>
+          <p>We configure everything inside your personal Meta Cloud API and VPS servers. You own all API credentials and customer data with zero lock-in.</p>
+        </div>
+      </div>
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8l-8 8"/><path d="M8 8l8 8"/></svg>
+        <div>
+          <h4>Zero Recurring Task Markups</h4>
+          <p>Never pay monthly per-task penalties like Zapier. Your self-hosted n8n instance processes millions of automations for a fixed ~$5/mo VPS.</p>
+        </div>
+      </div>
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <div>
+          <h4>30-Day Prompt Tuning Warranty</h4>
+          <p>We actively monitor conversation logs during your first month, refining prompts and guardrails to ensure 100% accurate customer responses.</p>
+        </div>
       </div>
     </section>
 
     <!-- SECTION: ARCHITECTURAL DECISION MATRIX -->
     <section class="decision-matrix-card">
       <div class="matrix-eyebrow">ARCHITECTURAL SELECTION MATRIX</div>
-      <h2>Operational Scaling Decision Matrix: Autonomous Systems vs Hiring Staff</h2>
-      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Standardized evaluation criteria based on production reliability, compliance, and total cost of ownership.</p>
+      <h2>Business Automation Architecture: Turnkey Automate Package vs SaaS Chatbots vs Manual Staff</h2>
+      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Standardized comparison of operational speed, task limits, customer retention, and recurring costs.</p>
       
       <div class="table-container">
         <table class="decision-table">
           <thead>
             <tr>
-              
-    <th style="width:28%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Scaling Approach</th>
-  
-    <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Speed of Lead Response</th>
-  
-    <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Monthly Cost Run-Rate</th>
-  
-    <th style="width:26%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Error & Absence Risk</th>
-  
+              <th style="width:28%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Model</th>
+              <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Response Speed</th>
+              <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Automation Scope</th>
+              <th style="width:26%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Cost Structure</th>
             </tr>
           </thead>
           <tbody>
-            
-    <tr style="background:rgba(3, 105, 161, 0.03);">
-      <td style="font-weight:700; color:var(--brand-primary); font-size:0.9rem;">
-        <span class="badge-recommended" style="display:inline-block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:#ECFDF5; color:#047857; padding:0.18rem 0.45rem; border-radius:4px; margin-right:0.35rem; border:1px solid #A7F3D0;">Recommended</span>AIDigiTools Automate Suite
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">Instantaneous (<1 second) 24/7/365</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">Flat one-time build + $10/mo lightweight VPS</td>
-      <td style="font-size:0.88rem; font-weight:600; color:#047857;">Zero data entry errors, zero sick days, zero churn</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        Hiring 2 Virtual Assistants
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">5 to 30 minutes during work hours; zero at night</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">Rs. 70,000–120,000/mo ongoing salary expense</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Prone to typos, missed leads, and staff turnover</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        SaaS Chatbot Tools (ManyChat)
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">Rules-based; breaks when customers ask new questions</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">$50–$150/mo per connected account</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Requires continuous manual rule updating</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        Doing It Yourself (Founder Manual)
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">Whenever founder is free; high burnout</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">Saves cash upfront, costs massive founder time</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Bottleneck: Founder cannot focus on sales and growth</td>
-    </tr>
-  
+            <tr style="background:rgba(3, 105, 161, 0.03);">
+              <td style="font-weight:700; color:var(--brand-primary); font-size:0.9rem;">
+                <span class="badge-recommended" style="display:inline-block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:#ECFDF5; color:#047857; padding:0.18rem 0.45rem; border-radius:4px; margin-right:0.35rem; border:1px solid #A7F3D0;">Recommended</span>AIDigiTools Automate Package
+              </td>
+              <td style="font-size:0.88rem; color:#047857; font-weight:600;">Instant (&lt;2 seconds) 24/7/365</td>
+              <td style="font-size:0.85rem; color:#047857; font-weight:600;">WhatsApp AI + Calendar Sync + n8n Pipelines</td>
+              <td style="font-size:0.88rem; font-weight:600; color:#047857;">One-time Rs. 65,000 sprint ($0/mo markups)</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">SaaS Bots (Wati / ManyChat)</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">Instant button menus only</td>
+              <td style="font-size:0.85rem; color:var(--color-text-muted);">Rigid decision trees (fails on natural text)</td>
+              <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">$79–$299/mo per-contact penalty fees</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">Manual Customer Support VA</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">5–45 minutes (Unavailable at night)</td>
+              <td style="font-size:0.85rem; color:var(--color-text-muted);">Manual copy-pasting to Google Sheets</td>
+              <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Rs. 50,000–90,000/mo salary per agent</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">Zapier Cloud Workflows</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">Near instant (1–5 min polling)</td>
+              <td style="font-size:0.85rem; color:var(--color-text-muted);">Linear app triggers only (no AI reasoning)</td>
+              <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">$299–$799/mo high-volume task surcharges</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -469,125 +672,86 @@
       <div class="details-box">
         <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
         <ul style="list-style:none; padding:0; margin:0;">
-          
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Official Meta WhatsApp Cloud API AI bot trained on your services and FAQs
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Automated lead intake qualifying prospect budget, timeline, and requirements
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Direct synchronization with Google Calendar, HubSpot, GoHighLevel, or Google Sheets
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> 3 Tailored n8n workflow pipelines eliminating repetitive daily tasks
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Automated PDF invoice generation and payment reminder notifications
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> 30 Days of included maintenance, prompt tuning, and system monitoring
-    </li>
-  
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Official Meta WhatsApp Business Cloud API green-badge verification &amp; webhook bridge
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Conversational AI system prompt architecture trained on your complete product/service FAQ
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Bi-directional Google Calendar appointment booking with automated meeting link generation
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Hardened Docker n8n VPS deployment executing unlimited automated workflows
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Instant Telegram/WhatsApp hot-lead alerts with customer summaries dispatched to the founder
+          </li>
         </ul>
       </div>
 
       <div class="details-box">
         <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Execution &amp; Handover Process</h2>
         <ol style="padding-left:1.25rem; margin:0; line-height:1.7; font-size:0.9rem; color:var(--color-text-body);">
-          <li><strong>Step 1 (Intake):</strong> Send project specifications or document to our WhatsApp desk (+92 332 6861112).</li>
-          <li><strong>Step 2 (Settlement):</strong> Settle the transparent PKR or USD quote locally via EasyPaisa, JazzCash, SadaPay, or Stripe/Wise.</li>
-          <li><strong>Step 3 (Engineering):</strong> Our technical or editorial desk processes your order within the guaranteed SLA window (10–14 Days SLA).</li>
-          <li><strong>Step 4 (Handover):</strong> Receive your verified deliverable, telemetry report, or Git repository with post-delivery warranty support.</li>
+          <li><strong>Step 1 (Intake):</strong> Submit your business FAQ document and WhatsApp phone number (+92 332 6861112).</li>
+          <li><strong>Step 2 (Prototype):</strong> Test your interactive AI WhatsApp bot on a staging sandbox within 72 hours.</li>
+          <li><strong>Step 3 (Integration):</strong> We deploy your private n8n VPS, configure Calendar sync, and connect CRM endpoints.</li>
+          <li><strong>Step 4 (Handover):</strong> We switch the bot to your live phone number, conduct live test bookings, and activate 30-day warranty.</li>
         </ol>
       </div>
     </section>
 
-    <!-- SECTION: BENCHMARK COMPARISON MATRIX -->
-    <section style="margin:2.5rem 0;">
-      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.4rem;">Automate Package vs Hiring Manual Support Staff</h2>
-      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0 0 1.25rem;">Side-by-side comparison illustrating why verified engineering standards outperform unmanaged alternatives.</p>
-      
-      <div class="table-container">
-        <table class="decision-table">
-          <thead>
-            <tr>
-              <th style="width:25%; background:var(--bg-subtle);">Dimension</th>
-              <th style="width:40%; background:var(--bg-subtle); color:#047857;">AIDigiTools Automation Suite</th>
-              <th style="width:35%; background:var(--bg-subtle); color:var(--color-text-muted);">Hiring Manual Virtual Assistants</th>
-            </tr>
-          </thead>
-          <tbody>
-            
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Speed of Response</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Instant (sub-second) responses 24/7/365</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Minutes or hours delay, zero response during nights</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Human Error</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">0% Data entry mistakes between WhatsApp, CRM, and sheets</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Frequent manual data entry and scheduling blunders</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Cost</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">One-time investment + negligible server cost ($10/mo)</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Recurring salaries of Rs. 40,000–80,000/mo every month</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Scalability</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Handles 1,000 concurrent customer inquiries effortlessly</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Requires hiring more staff as volume grows</td>
-    </tr>
-  
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- SECTION: FAQS -->
+    <!-- SECTION: 8 COMPREHENSIVE FAQS -->
     <section style="margin:2.5rem 0;">
       <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
       
-    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-      <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can the bot transfer hot leads to my personal phone?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes! When a prospect indicates high buying intent or requests human support, the bot immediately triggers an instant WhatsApp notification with the customer summary.</p>
-    </div>
-  
-
-    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-      <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Do I get ownership of the automation workflows?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes. All n8n workflows and prompt architectures are exported and handed over with full documentation.</p>
-    </div>
-  
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What is included in the Automate Package?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">The Automate Package includes a 24/7 autonomous WhatsApp Business AI concierge (Meta Cloud API), automated lead qualification and conversational FAQ handling, 2-way Google Calendar meeting booking, self-hosted n8n workflow pipelines on your private VPS, real-time Google Sheets/CRM sync, instant founder WhatsApp escalation alerts, and 30 days of warranty tuning.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How does the WhatsApp AI bot book meetings into Google Calendar?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Using bi-directional function calling, the AI agent checks real-time slot availability directly against your Google Calendar mid-chat, presents open time slots to the prospect, locks in their chosen time, generates the Google Meet invitation, and dispatches SMS/WhatsApp confirmations automatically.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can the bot understand Roman Urdu and localized Pakistani queries?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes. Our AI models are engineered with customized phonetic dictionaries and prompt guardrails that understand English, conversational Roman Urdu (e.g. 'bhai rate kya hai', 'appointment kab mil sakti hai'), and standard Urdu script with remarkable context accuracy.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What happens when a customer requests a human or is ready to pay?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">When a customer requests a human representative, raises an edge-case complaint, or expresses high intent to purchase, the bot instantly triggers a hot-lead webhook that dispatches a formatted alert with the conversation summary and customer phone number to your personal WhatsApp.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Where are the automation workflows hosted and are there task limits?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">All automation workflows are hosted on your own dedicated Virtual Private Server (VPS) running Dockerized n8n. Because the server is entirely yours, you can execute hundreds of thousands of webhook runs and background automations with zero per-task surcharges.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can this connect to our existing Google Sheets, HubSpot, or Shopify?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes. n8n integrates seamlessly with over 400 platforms, including Google Sheets, Airtable, HubSpot, Shopify, WooCommerce, Slack, Telegram, and relational SQL databases (PostgreSQL/MySQL).</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What ongoing software fees will our business have to pay?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">You only pay the raw cost of your VPS server (~$5 to $10/month) and your direct WhatsApp/OpenAI API usage at cost price (typically a few dollars per month). You never pay monthly subscription fees to AIDigiTools, Zapier, or ManyChat.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How long does implementation take and what warranty is included?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">The complete Automate Package is deployed, tested, and handed over within 7 to 10 business days. Following live launch, you receive 30 days of complimentary engineering warranty covering prompt tuning, workflow adjustments, and staff training.</p>
+      </div>
     </section>
 
     <!-- SECTION: RETURN TO HUB -->
     <section style="background:var(--bg-surface); border:1.5px solid var(--color-border); border-radius:12px; padding:2rem; text-align:center; margin:3rem 0;">
-      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Need a Custom Scope or Bundled Package?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Explore our complete catalog of 16 digital domains or choose an all-in-one bundled package to save up to 40% on overall project cost.</p>
+      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Ready to Put Your Operations on Autopilot?</h3>
+      <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Chat with our automation architect on WhatsApp to see a live demo of the AI Concierge booking appointments.</p>
       <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
-        <a href="../services.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem;">
-          View All Services &amp; Bundled Packages →
+        <a href="whatsapp-automation.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600;">
+          WhatsApp Service Detail →
         </a>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20have%20a%20custom%20service%20inquiry." target="_blank" rel="noopener noreferrer" class="btn-main-order" style="font-size:0.92rem;">
-          Custom Project Consultation
+        <a href="n8n-workflow-automation.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600;">
+          n8n Workflow Detail →
+        </a>
+        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Automate%20Package%20(Rs.%2065%2C000%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-main-order" style="font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; background:var(--brand-primary); color:#FFFFFF;">
+          Order Automate Package (WhatsApp)
         </a>
       </div>
     </section>
@@ -600,13 +764,13 @@
         <p style="font-size:0.85rem; color:var(--color-text-muted); line-height:1.5;">Full-stack digital, AI and automation partner in Pakistan. One partner instead of ten freelancers.</p>
       </div>
       <div>
-        <h4 style="font-size:0.92rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Related Services</h4>
+        <h4 style="font-size:0.92rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Bundled Packages</h4>
         <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem; line-height:1.8;">
-          <li><a href="turnitin-plagiarism-report.html" style="color:var(--color-text-body); text-decoration:none;">Turnitin Similarity Check</a></li>
-          <li><a href="google-play-20-testers.html" style="color:var(--color-text-body); text-decoration:none;">Google Play 20-Testers QA</a></li>
-          <li><a href="ai-voice-agents.html" style="color:var(--color-text-body); text-decoration:none;">AI Voice Phone Agents</a></li>
-          <li><a href="n8n-workflow-automation.html" style="color:var(--color-text-body); text-decoration:none;">n8n Workflow Automation</a></li>
           <li><a href="launch-package.html" style="color:var(--color-text-body); text-decoration:none;">Launch Startup Package</a></li>
+          <li><a href="grow-package.html" style="color:var(--color-text-body); text-decoration:none;">Grow Marketing Package</a></li>
+          <li><a href="automate-package.html" style="color:var(--color-text-body); text-decoration:none;">Automate Operations Package</a></li>
+          <li><a href="business-brain-package.html" style="color:var(--color-text-body); text-decoration:none;">Business Brain Package</a></li>
+          <li><a href="secure-save-package.html" style="color:var(--color-text-body); text-decoration:none;">Secure &amp; Save Package</a></li>
         </ul>
       </div>
       <div>
