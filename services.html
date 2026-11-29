@@ -572,6 +572,46 @@
       color: #FFFFFF;
     }
 
+    /* Architectural Decision Matrix Styling (Unslop) */
+    .decision-matrix-card {
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 3.5rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .matrix-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand-primary);
+    }
+    .table-container {
+      overflow-x: auto;
+      margin-top: 1.25rem;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+    }
+    .decision-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .decision-table th, .decision-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+    .decision-table th {
+      background: var(--bg-subtle);
+      color: var(--color-text-title);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
     /* Savings Calculator Card */
     .calculator-box {
       background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
@@ -1277,6 +1317,72 @@
           <a href="services/saas-cost-optimization.html" style="display:inline-block; margin-top:0.5rem; font-size:0.8rem; font-weight:600; color:var(--brand-primary); text-decoration:none;">View Full Details &amp; Comparison →</a>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION: ARCHITECTURAL DECISION & FRAMEWORK SELECTOR (UNSLOP)
+         ======================================================== -->
+    <section class="decision-matrix-card">
+      <div class="matrix-eyebrow">ARCHITECTURAL SELECTION MATRIX</div>
+      <h2 style="font-size:1.75rem; font-weight:800; color:var(--color-text-title); margin:0.4rem 0 0.5rem;">How to Select the Right Digital &amp; AI Architecture</h2>
+      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0 0 1.5rem;">Objective decision heuristics to guide founders and technical leads in selecting the optimal technology stack and avoiding costly architectural rewrites.</p>
+      
+      <div class="table-container">
+        <table class="decision-table">
+          <thead>
+            <tr>
+              <th style="width:25%;">Business Goal / Problem</th>
+              <th style="width:30%;">Recommended Architecture</th>
+              <th style="width:27%;">Production Advantage</th>
+              <th style="width:18%;">Dedicated Spec</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title);">Internal Knowledge &amp; Company SOPs</td>
+              <td><strong>Enterprise RAG (LangGraph + Vector DB)</strong></td>
+              <td style="color:#047857; font-weight:600;">Zero hallucinations, source citations &amp; local data privacy</td>
+              <td><a href="services/ai-business-brain.html" style="color:var(--brand-primary); font-weight:700; text-decoration:none;">Explore Brain →</a></td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title);">Customer Inbound Calling &amp; Booking</td>
+              <td><strong>Low-Latency Voice AI (Vapi / Retell)</strong></td>
+              <td style="color:#047857; font-weight:600;">Sub-second conversational response, 24/7 calendar booking</td>
+              <td><a href="services/ai-voice-agents.html" style="color:var(--brand-primary); font-weight:700; text-decoration:none;">Explore Voice →</a></td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title);">Zapier Multi-Task Cost Overrun</td>
+              <td><strong>Self-Hosted n8n on Docker VPS</strong></td>
+              <td style="color:#047857; font-weight:600;">Unlimited task executions, $0 task fees, full .json ownership</td>
+              <td><a href="services/n8n-workflow-automation.html" style="color:var(--brand-primary); font-weight:700; text-decoration:none;">Explore n8n →</a></td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title);">Google Play 2024–2026 Developer Policy</td>
+              <td><strong>20 Physical Device Closed Testing Ring</strong></td>
+              <td style="color:#047857; font-weight:600;">14 Continuous days, real device telemetry, 98% pass rate</td>
+              <td><a href="services/google-play-20-testers.html" style="color:var(--brand-primary); font-weight:700; text-decoration:none;">Explore QA →</a></td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title);">Broken AI Prototype (Cursor/Lovable)</td>
+              <td><strong>Senior Vibe-Coding Rescue &amp; Hardening</strong></td>
+              <td style="color:#047857; font-weight:600;">Saves 70% of rewrite budget by fixing root-cause bugs</td>
+              <td><a href="services/vibe-coding-rescue.html" style="color:var(--brand-primary); font-weight:700; text-decoration:none;">Explore Rescue →</a></td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title);">Thesis / Research Paper Plagiarism</td>
+              <td><strong>Official Turnitin No-Repository Scan</strong></td>
+              <td style="color:#047857; font-weight:600;">100% Private, zero database retention, university safe</td>
+              <td><a href="services/turnitin-plagiarism-report.html" style="color:var(--brand-primary); font-weight:700; text-decoration:none;">Explore Turnitin →</a></td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title);">High Google Workspace / M365 Fees</td>
+              <td><strong>Cloudflare Free Email Routing to Gmail</strong></td>
+              <td style="color:#047857; font-weight:600;">$0/mo lifetime fee, unlimited addresses, full SPF/DKIM</td>
+              <td><a href="services/zero-cost-custom-email.html" style="color:var(--brand-primary); font-weight:700; text-decoration:none;">Explore Email →</a></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 

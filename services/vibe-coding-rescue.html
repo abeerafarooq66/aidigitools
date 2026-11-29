@@ -154,14 +154,16 @@
   <script defer src="../assets/analytics-events.js"></script>
 
   <style>
+    /* Unslopped Quiet Chrome & Architectural Tokens */
     .breadcrumb-nav {
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       font-size: 0.85rem;
       color: var(--color-text-muted);
     }
     .breadcrumb-nav a {
       color: var(--brand-primary);
       text-decoration: none;
+      font-weight: 500;
     }
     .breadcrumb-nav a:hover {
       text-decoration: underline;
@@ -172,20 +174,21 @@
       margin-bottom: 2rem;
     }
     .service-detail-title {
-      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+      font-size: clamp(1.85rem, 3.2vw, 2.4rem);
       font-weight: 800;
       color: var(--color-text-title);
       line-height: 1.2;
-      margin: 0.5rem 0 1rem;
+      margin: 0.4rem 0 0.85rem;
+      letter-spacing: -0.02em;
     }
     .direct-answer-card {
       background: var(--color-surface);
       border: 1.5px solid var(--color-border);
       border-left: 4px solid var(--brand-primary);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 1.25rem 1.5rem;
       margin: 1.25rem 0;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
     }
     .direct-answer-card h2 {
       font-size: 1.15rem;
@@ -194,16 +197,16 @@
       margin: 0 0 0.5rem;
     }
     .pricing-cta-strip {
-      background: var(--accent-primary-soft);
-      border: 1.5px solid var(--accent-primary-border);
+      background: var(--bg-surface);
+      border: 1.5px solid var(--color-border);
       border-radius: 12px;
       padding: 1.5rem 1.75rem;
-      margin: 1.5rem 0;
+      margin: 1.75rem 0;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 1.25rem;
     }
     .price-display {
       font-size: 1.85rem;
@@ -211,60 +214,80 @@
       color: var(--color-text-title);
     }
     .price-display span {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 500;
       color: var(--color-text-muted);
       display: block;
+      margin-top: 0.15rem;
     }
     .btn-main-order {
       background: var(--brand-primary);
       color: #FFFFFF;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
-      padding: 0.85rem 1.75rem;
+      padding: 0.85rem 1.6rem;
       border-radius: 8px;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      transition: background 0.2s ease;
+      transition: background 0.15s ease;
     }
     .btn-main-order:hover {
       background: #0284C7;
       color: #FFFFFF;
     }
-    .comparison-table-wrap {
-      overflow-x: auto;
-      margin: 2rem 0;
-      border: 1px solid var(--color-border);
-      border-radius: 10px;
+    
+    /* Architectural Decision Card */
+    .decision-matrix-card {
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin: 2.5rem 0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
-    .comparison-table {
+    .decision-matrix-card h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--color-text-title);
+      margin: 0.35rem 0 0.5rem;
+    }
+    .matrix-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand-primary);
+    }
+
+    .table-container {
+      overflow-x: auto;
+      margin-top: 1.25rem;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+    }
+    .decision-table {
       width: 100%;
       border-collapse: collapse;
       text-align: left;
-      font-size: 0.9rem;
     }
-    .comparison-table th, .comparison-table td {
-      padding: 0.9rem 1.1rem;
+    .decision-table th, .decision-table td {
+      padding: 0.85rem 1rem;
       border-bottom: 1px solid var(--color-border-subtle);
     }
-    .comparison-table th {
-      background: var(--bg-subtle);
-      font-weight: 700;
-      color: var(--color-text-title);
-    }
+
     .details-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
+      gap: 1.75rem;
       margin: 2rem 0;
     }
     .details-box {
       background: var(--color-surface);
       border: 1px solid var(--color-border);
-      border-radius: 12px;
-      padding: 1.75rem;
+      border-radius: 10px;
+      padding: 1.5rem;
     }
   </style>
 </head>
@@ -301,16 +324,16 @@
   </header>
 
   <main class="container" id="main">
-    <div class="breadcrumb-nav">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
       <a href="../index.html">Home</a> &gt; 
       <a href="../services.html">Services &amp; Packages</a> &gt; 
       <a href="../services.html#dev">Developer Compliance & QA</a> &gt; 
-      <span>Vibe-Coding Rescue & AI-Generated Code Hardening</span>
-    </div>
+      <span aria-current="page">Vibe-Coding Rescue & AI-Generated Code Hardening</span>
+    </nav>
 
     <section class="service-detail-hero">
-      <div style="display:inline-flex; align-items:center; gap:0.5rem; font-size:0.82rem; font-weight:700; color:var(--brand-primary); text-transform:uppercase; letter-spacing:0.04em;">
-        <span>●</span> Developer Compliance & QA • 🕒 2–5 Days Turnaround
+      <div style="font-size:0.8rem; font-weight:700; color:var(--brand-primary); text-transform:uppercase; letter-spacing:0.04em;">
+        Developer Compliance & QA • 2–5 Days SLA
       </div>
       <h1 class="service-detail-title">Vibe-Coding Rescue & AI Codebase Hardening</h1>
 
@@ -323,16 +346,16 @@
 
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.25rem;">
         
-    <span class="trust-pill" style="display:inline-flex; align-items:center; gap:0.35rem; background:var(--bg-subtle); border:1px solid var(--color-border-subtle); border-radius:9999px; padding:0.35rem 0.8rem; font-size:0.82rem; font-weight:600; color:var(--color-text-body);">🛠️ Senior Engineering Review</span>
+    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">SENIOR ENGINEER AUDIT</span>
   
 
-    <span class="trust-pill" style="display:inline-flex; align-items:center; gap:0.35rem; background:var(--bg-subtle); border:1px solid var(--color-border-subtle); border-radius:9999px; padding:0.35rem 0.8rem; font-size:0.82rem; font-weight:600; color:var(--color-text-body);">🔒 Security Vulnerability Elimination</span>
+    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">SECURITY HARDENING</span>
   
 
-    <span class="trust-pill" style="display:inline-flex; align-items:center; gap:0.35rem; background:var(--bg-subtle); border:1px solid var(--color-border-subtle); border-radius:9999px; padding:0.35rem 0.8rem; font-size:0.82rem; font-weight:600; color:var(--color-text-body);">🗄️ Database Normalization</span>
+    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">DB NORMALIZATION</span>
   
 
-    <span class="trust-pill" style="display:inline-flex; align-items:center; gap:0.35rem; background:var(--bg-subtle); border:1px solid var(--color-border-subtle); border-radius:9999px; padding:0.35rem 0.8rem; font-size:0.82rem; font-weight:600; color:var(--color-text-body);">🚀 Production Deployment Ready</span>
+    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">PRODUCTION READY</span>
   
       </div>
 
@@ -348,91 +371,158 @@
       </div>
     </section>
 
+    <!-- SECTION: ARCHITECTURAL DECISION MATRIX -->
+    <section class="decision-matrix-card">
+      <div class="matrix-eyebrow">ARCHITECTURAL SELECTION MATRIX</div>
+      <h2>Codebase Remediation Decision Matrix: Refactor vs Rewrite vs Scrap</h2>
+      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Standardized evaluation criteria based on production reliability, compliance, and total cost of ownership.</p>
+      
+      <div class="table-container">
+        <table class="decision-table">
+          <thead>
+            <tr>
+              
+    <th style="width:28%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Codebase Condition</th>
+  
+    <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Recommended Approach</th>
+  
+    <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Cost Impact</th>
+  
+    <th style="width:26%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Timeline</th>
+  
+            </tr>
+          </thead>
+          <tbody>
+            
+    <tr style="background:rgba(3, 105, 161, 0.03);">
+      <td style="font-weight:700; color:var(--brand-primary); font-size:0.9rem;">
+        ★ Working UI with broken DB/Auth
+      </td>
+      <td style="font-size:0.88rem; color:var(--color-text-body);">Surgical Hardening (Fix auth hooks, add RLS rules)</td>
+      <td style="font-size:0.85rem; color:var(--color-text-muted);">Lowest: Preserves 80% of existing work</td>
+      <td style="font-size:0.88rem; font-weight:600; color:#047857;">2 to 3 Business Days</td>
+    </tr>
+  
+
+    <tr style="">
+      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
+        Race conditions & looping state
+      </td>
+      <td style="font-size:0.88rem; color:var(--color-text-body);">Refactor State Layer (TanStack Query / Zustand rewrite)</td>
+      <td style="font-size:0.85rem; color:var(--color-text-muted);">Moderate: Fixes data flow without touching layout</td>
+      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">3 to 5 Business Days</td>
+    </tr>
+  
+
+    <tr style="">
+      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
+        Spaghetti code >10k lines
+      </td>
+      <td style="font-size:0.88rem; color:var(--color-text-body);">Modular Extract (Keep backend endpoints, clean frontend)</td>
+      <td style="font-size:0.85rem; color:var(--color-text-muted);">Balanced: Eliminates zombie dependencies</td>
+      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">1 to 2 Weeks</td>
+    </tr>
+  
+
+    <tr style="">
+      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
+        Hallucinated non-existent APIs
+      </td>
+      <td style="font-size:0.88rem; color:var(--color-text-body);">Clean API Rewire (Replace imaginary SDKs with real REST)</td>
+      <td style="font-size:0.85rem; color:var(--color-text-muted);">Low: Point endpoints to working external APIs</td>
+      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">2 to 4 Business Days</td>
+    </tr>
+  
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- SECTION: FEATURES & SCOPE OF WORK -->
     <section class="details-grid">
       <div class="details-box">
-        <h2 style="font-size:1.35rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
+        <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
         <ul style="list-style:none; padding:0; margin:0;">
           
-    <li style="padding:0.4rem 0 0.4rem 1.4rem; position:relative; font-size:0.92rem; color:var(--color-text-body);">
-      <span style="position:absolute; left:0; color:#047857; font-weight:bold;">✓</span> Comprehensive code audit identifying broken dependencies and logic deadlocks
+    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+      <span style="position:absolute; left:0; color:#047857; font-weight:700;">✓</span> Comprehensive code audit identifying broken dependencies and logic deadlocks
     </li>
   
 
-    <li style="padding:0.4rem 0 0.4rem 1.4rem; position:relative; font-size:0.92rem; color:var(--color-text-body);">
-      <span style="position:absolute; left:0; color:#047857; font-weight:bold;">✓</span> Authentication hardening (Supabase Auth, NextAuth, Clerk) and role-based access
+    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+      <span style="position:absolute; left:0; color:#047857; font-weight:700;">✓</span> Authentication hardening (Supabase Auth, NextAuth, Clerk) and role-based access
     </li>
   
 
-    <li style="padding:0.4rem 0 0.4rem 1.4rem; position:relative; font-size:0.92rem; color:var(--color-text-body);">
-      <span style="position:absolute; left:0; color:#047857; font-weight:bold;">✓</span> Database indexing, foreign key constraints, and RLS (Row Level Security) rules
+    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+      <span style="position:absolute; left:0; color:#047857; font-weight:700;">✓</span> Database indexing, foreign key constraints, and RLS (Row Level Security) rules
     </li>
   
 
-    <li style="padding:0.4rem 0 0.4rem 1.4rem; position:relative; font-size:0.92rem; color:var(--color-text-body);">
-      <span style="position:absolute; left:0; color:#047857; font-weight:bold;">✓</span> Removal of hallucinated packages and replacement with verified libraries
+    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+      <span style="position:absolute; left:0; color:#047857; font-weight:700;">✓</span> Removal of hallucinated packages and replacement with verified libraries
     </li>
   
 
-    <li style="padding:0.4rem 0 0.4rem 1.4rem; position:relative; font-size:0.92rem; color:var(--color-text-body);">
-      <span style="position:absolute; left:0; color:#047857; font-weight:bold;">✓</span> Deployment to production infrastructure with automated error tracking
+    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+      <span style="position:absolute; left:0; color:#047857; font-weight:700;">✓</span> Deployment to production infrastructure with automated error tracking
     </li>
   
         </ul>
       </div>
 
       <div class="details-box">
-        <h2 style="font-size:1.35rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">How It Works &amp; Fulfillment Flow</h2>
-        <ol style="padding-left:1.25rem; margin:0; line-height:1.7; font-size:0.92rem; color:var(--color-text-body);">
-          <li><strong>Step 1:</strong> Click the WhatsApp Order button to submit your request or file directly to our Islamabad support desk.</li>
-          <li><strong>Step 2:</strong> Settle the fixed PKR or USD amount locally via EasyPaisa, JazzCash, SadaPay, Raast, or Stripe/Wise.</li>
-          <li><strong>Step 3:</strong> Our engineering or editorial desk processes your order within the designated SLA timeframe (🕒 2–5 Days Turnaround).</li>
-          <li><strong>Step 4:</strong> Receive your verified deliverable, report, or system handover with our post-delivery warranty support.</li>
+        <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Execution &amp; Handover Process</h2>
+        <ol style="padding-left:1.25rem; margin:0; line-height:1.7; font-size:0.9rem; color:var(--color-text-body);">
+          <li><strong>Step 1 (Intake):</strong> Send project specifications or document to our WhatsApp desk (+92 332 6861112).</li>
+          <li><strong>Step 2 (Settlement):</strong> Settle the transparent PKR or USD quote locally via EasyPaisa, JazzCash, SadaPay, or Stripe/Wise.</li>
+          <li><strong>Step 3 (Engineering):</strong> Our technical or editorial desk processes your order within the guaranteed SLA window (2–5 Days SLA).</li>
+          <li><strong>Step 4 (Handover):</strong> Receive your verified deliverable, telemetry report, or Git repository with post-delivery warranty support.</li>
         </ol>
       </div>
     </section>
 
-    <!-- SECTION: COMPARISON MATRIX -->
-    <section style="margin:3rem 0;">
-      <h2 style="font-size:1.5rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Senior Code Hardening vs Starting From Scratch</h2>
-      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0 0 1.25rem;">Why professional engineering and verified standards matter for critical projects.</p>
+    <!-- SECTION: BENCHMARK COMPARISON MATRIX -->
+    <section style="margin:2.5rem 0;">
+      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.4rem;">Senior Code Rescue vs Scrapping & Starting Over</h2>
+      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0 0 1.25rem;">Side-by-side comparison illustrating why verified engineering standards outperform unmanaged alternatives.</p>
       
-      <div class="comparison-table-wrap">
-        <table class="comparison-table">
+      <div class="table-container">
+        <table class="decision-table">
           <thead>
             <tr>
-              <th style="width:25%;">Comparison Dimension</th>
-              <th style="width:40%;">AIDigiTools Code Rescue</th>
-              <th style="width:35%;">Scrapping & Starting From Scratch</th>
+              <th style="width:25%; background:var(--bg-subtle);">Dimension</th>
+              <th style="width:40%; background:var(--bg-subtle); color:#047857;">AIDigiTools Code Rescue</th>
+              <th style="width:35%; background:var(--bg-subtle); color:var(--color-text-muted);">Scrapping & Starting From Scratch</th>
             </tr>
           </thead>
           <tbody>
             
     <tr>
-      <td style="font-weight:600; color:var(--color-text-title);">Cost Efficiency</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light);">Saves 70% of budget by preserving working business logic</td>
-      <td style="color:var(--color-text-muted);">Expensive: forces you to repay for 100% of the build</td>
+      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Cost Efficiency</td>
+      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Saves 70% of budget by preserving working business logic</td>
+      <td style="color:var(--color-text-muted); font-size:0.88rem;">Expensive: forces you to repay for 100% of the build</td>
     </tr>
   
 
     <tr>
-      <td style="font-weight:600; color:var(--color-text-title);">Speed</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light);">Resolved in 2 to 5 business days</td>
-      <td style="color:var(--color-text-muted);">Takes 6 to 12 weeks of redevelopment</td>
+      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Speed</td>
+      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Resolved in 2 to 5 business days</td>
+      <td style="color:var(--color-text-muted); font-size:0.88rem;">Takes 6 to 12 weeks of redevelopment</td>
     </tr>
   
 
     <tr>
-      <td style="font-weight:600; color:var(--color-text-title);">Hardening</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light);">Fixes database leaks, unhandled promises, and auth bypasses</td>
-      <td style="color:var(--color-text-muted);">New agency might introduce different architectural flaws</td>
+      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Hardening</td>
+      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Fixes database leaks, unhandled promises, and auth bypasses</td>
+      <td style="color:var(--color-text-muted); font-size:0.88rem;">New agency might introduce different architectural flaws</td>
     </tr>
   
 
     <tr>
-      <td style="font-weight:600; color:var(--color-text-title);">Future AI Usability</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light);">Cleans code comments and schemas so Cursor works better</td>
-      <td style="color:var(--color-text-muted);">Heavy codebases that confuse AI assistants again</td>
+      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Future AI Usability</td>
+      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Cleans code comments and schemas so Cursor works better</td>
+      <td style="color:var(--color-text-muted); font-size:0.88rem;">Heavy codebases that confuse AI assistants again</td>
     </tr>
   
           </tbody>
@@ -441,16 +531,16 @@
     </section>
 
     <!-- SECTION: FAQS -->
-    <section style="margin:3rem 0;">
-      <h2 style="font-size:1.5rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
+    <section style="margin:2.5rem 0;">
+      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
       
-    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:8px; margin-bottom:0.75rem; padding:1.2rem;">
+    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
       <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Why do vibe-coded apps eventually break?</h3>
       <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">AI coding tools write functions well in isolation but lose architectural context as codebases grow beyond 2,000 lines, creating subtle race conditions, duplicate database calls, and unhandled promise rejections.</p>
     </div>
   
 
-    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:8px; margin-bottom:0.75rem; padding:1.2rem;">
+    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
       <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can you deploy my app to a live custom domain once fixed?</h3>
       <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes! We configure your domain, SSL certificates, environment variables, and production host (Vercel, Supabase, or VPS) as part of the rescue sprint.</p>
     </div>
@@ -458,11 +548,11 @@
     </section>
 
     <!-- SECTION: RETURN TO HUB -->
-    <section style="background:var(--bg-subtle); border:1px solid var(--color-border); border-radius:12px; padding:2rem; text-align:center; margin:3rem 0;">
-      <h3 style="font-size:1.35rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Need a Custom Scope or Multiple Services?</h3>
-      <p style="font-size:0.95rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Explore our full catalog of 16 digital domains or choose an all-in-one bundled package to save up to 40% on total project cost.</p>
+    <section style="background:var(--bg-surface); border:1.5px solid var(--color-border); border-radius:12px; padding:2rem; text-align:center; margin:3rem 0;">
+      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Need a Custom Scope or Bundled Package?</h3>
+      <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Explore our complete catalog of 16 digital domains or choose an all-in-one bundled package to save up to 40% on overall project cost.</p>
       <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
-        <a href="../services.html" class="btn-main-order" style="background:var(--color-surface); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem;">
+        <a href="../services.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem;">
           View All Services &amp; Bundled Packages →
         </a>
         <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20have%20a%20custom%20service%20inquiry." target="_blank" rel="noopener noreferrer" class="btn-main-order" style="font-size:0.92rem;">
@@ -475,11 +565,11 @@
   <footer style="background:var(--color-surface); border-top:1px solid var(--color-border); padding:3rem 0 2rem; margin-top:3rem;">
     <div class="container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; margin-bottom:2rem;">
       <div>
-        <h4 style="font-size:1.1rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
-        <p style="font-size:0.85rem; color:var(--color-text-muted); line-height:1.5;">Your full-stack digital, AI and automation partner in Pakistan. One partner instead of ten freelancers.</p>
+        <h4 style="font-size:1.05rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
+        <p style="font-size:0.85rem; color:var(--color-text-muted); line-height:1.5;">Full-stack digital, AI and automation partner in Pakistan. One partner instead of ten freelancers.</p>
       </div>
       <div>
-        <h4 style="font-size:0.95rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Related Services</h4>
+        <h4 style="font-size:0.92rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Related Services</h4>
         <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem; line-height:1.8;">
           <li><a href="turnitin-plagiarism-report.html" style="color:var(--color-text-body); text-decoration:none;">Turnitin Similarity Check</a></li>
           <li><a href="google-play-20-testers.html" style="color:var(--color-text-body); text-decoration:none;">Google Play 20-Testers QA</a></li>
@@ -489,7 +579,7 @@
         </ul>
       </div>
       <div>
-        <h4 style="font-size:0.95rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Popular Tools</h4>
+        <h4 style="font-size:0.92rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Popular Tools</h4>
         <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem; line-height:1.8;">
           <li><a href="../tools/chatgpt-plus.html" style="color:var(--color-text-body); text-decoration:none;">ChatGPT Plus Pakistan</a></li>
           <li><a href="../tools/claude-pro.html" style="color:var(--color-text-body); text-decoration:none;">Claude Pro Pakistan</a></li>
@@ -498,7 +588,7 @@
         </ul>
       </div>
       <div>
-        <h4 style="font-size:0.95rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Support &amp; Trust</h4>
+        <h4 style="font-size:0.92rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Support &amp; Trust</h4>
         <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem; line-height:1.8;">
           <li><a href="../contact.html" style="color:var(--color-text-body); text-decoration:none;">WhatsApp Help Desk</a></li>
           <li><a href="../policies.html" style="color:var(--color-text-body); text-decoration:none;">Privacy &amp; Warranties</a></li>

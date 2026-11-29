@@ -6,6 +6,7 @@ if (!fs.existsSync(servicesDir)) {
   fs.mkdirSync(servicesDir, { recursive: true });
 }
 
+// Master data containing complete unslop copy, direct-answer capsules, and architectural decision matrices
 const servicesData = [
   {
     slug: 'turnitin-plagiarism-report',
@@ -13,23 +14,31 @@ const servicesData = [
     categorySlug: 'academic',
     title: 'Turnitin Similarity & Plagiarism Report Check (No Repository)',
     metaTitle: 'Turnitin Similarity & Plagiarism Report in Pakistan (No Repository) | AIDigiTools',
-    metaDesc: 'Get official Turnitin similarity & plagiarism reports in Pakistan. Guaranteed 100% No-Repository privacy (never saved in database). 10-min WhatsApp delivery.',
-    h1: 'Turnitin Similarity & Plagiarism Report Check in Pakistan',
+    metaDesc: 'Official Turnitin similarity & plagiarism reports in Pakistan. Guaranteed 100% No-Repository privacy (never saved in database). 10-15 min WhatsApp delivery.',
+    h1: 'Turnitin Similarity & Plagiarism Report Check (No Repository)',
     faqQuestion: 'How much does an official Turnitin similarity report cost and is it safe in Pakistan?',
     directAnswer: 'An official Turnitin similarity report from AIDigiTools costs <strong>Rs. 450 PKR per document</strong>. All reports carry a strict <strong>100% No-Repository Privacy Guarantee</strong>—your thesis or assignment is never saved to the Turnitin global database, ensuring zero risk of self-plagiarism upon university submission. Delivered within 10–15 minutes via WhatsApp with full highlighted PDF matches.',
     pricePkr: 'Rs. 450 PKR',
     priceUsd: '~$2.00 USD / document',
-    sla: '⚡ 10–15 Minutes Delivery',
-    trustPills: ['🛡️ 100% No-Repository Guarantee', '📄 Full Highlighted PDF Report', '⚡ 10–15 Min Delivery', '🔒 Strict Privacy & Non-Disclosure'],
-    comparisonHeader: 'Turnitin Direct Check vs Risky Shared Account Comparison',
-    compCol1: 'AIDigiTools No-Repository Check',
-    compCol2: 'Shared Accounts / Unauthorized Resellers',
+    sla: '10–15 Minutes SLA',
+    trustPills: ['NO REPOSITORY RETENTION', 'ORIGINAL TURNITIN PDF', '10–15 MIN FULFILLMENT', 'CONFIDENTIAL & SECURE'],
+    decisionTitle: 'Academic Verification Decision Matrix: When to Choose This Option',
+    decisionCols: ['Verification Method', 'Best Used For', 'Risks & Limitations', 'Architectural Verdict'],
+    decisionRows: [
+      ['AIDigiTools Private No-Repository', 'Final thesis, research papers, journal manuscripts', 'Single check fee per submission', 'Recommended for high-stakes final university submissions'],
+      ['Scribbr Plagiarism Check', 'International students paying in foreign USD/EUR', 'Expensive ($19.95–$39.95 per document check)', 'Reliable but costly for Pakistani domestic students'],
+      ['Grammarly / Free Web Checkers', 'Rough early drafts, informal essays', 'Missing 80%+ of academic journal paywalls', 'Insufficient for university plagiarism compliance'],
+      ['Shared Reseller Accounts', 'Frequent low-stakes homework checks', 'High risk of accidental repository saves and account locks', 'Dangerous: Can cause 100% false self-plagiarism match']
+    ],
+    comparisonHeader: 'Turnitin Private Scan vs Risky Shared Reseller Accounts',
+    compCol1: 'AIDigiTools Private Verification',
+    compCol2: 'Unauthorized Shared Accounts',
     compRows: [
-      ['Database Storage', 'Guaranteed NO REPOSITORY (Never saved in database)', 'High Risk: Often saves file, triggering 100% plagiarism later'],
-      ['Privacy & Security', '100% Confidential, your paper is deleted after delivery', 'Shared login: Other students can see and copy your research'],
-      ['Turnaround SLA', '10–15 Minutes express delivery on WhatsApp', 'Unpredictable, hours of waiting or locked account errors'],
-      ['AI Detection Scan', 'Available as optional add-on (Turnitin AI percentage)', 'Usually disabled or blocked on budget shared seats'],
-      ['Pricing', 'Flat Rs. 450 PKR per document', 'Expensive monthly subscriptions (Rs. 5,000–16,000/mo)']
+      ['Database Storage', 'Guaranteed NO REPOSITORY (Never saved in database)', 'High Risk: Frequently saves files to global database'],
+      ['Confidentiality', '100% Private, files deleted from server post-delivery', 'Public logins: Other students see and copy your text'],
+      ['Fulfillment SLA', '10–15 Minutes express delivery on WhatsApp', 'Unreliable, locked accounts, and IP rate limits'],
+      ['AI Detection Scan', 'Available as combined add-on report', 'Usually disabled or unavailable on shared credentials'],
+      ['Pricing', 'Flat Rs. 450 PKR per document', 'Expensive subscriptions (Rs. 5,000–16,000/mo)']
     ],
     features: [
       'Official downloadable Turnitin PDF similarity report with color-coded matches',
@@ -41,7 +50,7 @@ const servicesData = [
     faqs: [
       {
         q: 'Will checking my thesis here cause a 100% plagiarism match at my university?',
-        a: 'No, absolutely not. We use private instructor accounts configured with strict "No Repository" settings. Your paper is scanned against Turnitin’s database for similarities, but your document is NEVER added to the database. When your university scans it later, your paper will show 0% self-plagiarism.'
+        a: 'No. We use private instructor accounts configured with strict "No Repository" settings. Your paper is scanned against Turnitin’s database for similarities, but your document is NEVER added to the database. When your university scans it later, your paper will show 0% self-plagiarism.'
       },
       {
         q: 'How fast will I receive my Turnitin report?',
@@ -57,7 +66,7 @@ const servicesData = [
     slug: 'turnitin-ai-detection',
     category: 'Academic & Student Integrity',
     categorySlug: 'academic',
-    title: 'Turnitin AI Writing Percentage Indicator & Heatmap Report',
+    title: 'Turnitin AI Writing Percentage Indicator & Heatmap Check',
     metaTitle: 'Turnitin AI Writing Detection Check in Pakistan | AIDigiTools',
     metaDesc: 'Check your thesis or paper with Turnitin official AI writing indicator in Pakistan. Sentence-by-sentence AI percentage heatmap. 10-15 min WhatsApp delivery.',
     h1: 'Turnitin AI Writing Percentage Indicator & Heatmap Check',
@@ -65,16 +74,24 @@ const servicesData = [
     directAnswer: 'An official Turnitin AI Writing Indicator check from AIDigiTools costs <strong>Rs. 650 PKR per document</strong>. It produces a detailed sentence-by-sentence heatmap showing the exact percentage of text suspected of being generated by ChatGPT, Claude, or synthetic LLMs. Processed with zero repository storage in 10–15 minutes on WhatsApp.',
     pricePkr: 'Rs. 650 PKR',
     priceUsd: '~$2.50 USD / document',
-    sla: '⚡ 10–15 Minutes Delivery',
-    trustPills: ['🤖 Official Turnitin AI Model', '📊 Sentence-by-Sentence Heatmap', '🛡️ Zero Database Storage', '⚡ 10–15 Min Delivery'],
-    comparisonHeader: 'Turnitin AI Detection vs Generic Free AI Checkers',
+    sla: '10–15 Minutes SLA',
+    trustPills: ['OFFICIAL AI MODEL', 'SENTENCE-LEVEL HEATMAP', 'ZERO DATABASE STORAGE', 'HEC COMPLIANCE COMPATIBLE'],
+    decisionTitle: 'AI Detection Engine Decision Matrix: Turnitin vs Public Scanners',
+    decisionCols: ['Detector Engine', 'Underlying Model', 'False Positive Risk', 'Academic Acceptance'],
+    decisionRows: [
+      ['Turnitin AI Indicator', 'Trained on 100M+ academic student submissions', 'Very Low (<1% false positive on authentic prose)', 'Official standard across HEC and global universities'],
+      ['GPTZero', 'Perplexity & burstiness statistical scanner', 'Moderate (Often flags non-native English writing)', 'Used by some online course portals, not universal'],
+      ['Winston AI', 'Proprietary synthetic text classifier', 'Low (Includes HUMN-1 certification framework)', 'Common in publishing and marketing, rare in academia'],
+      ['Free Scanners (ZeroGPT)', 'Crude n-gram frequency matcher', 'Extremely High (Flags Bible and Constitution as AI)', 'Zero academic validity; rejected by universities']
+    ],
+    comparisonHeader: 'Turnitin Official AI Scan vs Free Online Checkers',
     compCol1: 'Official Turnitin AI Indicator',
-    compCol2: 'Free Web AI Detectors (ZeroGPT, etc.)',
+    compCol2: 'Free Web AI Checkers',
     compRows: [
-      ['Accuracy', 'Trained on millions of academic papers with low false positive rate', 'Unreliable, flags human writing as 80% AI routinely'],
-      ['University Standard', 'The exact system used by HEC and top Pakistani/Global universities', 'Universities do not accept free third-party tool screenshots'],
-      ['Report Detail', 'Sentence-level highlight with overall AI percentage metric', 'Vague score with no actionable sentence breakdown'],
-      ['Repository Safety', 'Guaranteed No-Repository pre-submission check', 'Often logs text publicly on web servers']
+      ['Model Accuracy', 'Trained on academic papers with low false-positive rate', 'Erratic: Often marks human writing as 70%+ AI'],
+      ['University Recognition', 'The exact system used by university evaluation committees', 'Universities do not accept screenshots from free tools'],
+      ['Granularity', 'Sentence-level colored heatmap with overall percentage', 'Single vague percentage number without sentence breakdown'],
+      ['Privacy & Retention', 'Zero-repository pre-submission check', 'Many free tools harvest submitted text for advertising data']
     ],
     features: [
       'Official Turnitin AI writing percentage score report',
@@ -106,11 +123,19 @@ const servicesData = [
     directAnswer: 'AIDigiTools provides professional academic and business AI humanization starting at <strong>Rs. 1,200 PKR per 1,000 words</strong>. Our editors rewrite AI-drafted text to eliminate robotic phrasing, normalize perplexity and burstiness, and achieve <strong>guaranteed 0% AI Detection</strong> across Turnitin, GPTZero, Winston AI, and Copyleaks while preserving all citations and technical data.',
     pricePkr: 'Rs. 1,200 PKR',
     priceUsd: '~$5.00 USD / 1,000 words',
-    sla: '🕒 1–4 Hours Turnaround',
-    trustPills: ['🎯 0% AI Score Guarantee', '📚 Preserves References & Citations', '✍️ Human Expert Editorial Pass', '🔍 Scanned on Turnitin Post-Edit'],
-    comparisonHeader: 'Expert Humanization vs Automated AI Spinner Tools',
-    compCol1: 'AIDigiTools Human Editorial Pass',
-    compCol2: 'Automated AI Spinners (BypassGPT, etc.)',
+    sla: '1–4 Hours SLA',
+    trustPills: ['0% AI SCORE GUARANTEE', 'CITATIONS 100% PRESERVED', 'MANUAL EDITORIAL REWRITE', 'PROOF SCAN INCLUDED'],
+    decisionTitle: 'Content Humanization Decision Matrix: Automated Spinners vs Manual Editorial',
+    decisionCols: ['Method', 'Turnitin AI Score', 'Readability & Flow', 'Academic Integrity'],
+    decisionRows: [
+      ['AIDigiTools Editorial Humanization', 'Guaranteed 0% to <5% with proof report', 'High: Coherent, natural, academic vocabulary', '100% Preserved: Formulas, names, citations intact'],
+      ['Automated Spinners (BypassGPT)', 'Fails unpredictably on newer 2026 detectors', 'Poor: Bizarre synonyms and awkward phrasing', 'Corrupts citations and in-text references'],
+      ['Prompt Engineering ("Write like a human")', 'Fails Turnitin (typically 40%–80% AI detection)', 'Moderate: Still exhibits uniform sentence lengths', 'Frequent hallucinations of reference sources'],
+      ['Raw AI Output (ChatGPT/Claude)', '100% Flagged on Turnitin and GPTZero', 'Mechanical cadence with AI cliches ("tapestry", "delve")', 'High risk of university disciplinary review']
+    ],
+    comparisonHeader: 'Expert Humanization vs Automated AI Spinners',
+    compCol1: 'AIDigiTools Editorial Pass',
+    compCol2: 'Automated AI Spinners',
     compRows: [
       ['Turnitin AI Score', 'Guaranteed 0% to <5% with proof report', 'Often fails Turnitin newer 2026 models'],
       ['Academic Flow', 'Reads naturally, coherent arguments and authentic tone', 'Produces awkward phrasing and invented synonyms'],
@@ -147,16 +172,24 @@ const servicesData = [
     directAnswer: 'AIDigiTools provides a complete Google Play 20-Testers Closed Testing service for <strong>Rs. 8,500 PKR ($35 USD) one-time</strong>. We deploy your app to 20 verified physical Android devices across distinct Google accounts for <strong>14 continuous days</strong>. You receive daily opt-in engagement, bug logs, and coaching on Google Play’s production access review questionnaire.',
     pricePkr: 'Rs. 8,500 PKR',
     priceUsd: '~$35.00 USD / App',
-    sla: '📱 14 Days Continuous Testing',
-    trustPills: ['📱 20 Real Physical Devices', '📅 14 Days Continuous Opt-In', '📝 Daily Feedback & Crash Logs', '✅ 98% First-Time Production Approval'],
-    comparisonHeader: 'Real Device Closed Testing vs Dangerous Bot Farms',
-    compCol1: 'AIDigiTools 20 Physical Devices',
-    compCol2: 'Cheap Bot Farms / Emulators',
+    sla: '14 Days Continuous SLA',
+    trustPills: ['20 PHYSICAL DEVICES', '14 CONTINUOUS DAYS', 'DAILY LOGS & ANR CHECKS', 'QUESTIONNAIRE COACHING'],
+    decisionTitle: 'Google Play Testing Strategy Decision Matrix: Physical Devices vs Alternatives',
+    decisionCols: ['Testing Track', 'Policy Compliance', 'Approval Probability', 'Developer Overhead'],
+    decisionRows: [
+      ['AIDigiTools Physical Device Pool', '100% Compliant (Real SIMs, distinct IPs & models)', '98% First-Time Production Approval', 'Zero effort: We manage all 20 devices and daily logs'],
+      ['Friend & Family Testing', 'Compliant if 20 people opt-in every single day', 'Moderate: Friends often delete app or miss days', 'High: Chasing 20 people daily for 14 continuous days'],
+      ['P2P Testing Communities', 'Variable compliance; testers often abandon apps', 'Moderate: High dropout rates reset the 14-day clock', 'Requires testing 20 other apps in return'],
+      ['Automated Bot Farms', 'Strict Policy Violation (Detected via Android Play Services)', 'Guaranteed Rejection & possible developer ban', 'High risk of permanent Google Developer account termination']
+    ],
+    comparisonHeader: 'Real Device Testing Pool vs Virtual Bot Farms',
+    compCol1: 'AIDigiTools Physical Devices',
+    compCol2: 'Bot Farms / Emulators',
     compRows: [
-      ['Device Quality', '20 Distinct physical Android smartphones with active SIMs', 'Emulators / Virtual devices flagged instantly by Google'],
-      ['Testing Duration', 'Exactly 14 continuous days without dropouts', 'Bots drop out mid-test, resetting the 14-day clock'],
-      ['Questionnaire Help', 'Comprehensive coaching for the 20-question Google review', 'No help provided; app rejected on production application'],
-      ['Account Safety', '100% Compliant with Google 2024–2026 Developer Policy', 'High risk of developer account termination for policy evasion']
+      ['Hardware Environment', '20 Physical smartphones (Samsung, Xiaomi, Vivo, Pixel)', 'Virtual emulators flagged by Google SafetyNet / Play Protect'],
+      ['Retention Stability', '100% Retention guaranteed across all 14 continuous days', 'Dropouts break the test, resetting the 14-day countdown'],
+      ['Review Support', 'Assistance with the 20-question production review form', 'No support: Developer rejected at production application'],
+      ['Account Health', 'Legitimate user engagement metrics inside Play Console', 'Triggers policy evasion flags on developer profile']
     ],
     features: [
       '20 Active Google Play testers opted-in via Google Groups or email list',
@@ -188,11 +221,19 @@ const servicesData = [
     directAnswer: 'Custom web and SaaS development at AIDigiTools starts from <strong>Rs. 45,000 PKR ($250 USD)</strong> for high-converting marketing sites and portals. Every project is built on Next.js/React with sub-second page loads, 100/100 Core Web Vitals, mobile-first responsive architecture, full source code ownership, and a <strong>28-day free bug-fixing warranty</strong>.',
     pricePkr: 'From Rs. 45,000 PKR',
     priceUsd: '~$250 USD (Project Scoped)',
-    sla: '⚙️ 28-Day Bug-Fixing Warranty',
-    trustPills: ['⚡ 100/100 Core Web Vitals', '💻 Modern Next.js / React Stack', '🛡️ 28-Day Bug Warranty', '📂 100% Code Ownership in Git'],
-    comparisonHeader: 'Custom Next.js Engineering vs Bloated Generic Templates',
+    sla: '28-Day Bug-Fixing Warranty',
+    trustPills: ['100/100 CORE WEB VITALS', 'NEXT.JS & REACT STACK', '28-DAY BUG WARRANTY', 'FULL GIT REPO OWNERSHIP'],
+    decisionTitle: 'Web Architecture Decision Matrix: Next.js vs Headless vs Builders',
+    decisionCols: ['Technology Stack', 'Best Used For', 'Scalability & SEO', 'Ownership & Flexibility'],
+    decisionRows: [
+      ['Next.js (App Router) + Supabase', 'SaaS apps, high-traffic portals, custom web tooling', 'Maximum: Server-side rendering, sub-second TTFB', '100% Code ownership; zero vendor lock-in'],
+      ['Headless WordPress (GraphQL)', 'Content-heavy blogs with editorial non-technical teams', 'High: Decoupled frontend with familiar WP admin', 'Full ownership with PHP backend dependencies'],
+      ['Shopify Plus / Liquid', 'Pure retail e-commerce stores with physical inventory', 'Good: Optimized checkout and inventory management', 'Locked to Shopify monthly subscriptions and app fees'],
+      ['Website Builders (Wix/Framer)', 'Simple 1-page portfolios and pre-seed landing pages', 'Limited: Struggles with complex custom databases', 'Locked to builder platform; export code is unmaintainable']
+    ],
+    comparisonHeader: 'Tailored Next.js Engineering vs Bloated WordPress Templates',
     compCol1: 'AIDigiTools Custom Engineering',
-    compCol2: 'Generic Freelance / Heavy Templates',
+    compCol2: 'Generic Freelance Templates',
     compRows: [
       ['Performance', 'Sub-second load times, 100/100 Lighthouse performance', 'Bloated with 50+ plugins, 5+ second mobile load times'],
       ['Code Ownership', 'Clean modular repository in your GitHub account', 'Locked to proprietary builders or developer host'],
@@ -229,9 +270,17 @@ const servicesData = [
     directAnswer: 'Vibe-Coding Rescue at AIDigiTools starts from <strong>Rs. 15,000 PKR ($80 USD)</strong>. When prototypes built with AI tools (Cursor, Claude Code, Lovable, Bolt.new, v0, Replit) become too complex, break, or fail to deploy, our senior engineers step in to debug syntax errors, restructure databases, eliminate security holes, and take your MVP to production.',
     pricePkr: 'From Rs. 15,000 PKR',
     priceUsd: '~$80 USD (Scope Based)',
-    sla: '🕒 2–5 Days Turnaround',
-    trustPills: ['🛠️ Senior Engineering Review', '🔒 Security Vulnerability Elimination', '🗄️ Database Normalization', '🚀 Production Deployment Ready'],
-    comparisonHeader: 'Senior Code Hardening vs Starting From Scratch',
+    sla: '2–5 Days SLA',
+    trustPills: ['SENIOR ENGINEER AUDIT', 'SECURITY HARDENING', 'DB NORMALIZATION', 'PRODUCTION READY'],
+    decisionTitle: 'Codebase Remediation Decision Matrix: Refactor vs Rewrite vs Scrap',
+    decisionCols: ['Codebase Condition', 'Recommended Approach', 'Cost Impact', 'Timeline'],
+    decisionRows: [
+      ['Working UI with broken DB/Auth', 'Surgical Hardening (Fix auth hooks, add RLS rules)', 'Lowest: Preserves 80% of existing work', '2 to 3 Business Days'],
+      ['Race conditions & looping state', 'Refactor State Layer (TanStack Query / Zustand rewrite)', 'Moderate: Fixes data flow without touching layout', '3 to 5 Business Days'],
+      ['Spaghetti code >10k lines', 'Modular Extract (Keep backend endpoints, clean frontend)', 'Balanced: Eliminates zombie dependencies', '1 to 2 Weeks'],
+      ['Hallucinated non-existent APIs', 'Clean API Rewire (Replace imaginary SDKs with real REST)', 'Low: Point endpoints to working external APIs', '2 to 4 Business Days']
+    ],
+    comparisonHeader: 'Senior Code Rescue vs Scrapping & Starting Over',
     compCol1: 'AIDigiTools Code Rescue',
     compCol2: 'Scrapping & Starting From Scratch',
     compRows: [
@@ -270,9 +319,17 @@ const servicesData = [
     directAnswer: 'Custom AI Voice Phone Agents from AIDigiTools start from <strong>Rs. 35,000 PKR ($250 USD)</strong> setup. Built on enterprise voice engines (Vapi, Retell AI, ElevenLabs), our voice agents answer phone calls with sub-second conversational latency, qualify leads, answer FAQs, book appointments on Google Calendar, and transfer callers to human staff. We enforce a <strong>Zero Platform Markup</strong> policy on direct telephony costs.',
     pricePkr: 'From Rs. 35,000 PKR',
     priceUsd: '~$250 USD (Setup Sprint)',
-    sla: '🕒 7–14 Days Deployment',
-    trustPills: ['📞 Sub-Second Latency (<800ms)', '📅 Real-Time Calendar Booking', '🌐 Zero API Telephony Markup', '🎧 Human Warm Transfer Support'],
-    comparisonHeader: 'Production Voice Agents vs Cheap Rule-Based IVRs',
+    sla: '7–14 Days SLA',
+    trustPills: ['SUB-SECOND LATENCY (<800MS)', 'REAL-TIME CALENDAR SYNC', 'ZERO TELEPHONY MARKUP', 'HUMAN WARM TRANSFER'],
+    decisionTitle: 'Voice AI Architecture Decision Matrix: Vapi vs Retell vs Twilio IVR',
+    decisionCols: ['Voice Platform', 'Conversational Latency', 'Tool Calling & CRM', 'Cost Model'],
+    decisionRows: [
+      ['Vapi.ai Engine', 'Sub-second (~600ms–800ms) with interruption support', 'Native webhooks, live Calendar sync, SMS trigger', 'Wholesale model: ~$0.05/min + flat setup'],
+      ['Retell AI Engine', 'Ultra-low (~700ms–900ms) natural speech cadence', 'Robust mid-call human transfer & calendar booking', 'Wholesale model: ~$0.08/min + flat setup'],
+      ['Twilio Voice / Studio IVR', 'Multi-second delay; rigid menu options', 'Limited to DTMF keypad inputs ("Press 1 for sales")', 'Requires expensive human staff behind phone lines'],
+      ['Human Call Center Seats', 'Instant human response when agent is available', 'Subject to agent training, fatigue, and absence', 'Expensive: Rs. 40,000–80,000/mo per human agent']
+    ],
+    comparisonHeader: 'Autonomous Voice Agents vs Traditional IVR Menus',
     compCol1: 'AIDigiTools AI Voice Agent',
     compCol2: 'Traditional IVR ("Press 1 for Sales")',
     compRows: [
@@ -311,9 +368,17 @@ const servicesData = [
     directAnswer: 'WhatsApp Business AI Automation at AIDigiTools starts from <strong>Rs. 25,000 PKR ($150 USD)</strong> setup. Built on the official Meta WhatsApp Cloud API or WATI, our bot understands both English and Roman Urdu, answers product questions, guides customers through catalog ordering, issues invoices, and smoothly transfers complex queries to live human agents.',
     pricePkr: 'From Rs. 25,000 PKR',
     priceUsd: '~$150 USD (Setup)',
-    sla: '🕒 5–7 Days Delivery',
-    trustPills: ['🟢 Official Meta Cloud API', '🇵🇰 Urdu & English Dual-Language', '🛍️ Automated Catalog Orders', '👨‍💼 Human Support Fallback'],
-    comparisonHeader: 'AI WhatsApp Concierge vs Basic Quick Replies',
+    sla: '5–7 Days SLA',
+    trustPills: ['OFFICIAL META CLOUD API', 'ROMAN URDU & ENGLISH', 'ORDER INTAKE CONCIERGE', 'HUMAN HANDOFF READY'],
+    decisionTitle: 'WhatsApp Business Integration Decision Matrix: Official Cloud API vs Scrapers',
+    decisionCols: ['Integration Type', 'Ban Risk', 'Catalog & Commerce', 'Scalability'],
+    decisionRows: [
+      ['Official Meta Cloud API', 'Zero Ban Risk (100% compliant with Meta Terms)', 'Full interactive catalog, buttons, and list messages', 'Handles thousands of conversations per second'],
+      ['WATI / 360Dialog Partner Layer', 'Zero Ban Risk (Approved Meta Business Solution)', 'Pre-built team inbox with AI webhook bridges', 'Ideal for support teams sharing one business number'],
+      ['Unofficial Browser Scrapers (Baileys)', 'Extreme Ban Risk (Meta actively terminates numbers)', 'Basic text only; buttons frequently break', 'Single device crash terminates all customer chat'],
+      ['Manual WhatsApp Business App', 'Zero Ban Risk', 'Manual catalog creation, zero AI comprehension', 'Requires human staff answering phones 24/7']
+    ],
+    comparisonHeader: 'AI WhatsApp Concierge vs Basic Smartphone App',
     compCol1: 'AIDigiTools AI WhatsApp Bot',
     compCol2: 'Standard WhatsApp Business App',
     compRows: [
@@ -352,8 +417,16 @@ const servicesData = [
     directAnswer: 'Custom n8n workflow automation at AIDigiTools starts from <strong>Rs. 20,000 PKR ($120 USD)</strong> per pipeline. By migrating from Zapier to self-hosted n8n, businesses eliminate monthly task quotas and save between <strong>$1,500 and $6,000 USD per year</strong>. We build end-to-end autonomous workflows connecting webhooks, databases, CRMs, and AI reasoning nodes with full .json file ownership.',
     pricePkr: 'From Rs. 20,000 PKR',
     priceUsd: '~$120 USD / Pipeline',
-    sla: '🕒 3–7 Days Turnaround',
-    trustPills: ['⚡ Zero Zapier Task Fees', '📂 100% Exportable .json Code', '🧠 Built-in AI Agent Nodes', '🔒 100% On-Premise Data Privacy'],
+    sla: '3–7 Days SLA',
+    trustPills: ['ZERO ZAPIER TASK FEES', '100% EXPORTABLE .JSON', 'NATIVE AI AGENT NODES', 'PRIVATE ON-PREMISE DATA'],
+    decisionTitle: 'Workflow Automation Framework Decision Matrix: n8n vs Make vs Zapier',
+    decisionCols: ['Automation Engine', 'Task / Execution Cost', 'Data Sovereignty', 'Custom AI Capabilities'],
+    decisionRows: [
+      ['Self-Hosted n8n (Docker/VPS)', 'UNLIMITED executions ($0 task fees forever)', '100% Private (Runs on your own Virtual Private Server)', 'Native LangChain, vector store & LLM tool nodes'],
+      ['Make.com (Integromat)', 'Moderate ($9–$29/mo for 10k–40k operations)', 'Cloud-hosted on Make European/US servers', 'Good visual builder; basic AI connector modules'],
+      ['Zapier Cloud', 'High ($20–$500/mo for restrictive task tiers)', 'All sensitive customer payloads pass through Zapier US servers', 'AI actions require separate proprietary credit tiers'],
+      ['Custom Python Scripts (Cron)', 'Zero license cost', '100% Private on server', 'High maintenance: lacks visual error monitoring & retry queues']
+    ],
     comparisonHeader: 'Self-Hosted n8n vs Recurring Zapier Subscription',
     compCol1: 'Self-Hosted n8n via AIDigiTools',
     compCol2: 'Cloud Zapier Subscriptions',
@@ -393,9 +466,17 @@ const servicesData = [
     directAnswer: 'An AI Business Brain from AIDigiTools starts from <strong>Rs. 75,000 PKR ($450 USD)</strong>. It is a centralized Retrieval-Augmented Generation (RAG) system that connects company PDFs, standard operating procedures (SOPs), manuals, and internal databases into a single verified intelligence core. Staff and client-facing bots get instant, source-cited answers with zero hallucinations, and data can run on private local LLMs (Ollama) so trade secrets never leave your servers.',
     pricePkr: 'From Rs. 75,000 PKR',
     priceUsd: '~$450 USD (System Build)',
-    sla: '🕒 2–3 Weeks Deployment',
-    trustPills: ['🔒 Zero Data Leakage Guarantee', '📚 Source-Cited Answers', '🗄️ Hybrid Vector + Keyword Search', '🛡️ Local On-Premise LLM Support'],
-    comparisonHeader: 'Private Enterprise RAG vs Generic Public ChatGPT',
+    sla: '2–3 Weeks SLA',
+    trustPills: ['ZERO DATA LEAKAGE', 'SOURCE-CITED ANSWERS', 'HYBRID VECTOR SEARCH', 'LOCAL LLM OLLAMA READY'],
+    decisionTitle: 'AI Agent Architecture Selector: LangGraph vs LlamaIndex vs Agno vs AutoGen',
+    decisionCols: ['Framework', 'Best Architecture For', 'State & Memory', 'Production Complexity'],
+    decisionRows: [
+      ['LangGraph (LangChain)', 'Cyclic state machines, human-in-the-loop approvals, multi-agent teams', 'Persistent Typed Graph State', 'Enterprise-grade: Ideal for complex business reasoning with fallbacks'],
+      ['LlamaIndex', 'Deep document portfolios, dense PDF parsing, hybrid vector/keyword search', 'Document-Centric Context Indices', 'Best-in-class for technical manuals, legal contracts, and financial records'],
+      ['Agno (Phidata)', 'Ultra-fast Python tool-calling agents and low-latency microservices', 'Session Memory & Fast Storage', 'Lightweight: Best when latency and rapid deployment are prioritized'],
+      ['AutoGen (Microsoft)', 'Conversational debates, multi-agent automated code review in sandboxes', 'Distributed Message Bus', 'Specialized for automated programming loops and research workflows']
+    ],
+    comparisonHeader: 'Private Enterprise RAG vs Disconnected Consumer ChatGPT',
     compCol1: 'AIDigiTools AI Business Brain',
     compCol2: 'Public ChatGPT / Generic LLMs',
     compRows: [
@@ -434,8 +515,16 @@ const servicesData = [
     directAnswer: 'AIDigiTools sets up professional custom domain business email (e.g. `support@yourdomain.com`) for a <strong>one-time fee of Rs. 2,500 PKR ($19 USD)</strong> with <strong>$0 monthly fees forever</strong>. Leveraging Cloudflare Free Email Routing, unlimited corporate email aliases forward instantly to your personal Gmail inbox with full SPF, DKIM, and DMARC verification.',
     pricePkr: 'Rs. 2,500 PKR',
     priceUsd: '~$19.00 USD (One-Time)',
-    sla: '⚡ 2–4 Hours Setup',
-    trustPills: ['💰 $0/Month Fees Forever', '📧 Forward to Any Personal Gmail', '🛡️ Full SPF, DKIM & DMARC', '⚡ 2–4 Hour Express SLA'],
+    sla: '2–4 Hours SLA',
+    trustPills: ['ZERO MONTHLY FEES FOREVER', 'FORWARD TO PERSONAL GMAIL', 'FULL SPF, DKIM & DMARC', '2–4 HOUR TURNAROUND'],
+    decisionTitle: 'Business Email Architecture Decision Matrix: Cloudflare Routing vs Workspace vs Mailcow',
+    decisionCols: ['Email Architecture', 'Monthly Cost per User', 'Deliverability & Security', 'Best Fits For'],
+    decisionRows: [
+      ['Cloudflare Email Routing to Gmail', '$0.00 / month forever', 'High: Cloudflare enterprise MX + Gmail anti-spam', 'Startups, founders, SMBs wanting zero ongoing overhead'],
+      ['Google Workspace / M365', '$6.00 to $18.00 / user / month', 'Standard Google enterprise infrastructure', 'Corporations requiring shared Google Drive & Google Docs collaboration'],
+      ['Self-Hosted Mailcow on VPS', 'Flat VPS cost (~$10/mo for 100+ mailboxes)', 'Requires IP reputation warm-up & PTR record setup', 'Agencies hosting 50+ corporate client mailboxes privately'],
+      ['Cheap Shared Hosting Webmail', 'Included in cPanel hosting', 'Poor: Shared server IPs are frequently blacklisted in spam lists', 'Not recommended for business-critical customer communications']
+    ],
     comparisonHeader: 'Zero-Cost Cloudflare Routing vs $6/mo Google Workspace',
     compCol1: 'AIDigiTools Zero-Cost Routing',
     compCol2: 'Google Workspace / M365',
@@ -475,9 +564,17 @@ const servicesData = [
     directAnswer: 'Cloudflare Security Hardening from AIDigiTools costs <strong>Rs. 3,500 PKR ($25 USD) one-time</strong>. We implement enterprise-grade firewall protection: Cloudflare WAF custom rules, DDoS attack mitigation, Bot Fight Mode, Strict SSL/TLS encryption, and edge caching rules to prevent server crashes, stop scrapers, and accelerate website load speeds by 2x–5x.',
     pricePkr: 'Rs. 3,500 PKR',
     priceUsd: '~$25.00 USD (One-Time)',
-    sla: '⚡ 24 Hours Turnaround',
-    trustPills: ['🛡️ Enterprise WAF Rulesets', '⚡ A+ SSL Encryption Grade', '🤖 Bot Fight & Anti-Scraper Shield', '🚀 2x–5x Page Speed Boost'],
-    comparisonHeader: 'Hardened Cloudflare Protection vs Default Unprotected Servers',
+    sla: '24 Hours SLA',
+    trustPills: ['ENTERPRISE WAF RULES', 'A+ SSL ENCRYPTION GRADE', 'BOT FIGHT SCRAPER SHIELD', 'ZERO DOWNTIME GUARANTEE'],
+    decisionTitle: 'Web Security Architecture Decision Matrix: Cloudflare Edge vs Server-Level Firewalls',
+    decisionCols: ['Security Layer', 'DDoS Protection Scale', 'Server Overhead', 'Setup Complexity'],
+    decisionRows: [
+      ['Cloudflare Edge Reverse Proxy', 'Multi-terabit global absorption at edge', 'Zero server load (attacks dropped before reaching origin)', 'Fast: 24-hour non-invasive DNS cutover'],
+      ['AWS WAF / Shield', 'High enterprise-grade mitigation', 'Tied to AWS cloud resources and billing', 'Complex: Requires dedicated DevOps engineers & high monthly fees'],
+      ['Server-Level Firewall (Fail2ban/UFW)', 'Low (Server crashes when network bandwidth saturates)', 'High CPU usage analyzing malicious attack packets', 'Manual command-line Linux server configuration'],
+      ['WordPress Security Plugins (Wordfence)', 'Low (Plugin only activates after server processes request)', 'High PHP & MySQL resource drain', 'Vulnerable to memory exhaustion during distributed HTTP floods']
+    ],
+    comparisonHeader: 'Hardened Cloudflare Shield vs Unprotected Direct Server IP',
     compCol1: 'Hardened Cloudflare Shield',
     compCol2: 'Unprotected Direct Server IP',
     compRows: [
@@ -516,9 +613,17 @@ const servicesData = [
     directAnswer: 'Coolify deployment from AIDigiTools costs <strong>Rs. 5,000 PKR ($39 USD) one-time</strong>. Coolify is an open-source, self-hosted alternative to Heroku, Vercel, and AWS. We install and secure Coolify on your VPS (Contabo, Hetzner, AWS), enabling you to host unlimited Next.js apps, Node servers, PostgreSQL, and Redis databases on your own private cloud with zero per-project fees.',
     pricePkr: 'Rs. 5,000 PKR',
     priceUsd: '~$39.00 USD (One-Time)',
-    sla: '🕒 24–48 Hours Setup',
-    trustPills: ['🚀 1-Click Git Push to Deploy', '🗄️ Free Unlimited Databases', '🔒 Private Linux Hardening', '💰 Save Hundreds on Cloud Bills'],
-    comparisonHeader: 'Self-Hosted Coolify VPS vs Managed Cloud PaaS (Heroku/Vercel Pro)',
+    sla: '24–48 Hours SLA',
+    trustPills: ['1-CLICK GIT PUSH DEPLOY', 'UNLIMITED DATABASES', 'LINUX UFW HARDENED', 'ZERO PER-SEAT CHARGES'],
+    decisionTitle: 'Cloud Deployment Platform Decision Matrix: Coolify vs Vercel vs AWS',
+    decisionCols: ['Deployment Platform', 'Monthly Base Cost', 'Database Inclusions', 'Developer Lock-In'],
+    decisionRows: [
+      ['Coolify on $10/mo VPS', '$5–$10/mo flat VPS server cost', 'Unlimited PostgreSQL, Redis, MySQL, MongoDB instances', 'Zero lock-in: Standard Docker containers with full root access'],
+      ['Vercel Pro', '$20/user/month + bandwidth fees', 'Separate costly database add-ons ($15–$50/mo)', 'Vendor-locked to Vercel proprietary edge runtime'],
+      ['AWS Elastic Container (ECS)', 'High: Complex billable compute, NAT gateways, ALB', 'Amazon RDS ($25–$150/mo per instance)', 'Extreme complexity requiring dedicated cloud architect'],
+      ['Shared cPanel Web Hosting', '$3–$10/mo', 'Limited MySQL databases only', 'Cannot run modern Node.js, Docker, or Redis instances effectively']
+    ],
+    comparisonHeader: 'Coolify on $10/mo VPS vs Managed Cloud PaaS (Vercel/Heroku)',
     compCol1: 'Coolify on $10/mo VPS',
     compCol2: 'Vercel Pro / Heroku / AWS',
     compRows: [
@@ -557,8 +662,16 @@ const servicesData = [
     directAnswer: 'SaaS Cost Optimization at AIDigiTools starts from <strong>Rs. 20,000 PKR ($150 USD)</strong>. We audit your monthly software subscriptions to identify zombie seats and overpriced recurring software, migrating your team to self-hosted, private open-source equivalents (Zapier → n8n, Slack → Mattermost, Dropbox → Nextcloud). Typical clients slash their monthly software overhead by <strong>50% to 70%</strong>, saving $2,000 to $15,000 USD annually.',
     pricePkr: 'From Rs. 20,000 PKR',
     priceUsd: '~$150 USD (Audit & Plan)',
-    sla: '🕒 3–7 Days Turnaround',
-    trustPills: ['📉 Up to 70% Monthly SaaS Reduction', '🔄 Seamless Data & User Migration', '🔒 Complete Data Sovereignty', '📊 ROI Realized in 30–60 Days'],
+    sla: '3–7 Days SLA',
+    trustPills: ['UP TO 70% MONTHLY REDUCTION', 'DATA MIGRATION GUARANTEE', 'COMPLETE DATA SOVEREIGNTY', 'ROI WITHIN 30–60 DAYS'],
+    decisionTitle: 'Software Procurement Decision Matrix: Proprietary SaaS vs Self-Hosted Open-Source',
+    decisionCols: ['Software Category', 'Proprietary SaaS Overhead', 'Open-Source Alternative', 'Net Annual Savings'],
+    decisionRows: [
+      ['Workflow Automation', 'Zapier Pro ($150–$400/mo)', 'Self-Hosted n8n on $10 VPS', 'Save $1,680 – $4,680 / year'],
+      ['Team Chat & Collaboration', 'Slack Pro ($8.75/user/mo)', 'Mattermost / Zulip on VPS', 'Save $1,050 / year (per 10 users)'],
+      ['Cloud File Storage', 'Google Drive / Dropbox ($12/user/mo)', 'Nextcloud Hub with NVMe storage', 'Save $1,440 / year (per 10 users)'],
+      ['Email Marketing & Newsletters', 'Mailchimp ($250–$500/mo)', 'Listmonk / Mautic ($0/mo self-hosted)', 'Save $3,000 – $6,000 / year']
+    ],
     comparisonHeader: 'Typical SaaS Tool Replacement Matrix',
     compCol1: 'Expensive Recurring SaaS',
     compCol2: 'Zero-License Open-Source Replacement',
@@ -599,8 +712,16 @@ const servicesData = [
     directAnswer: 'The Launch Package from AIDigiTools costs <strong>Rs. 45,000 PKR ($250 USD)</strong>. It delivers everything required to take a new business from scratch to a revenue-ready online presence in <strong>7 to 10 business days</strong>: custom domain, high-speed hosting, responsive website or e-commerce store, vector logo design, brand kit, zero-cost business email, and local payment checkout hooks.',
     pricePkr: 'Rs. 45,000 PKR',
     priceUsd: '~$250 USD Complete',
-    sla: '🚀 7–10 Business Days',
-    trustPills: ['🌐 Domain & High-Speed Hosting', '🎨 Vector Logo & Brand Identity', '🛍️ E-Commerce / Web Store', '📧 Zero-Cost Business Email'],
+    sla: '7–10 Business Days SLA',
+    trustPills: ['DOMAIN & CLOUD HOSTING', 'VECTOR LOGO & BRAND KIT', 'RESPONSIVE WEB STORE', 'ZERO-COST BUSINESS EMAIL'],
+    decisionTitle: 'Founder Execution Decision Matrix: Turnkey Launch vs DIY vs Multi-Freelancer',
+    decisionCols: ['Execution Model', 'Delivery Timeline', 'Total Cost Outlay', 'Single Point of Accountability'],
+    decisionRows: [
+      ['AIDigiTools Launch Package', '7 to 10 Business Days guaranteed', 'Fixed all-inclusive Rs. 45,000 PKR ($250 USD)', 'Yes: Single engineering partner owns code, brand, and email'],
+      ['Hiring 5 Separate Freelancers', '4 to 8 Weeks with endless delays', 'Exceeds Rs. 100,000–150,000 across multiple gigs', 'Zero: Designers blame coders; coders blame host'],
+      ['DIY Website Builders (Shopify/Wix)', '2 to 4 Weeks of founder learning curve', 'High recurring fees ($35–$65/mo + transaction markups)', 'Founder is left alone troubleshooting DNS and payment gateways'],
+      ['Traditional Digital Agency', '6 to 12 Weeks of corporate meetings', 'Rs. 250,000 to 500,000+ PKR', 'Yes, but price is prohibitive for pre-revenue startups']
+    ],
     comparisonHeader: 'Launch Package vs Hiring 5 Separate Freelancers',
     compCol1: 'AIDigiTools Launch Package',
     compCol2: 'Hiring 5 Separate Freelancers',
@@ -642,8 +763,16 @@ const servicesData = [
     directAnswer: 'The Grow Package from AIDigiTools costs <strong>Rs. 55,000 PKR ($300 USD) setup</strong>. It is an end-to-end customer acquisition engine combining paid advertising management (Meta & Google Ads), social media management, 10 performance ad creatives (video & static), TikTok Shop catalog sync, and server-side tracking (Meta CAPI + GA4) to scale orders and qualified leads with measurable ROAS.',
     pricePkr: 'Rs. 55,000 PKR',
     priceUsd: '~$300 USD Setup + Retainer',
-    sla: '📈 Setup in 14 Days',
-    trustPills: ['🎯 Performance Meta & Google Ads', '🎬 10 Custom Ad Creatives', '📊 Meta CAPI Server-Side Tracking', '🛍️ TikTok Shop Integration'],
+    sla: '14 Days Setup SLA',
+    trustPills: ['PERFORMANCE META & GOOGLE ADS', '10 AD CREATIVES INCLUDED', 'SERVER-SIDE META CAPI', 'TIKTOK SHOP SYNC'],
+    decisionTitle: 'Growth Marketing Strategy Decision Matrix: Performance Funnel vs Vanity Social',
+    decisionCols: ['Marketing Strategy', 'Attribution Reliability', 'Creative Production', 'Expected Outcome'],
+    decisionRows: [
+      ['AIDigiTools Grow Engine', 'High: Server-side Meta CAPI + GA4 server containers', '10 Direct-response UGC reels & carousel hooks', 'Measurable return on ad spend (ROAS) and sales'],
+      ['Generic Social Media Agency', 'Zero: Relies on vanity metrics (likes, follower count)', 'Static Canva quotes and holiday graphics', 'High monthly bills with zero attributable revenue'],
+      ['Influencer Gifting Campaigns', 'Unpredictable: Difficult to measure exact ROI', 'Uncontrolled influencer production quality', 'Brief traffic spike followed by immediate drop-off'],
+      ['Unoptimized DIY Meta Boosts', 'Poor: Default browser pixel misses 30%+ of conversions', 'Self-made graphics lacking direct-response structure', 'Wasted ad budget targeting wrong audience demographics']
+    ],
     comparisonHeader: 'Grow Package vs Generic Social Media Posting Agencies',
     compCol1: 'AIDigiTools Grow Engine',
     compCol2: 'Generic Social Media Agencies',
@@ -684,8 +813,16 @@ const servicesData = [
     directAnswer: 'The Automate Package from AIDigiTools costs <strong>Rs. 65,000 PKR ($400 USD)</strong>. Delivered in 10 to 14 business days, it automates daily operations: a 24/7 AI WhatsApp auto-reply concierge bot, automated lead qualification, 3 custom n8n workflow pipelines, automated client invoicing, and two-way Google Calendar / CRM synchronization, saving owners 15 to 30 hours of manual work every week.',
     pricePkr: 'Rs. 65,000 PKR',
     priceUsd: '~$400 USD Complete',
-    sla: '⚡ 10–14 Days Delivery',
-    trustPills: ['🤖 24/7 WhatsApp AI Concierge', '🔄 3 Custom n8n Pipelines', '📅 Calendar & CRM Auto-Sync', '🛡️ 30 Days Free Maintenance'],
+    sla: '10–14 Days SLA',
+    trustPills: ['24/7 WHATSAPP CONCIERGE', '3 CUSTOM N8N PIPELINES', 'CALENDAR & CRM AUTO-SYNC', '30-DAY WARRANTY & TUNING'],
+    decisionTitle: 'Operational Scaling Decision Matrix: Autonomous Systems vs Hiring Staff',
+    decisionCols: ['Scaling Approach', 'Speed of Lead Response', 'Monthly Cost Run-Rate', 'Error & Absence Risk'],
+    decisionRows: [
+      ['AIDigiTools Automate Suite', 'Instantaneous (<1 second) 24/7/365', 'Flat one-time build + $10/mo lightweight VPS', 'Zero data entry errors, zero sick days, zero churn'],
+      ['Hiring 2 Virtual Assistants', '5 to 30 minutes during work hours; zero at night', 'Rs. 70,000–120,000/mo ongoing salary expense', 'Prone to typos, missed leads, and staff turnover'],
+      ['SaaS Chatbot Tools (ManyChat)', 'Rules-based; breaks when customers ask new questions', '$50–$150/mo per connected account', 'Requires continuous manual rule updating'],
+      ['Doing It Yourself (Founder Manual)', 'Whenever founder is free; high burnout', 'Saves cash upfront, costs massive founder time', 'Bottleneck: Founder cannot focus on sales and growth']
+    ],
     comparisonHeader: 'Automate Package vs Hiring Manual Support Staff',
     compCol1: 'AIDigiTools Automation Suite',
     compCol2: 'Hiring Manual Virtual Assistants',
@@ -726,8 +863,16 @@ const servicesData = [
     directAnswer: 'The Business Brain Package from AIDigiTools costs <strong>Rs. 120,000 PKR ($750 USD)</strong>. Delivered in 3 to 4 weeks, it unifies company documents, SOPs, and chat logs into a single verified RAG intelligence core. It deploys specialized AI bot teams (Sales, Customer Support, HR, and Research) sharing one company brain, with local LLM deployment options (Ollama) and an executive performance dashboard.',
     pricePkr: 'Rs. 120,000 PKR',
     priceUsd: '~$750 USD Complete',
-    sla: '🧠 3–4 Weeks Deployment',
-    trustPills: ['📚 Centralized Enterprise RAG', '🤖 Multi-Agent Specialized Bots', '🔒 Private Local LLM Option', '📊 Executive Analytics Dashboard'],
+    sla: '3–4 Weeks SLA',
+    trustPills: ['ENTERPRISE RAG ARCHITECTURE', 'MULTI-AGENT BOT TEAM', 'PRIVATE LOCAL LLM OPTION', 'EXECUTIVE DASHBOARD'],
+    decisionTitle: 'Enterprise AI Strategy Decision Matrix: Business Brain vs Consumer Seats vs Fine-Tuning',
+    decisionCols: ['Enterprise AI Strategy', 'Knowledge Freshness', 'Cost & Complexity', 'Intellectual Property Security'],
+    decisionRows: [
+      ['AIDigiTools Business Brain (RAG)', 'Real-time: Updates instantly when documents are added', 'Fixed build cost with low vector storage overhead', 'Private vector store; zero training on public models'],
+      ['Buying 20 ChatGPT Team Seats', 'Static: Consumer chat models know zero internal SOPs', '$25–$30/user/mo recurring ($500+/mo)', 'Employees paste sensitive customer data into consumer web chats'],
+      ['Model Fine-Tuning from Scratch', 'Stale: Knowledge is frozen at training timestamp', 'Extremely Expensive ($15k–$50k+ in GPU hours)', 'Weight updates require data scientists and frequent retraining'],
+      ['Enterprise SaaS AI Portals (Glean)', 'Good enterprise integrations', 'Prohibitive: $30k–$80k annual minimum contract', 'Closed proprietary vendor lock-in']
+    ],
     comparisonHeader: 'Enterprise Business Brain vs Disconnected AI Subscriptions',
     compCol1: 'AIDigiTools Business Brain',
     compCol2: 'Scattered Individual AI Tools',
@@ -769,8 +914,16 @@ const servicesData = [
     directAnswer: 'The Secure & Save Package from AIDigiTools costs <strong>Rs. 35,000 PKR ($190 USD)</strong>. Delivered in 7 to 10 days, it hardens your web infrastructure against hackers (OWASP vulnerability scan, WordPress security, Cloudflare WAF) while conducting a forensic SaaS subscription audit, migrating teams from expensive recurring tools (Zapier, Google Workspace, Slack) to self-hosted open-source equivalents to save up to 70% annually.',
     pricePkr: 'Rs. 35,000 PKR',
     priceUsd: '~$190 USD Complete',
-    sla: '🛡️ 7–10 Days Turnaround',
-    trustPills: ['🛡️ Full OWASP Security Audit', '🔒 Cloudflare Enterprise WAF', '📉 Up to 70% SaaS Cost Slash', '📧 Zero-Cost Business Email'],
+    sla: '7–10 Days SLA',
+    trustPills: ['OWASP SECURITY VULN SCAN', 'CLOUDFLARE ENTERPRISE WAF', 'UP TO 70% SAAS REDUCTION', 'ZERO-COST BUSINESS EMAIL'],
+    decisionTitle: 'IT Security & Spend Decision Matrix: Secure & Save vs Traditional MSPs',
+    decisionCols: ['IT & Security Model', 'Cost Reduction Focus', 'Security Scope', 'Financial Return (ROI)'],
+    decisionRows: [
+      ['AIDigiTools Secure & Save', 'Primary Goal: Aggressively cuts SaaS bills by 50%–70%', 'Edge WAF, SSL Strict, OWASP scan & login shield', 'Positive ROI within 60 days from software savings alone'],
+      ['Traditional Managed Service Provider', 'Zero: Pushes expensive proprietary licenses', 'Server patching and antivirus management', 'Continuous net recurring monthly drain ($500–$2,000/mo)'],
+      ['Ignoring Infrastructure (Status Quo)', 'High: SaaS bills grow unchecked as seats expand', 'Extremely High: Vulnerable to ransomware and scrapers', 'Negative: Risk of catastrophic breach and data ransom'],
+      ['Hiring In-House Cyber Consultant', 'Focuses only on compliance documents', 'Penetration testing without cost optimization', 'High salary ($1,000+/mo) without tackling software waste']
+    ],
     comparisonHeader: 'Secure & Save vs Traditional Costly Agency Retainers',
     compCol1: 'AIDigiTools Secure & Save',
     compCol2: 'Traditional IT Security Retainers',
@@ -803,29 +956,49 @@ const servicesData = [
 ];
 
 function generateHtml(service) {
-  const compRowsHtml = service.compRows.map(r => `
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title);">${r[0]}</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light);">${r[1]}</td>
-      <td style="color:var(--color-text-muted);">${r[2]}</td>
+  // Unslop Decision Matrix Table
+  const decisionColsHtml = service.decisionCols.map((c, i) => `
+    <th style="${i === 0 ? 'width:28%;' : (i === 3 ? 'width:26%;' : 'width:23%;')} background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">${c}</th>
+  `).join('');
+
+  const decisionRowsHtml = service.decisionRows.map((r, idx) => `
+    <tr style="${idx === 0 ? 'background:rgba(3, 105, 161, 0.03);' : ''}">
+      <td style="font-weight:700; color:${idx === 0 ? 'var(--brand-primary)' : 'var(--color-text-title)'}; font-size:0.9rem;">
+        ${idx === 0 ? '★ ' : ''}${r[0]}
+      </td>
+      <td style="font-size:0.88rem; color:var(--color-text-body);">${r[1]}</td>
+      <td style="font-size:0.85rem; color:var(--color-text-muted);">${r[2]}</td>
+      <td style="font-size:0.88rem; font-weight:600; color:${idx === 0 ? '#047857' : 'var(--color-text-body)'};">${r[3]}</td>
     </tr>
   `).join('\n');
 
+  // Comparison Rows
+  const compRowsHtml = service.compRows.map(r => `
+    <tr>
+      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">${r[0]}</td>
+      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">${r[1]}</td>
+      <td style="color:var(--color-text-muted); font-size:0.88rem;">${r[2]}</td>
+    </tr>
+  `).join('\n');
+
+  // Features
   const featuresHtml = service.features.map(f => `
-    <li style="padding:0.4rem 0 0.4rem 1.4rem; position:relative; font-size:0.92rem; color:var(--color-text-body);">
-      <span style="position:absolute; left:0; color:#047857; font-weight:bold;">✓</span> ${f}
+    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+      <span style="position:absolute; left:0; color:#047857; font-weight:700;">✓</span> ${f}
     </li>
   `).join('\n');
 
+  // FAQs
   const faqsHtml = service.faqs.map(faq => `
-    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:8px; margin-bottom:0.75rem; padding:1.2rem;">
+    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
       <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">${faq.q}</h3>
       <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">${faq.a}</p>
     </div>
   `).join('\n');
 
+  // Unslop Trust Pills (No Emojis - Pure Semantic Typographic Badges)
   const pillsHtml = service.trustPills.map(p => `
-    <span class="trust-pill" style="display:inline-flex; align-items:center; gap:0.35rem; background:var(--bg-subtle); border:1px solid var(--color-border-subtle); border-radius:9999px; padding:0.35rem 0.8rem; font-size:0.82rem; font-weight:600; color:var(--color-text-body);">${p}</span>
+    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">${p}</span>
   `).join('\n');
 
   const jsonFaqs = service.faqs.map(f => ({
@@ -954,14 +1127,16 @@ ${jsonLd}
   <script defer src="../assets/analytics-events.js"></script>
 
   <style>
+    /* Unslopped Quiet Chrome & Architectural Tokens */
     .breadcrumb-nav {
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       font-size: 0.85rem;
       color: var(--color-text-muted);
     }
     .breadcrumb-nav a {
       color: var(--brand-primary);
       text-decoration: none;
+      font-weight: 500;
     }
     .breadcrumb-nav a:hover {
       text-decoration: underline;
@@ -972,20 +1147,21 @@ ${jsonLd}
       margin-bottom: 2rem;
     }
     .service-detail-title {
-      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+      font-size: clamp(1.85rem, 3.2vw, 2.4rem);
       font-weight: 800;
       color: var(--color-text-title);
       line-height: 1.2;
-      margin: 0.5rem 0 1rem;
+      margin: 0.4rem 0 0.85rem;
+      letter-spacing: -0.02em;
     }
     .direct-answer-card {
       background: var(--color-surface);
       border: 1.5px solid var(--color-border);
       border-left: 4px solid var(--brand-primary);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 1.25rem 1.5rem;
       margin: 1.25rem 0;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
     }
     .direct-answer-card h2 {
       font-size: 1.15rem;
@@ -994,16 +1170,16 @@ ${jsonLd}
       margin: 0 0 0.5rem;
     }
     .pricing-cta-strip {
-      background: var(--accent-primary-soft);
-      border: 1.5px solid var(--accent-primary-border);
+      background: var(--bg-surface);
+      border: 1.5px solid var(--color-border);
       border-radius: 12px;
       padding: 1.5rem 1.75rem;
-      margin: 1.5rem 0;
+      margin: 1.75rem 0;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 1.25rem;
     }
     .price-display {
       font-size: 1.85rem;
@@ -1011,60 +1187,80 @@ ${jsonLd}
       color: var(--color-text-title);
     }
     .price-display span {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 500;
       color: var(--color-text-muted);
       display: block;
+      margin-top: 0.15rem;
     }
     .btn-main-order {
       background: var(--brand-primary);
       color: #FFFFFF;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
-      padding: 0.85rem 1.75rem;
+      padding: 0.85rem 1.6rem;
       border-radius: 8px;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      transition: background 0.2s ease;
+      transition: background 0.15s ease;
     }
     .btn-main-order:hover {
       background: #0284C7;
       color: #FFFFFF;
     }
-    .comparison-table-wrap {
-      overflow-x: auto;
-      margin: 2rem 0;
-      border: 1px solid var(--color-border);
-      border-radius: 10px;
+    
+    /* Architectural Decision Card */
+    .decision-matrix-card {
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin: 2.5rem 0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
-    .comparison-table {
+    .decision-matrix-card h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--color-text-title);
+      margin: 0.35rem 0 0.5rem;
+    }
+    .matrix-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand-primary);
+    }
+
+    .table-container {
+      overflow-x: auto;
+      margin-top: 1.25rem;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+    }
+    .decision-table {
       width: 100%;
       border-collapse: collapse;
       text-align: left;
-      font-size: 0.9rem;
     }
-    .comparison-table th, .comparison-table td {
-      padding: 0.9rem 1.1rem;
+    .decision-table th, .decision-table td {
+      padding: 0.85rem 1rem;
       border-bottom: 1px solid var(--color-border-subtle);
     }
-    .comparison-table th {
-      background: var(--bg-subtle);
-      font-weight: 700;
-      color: var(--color-text-title);
-    }
+
     .details-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
+      gap: 1.75rem;
       margin: 2rem 0;
     }
     .details-box {
       background: var(--color-surface);
       border: 1px solid var(--color-border);
-      border-radius: 12px;
-      padding: 1.75rem;
+      border-radius: 10px;
+      padding: 1.5rem;
     }
   </style>
 </head>
@@ -1101,16 +1297,16 @@ ${jsonLd}
   </header>
 
   <main class="container" id="main">
-    <div class="breadcrumb-nav">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
       <a href="../index.html">Home</a> &gt; 
       <a href="../services.html">Services &amp; Packages</a> &gt; 
       <a href="../services.html#${service.categorySlug}">${service.category}</a> &gt; 
-      <span>${service.title}</span>
-    </div>
+      <span aria-current="page">${service.title}</span>
+    </nav>
 
     <section class="service-detail-hero">
-      <div style="display:inline-flex; align-items:center; gap:0.5rem; font-size:0.82rem; font-weight:700; color:var(--brand-primary); text-transform:uppercase; letter-spacing:0.04em;">
-        <span>●</span> ${service.category} • ${service.sla}
+      <div style="font-size:0.8rem; font-weight:700; color:var(--brand-primary); text-transform:uppercase; letter-spacing:0.04em;">
+        ${service.category} • ${service.sla}
       </div>
       <h1 class="service-detail-title">${service.h1}</h1>
 
@@ -1137,38 +1333,58 @@ ${jsonLd}
       </div>
     </section>
 
+    <!-- SECTION: ARCHITECTURAL DECISION MATRIX -->
+    <section class="decision-matrix-card">
+      <div class="matrix-eyebrow">ARCHITECTURAL SELECTION MATRIX</div>
+      <h2>${service.decisionTitle}</h2>
+      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Standardized evaluation criteria based on production reliability, compliance, and total cost of ownership.</p>
+      
+      <div class="table-container">
+        <table class="decision-table">
+          <thead>
+            <tr>
+              ${decisionColsHtml}
+            </tr>
+          </thead>
+          <tbody>
+            ${decisionRowsHtml}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- SECTION: FEATURES & SCOPE OF WORK -->
     <section class="details-grid">
       <div class="details-box">
-        <h2 style="font-size:1.35rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
+        <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
         <ul style="list-style:none; padding:0; margin:0;">
           ${featuresHtml}
         </ul>
       </div>
 
       <div class="details-box">
-        <h2 style="font-size:1.35rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">How It Works &amp; Fulfillment Flow</h2>
-        <ol style="padding-left:1.25rem; margin:0; line-height:1.7; font-size:0.92rem; color:var(--color-text-body);">
-          <li><strong>Step 1:</strong> Click the WhatsApp Order button to submit your request or file directly to our Islamabad support desk.</li>
-          <li><strong>Step 2:</strong> Settle the fixed PKR or USD amount locally via EasyPaisa, JazzCash, SadaPay, Raast, or Stripe/Wise.</li>
-          <li><strong>Step 3:</strong> Our engineering or editorial desk processes your order within the designated SLA timeframe (${service.sla}).</li>
-          <li><strong>Step 4:</strong> Receive your verified deliverable, report, or system handover with our post-delivery warranty support.</li>
+        <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Execution &amp; Handover Process</h2>
+        <ol style="padding-left:1.25rem; margin:0; line-height:1.7; font-size:0.9rem; color:var(--color-text-body);">
+          <li><strong>Step 1 (Intake):</strong> Send project specifications or document to our WhatsApp desk (+92 332 6861112).</li>
+          <li><strong>Step 2 (Settlement):</strong> Settle the transparent PKR or USD quote locally via EasyPaisa, JazzCash, SadaPay, or Stripe/Wise.</li>
+          <li><strong>Step 3 (Engineering):</strong> Our technical or editorial desk processes your order within the guaranteed SLA window (${service.sla}).</li>
+          <li><strong>Step 4 (Handover):</strong> Receive your verified deliverable, telemetry report, or Git repository with post-delivery warranty support.</li>
         </ol>
       </div>
     </section>
 
-    <!-- SECTION: COMPARISON MATRIX -->
-    <section style="margin:3rem 0;">
-      <h2 style="font-size:1.5rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">${service.comparisonHeader}</h2>
-      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0 0 1.25rem;">Why professional engineering and verified standards matter for critical projects.</p>
+    <!-- SECTION: BENCHMARK COMPARISON MATRIX -->
+    <section style="margin:2.5rem 0;">
+      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.4rem;">${service.comparisonHeader}</h2>
+      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0 0 1.25rem;">Side-by-side comparison illustrating why verified engineering standards outperform unmanaged alternatives.</p>
       
-      <div class="comparison-table-wrap">
-        <table class="comparison-table">
+      <div class="table-container">
+        <table class="decision-table">
           <thead>
             <tr>
-              <th style="width:25%;">Comparison Dimension</th>
-              <th style="width:40%;">${service.compCol1}</th>
-              <th style="width:35%;">${service.compCol2}</th>
+              <th style="width:25%; background:var(--bg-subtle);">Dimension</th>
+              <th style="width:40%; background:var(--bg-subtle); color:#047857;">${service.compCol1}</th>
+              <th style="width:35%; background:var(--bg-subtle); color:var(--color-text-muted);">${service.compCol2}</th>
             </tr>
           </thead>
           <tbody>
@@ -1179,17 +1395,17 @@ ${jsonLd}
     </section>
 
     <!-- SECTION: FAQS -->
-    <section style="margin:3rem 0;">
-      <h2 style="font-size:1.5rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
+    <section style="margin:2.5rem 0;">
+      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
       ${faqsHtml}
     </section>
 
     <!-- SECTION: RETURN TO HUB -->
-    <section style="background:var(--bg-subtle); border:1px solid var(--color-border); border-radius:12px; padding:2rem; text-align:center; margin:3rem 0;">
-      <h3 style="font-size:1.35rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Need a Custom Scope or Multiple Services?</h3>
-      <p style="font-size:0.95rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Explore our full catalog of 16 digital domains or choose an all-in-one bundled package to save up to 40% on total project cost.</p>
+    <section style="background:var(--bg-surface); border:1.5px solid var(--color-border); border-radius:12px; padding:2rem; text-align:center; margin:3rem 0;">
+      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Need a Custom Scope or Bundled Package?</h3>
+      <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Explore our complete catalog of 16 digital domains or choose an all-in-one bundled package to save up to 40% on overall project cost.</p>
       <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
-        <a href="../services.html" class="btn-main-order" style="background:var(--color-surface); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem;">
+        <a href="../services.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem;">
           View All Services &amp; Bundled Packages →
         </a>
         <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20have%20a%20custom%20service%20inquiry." target="_blank" rel="noopener noreferrer" class="btn-main-order" style="font-size:0.92rem;">
@@ -1202,11 +1418,11 @@ ${jsonLd}
   <footer style="background:var(--color-surface); border-top:1px solid var(--color-border); padding:3rem 0 2rem; margin-top:3rem;">
     <div class="container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; margin-bottom:2rem;">
       <div>
-        <h4 style="font-size:1.1rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
-        <p style="font-size:0.85rem; color:var(--color-text-muted); line-height:1.5;">Your full-stack digital, AI and automation partner in Pakistan. One partner instead of ten freelancers.</p>
+        <h4 style="font-size:1.05rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
+        <p style="font-size:0.85rem; color:var(--color-text-muted); line-height:1.5;">Full-stack digital, AI and automation partner in Pakistan. One partner instead of ten freelancers.</p>
       </div>
       <div>
-        <h4 style="font-size:0.95rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Related Services</h4>
+        <h4 style="font-size:0.92rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Related Services</h4>
         <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem; line-height:1.8;">
           <li><a href="turnitin-plagiarism-report.html" style="color:var(--color-text-body); text-decoration:none;">Turnitin Similarity Check</a></li>
           <li><a href="google-play-20-testers.html" style="color:var(--color-text-body); text-decoration:none;">Google Play 20-Testers QA</a></li>
@@ -1216,7 +1432,7 @@ ${jsonLd}
         </ul>
       </div>
       <div>
-        <h4 style="font-size:0.95rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Popular Tools</h4>
+        <h4 style="font-size:0.92rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Popular Tools</h4>
         <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem; line-height:1.8;">
           <li><a href="../tools/chatgpt-plus.html" style="color:var(--color-text-body); text-decoration:none;">ChatGPT Plus Pakistan</a></li>
           <li><a href="../tools/claude-pro.html" style="color:var(--color-text-body); text-decoration:none;">Claude Pro Pakistan</a></li>
@@ -1225,7 +1441,7 @@ ${jsonLd}
         </ul>
       </div>
       <div>
-        <h4 style="font-size:0.95rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Support &amp; Trust</h4>
+        <h4 style="font-size:0.92rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Support &amp; Trust</h4>
         <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem; line-height:1.8;">
           <li><a href="../contact.html" style="color:var(--color-text-body); text-decoration:none;">WhatsApp Help Desk</a></li>
           <li><a href="../policies.html" style="color:var(--color-text-body); text-decoration:none;">Privacy &amp; Warranties</a></li>
@@ -1249,4 +1465,4 @@ servicesData.forEach(service => {
   generatedCount++;
 });
 
-console.log(`Successfully generated ${generatedCount} deep service landing pages in services/`);
+console.log(`Successfully regenerated ${generatedCount} unslopped service landing pages with decision matrices in services/`);

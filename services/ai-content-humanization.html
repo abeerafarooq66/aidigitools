@@ -154,14 +154,16 @@
   <script defer src="../assets/analytics-events.js"></script>
 
   <style>
+    /* Unslopped Quiet Chrome & Architectural Tokens */
     .breadcrumb-nav {
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       font-size: 0.85rem;
       color: var(--color-text-muted);
     }
     .breadcrumb-nav a {
       color: var(--brand-primary);
       text-decoration: none;
+      font-weight: 500;
     }
     .breadcrumb-nav a:hover {
       text-decoration: underline;
@@ -172,20 +174,21 @@
       margin-bottom: 2rem;
     }
     .service-detail-title {
-      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+      font-size: clamp(1.85rem, 3.2vw, 2.4rem);
       font-weight: 800;
       color: var(--color-text-title);
       line-height: 1.2;
-      margin: 0.5rem 0 1rem;
+      margin: 0.4rem 0 0.85rem;
+      letter-spacing: -0.02em;
     }
     .direct-answer-card {
       background: var(--color-surface);
       border: 1.5px solid var(--color-border);
       border-left: 4px solid var(--brand-primary);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 1.25rem 1.5rem;
       margin: 1.25rem 0;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
     }
     .direct-answer-card h2 {
       font-size: 1.15rem;
@@ -194,16 +197,16 @@
       margin: 0 0 0.5rem;
     }
     .pricing-cta-strip {
-      background: var(--accent-primary-soft);
-      border: 1.5px solid var(--accent-primary-border);
+      background: var(--bg-surface);
+      border: 1.5px solid var(--color-border);
       border-radius: 12px;
       padding: 1.5rem 1.75rem;
-      margin: 1.5rem 0;
+      margin: 1.75rem 0;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 1.25rem;
     }
     .price-display {
       font-size: 1.85rem;
@@ -211,60 +214,80 @@
       color: var(--color-text-title);
     }
     .price-display span {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 500;
       color: var(--color-text-muted);
       display: block;
+      margin-top: 0.15rem;
     }
     .btn-main-order {
       background: var(--brand-primary);
       color: #FFFFFF;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
-      padding: 0.85rem 1.75rem;
+      padding: 0.85rem 1.6rem;
       border-radius: 8px;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      transition: background 0.2s ease;
+      transition: background 0.15s ease;
     }
     .btn-main-order:hover {
       background: #0284C7;
       color: #FFFFFF;
     }
-    .comparison-table-wrap {
-      overflow-x: auto;
-      margin: 2rem 0;
-      border: 1px solid var(--color-border);
-      border-radius: 10px;
+    
+    /* Architectural Decision Card */
+    .decision-matrix-card {
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin: 2.5rem 0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
-    .comparison-table {
+    .decision-matrix-card h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--color-text-title);
+      margin: 0.35rem 0 0.5rem;
+    }
+    .matrix-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand-primary);
+    }
+
+    .table-container {
+      overflow-x: auto;
+      margin-top: 1.25rem;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+    }
+    .decision-table {
       width: 100%;
       border-collapse: collapse;
       text-align: left;
-      font-size: 0.9rem;
     }
-    .comparison-table th, .comparison-table td {
-      padding: 0.9rem 1.1rem;
+    .decision-table th, .decision-table td {
+      padding: 0.85rem 1rem;
       border-bottom: 1px solid var(--color-border-subtle);
     }
-    .comparison-table th {
-      background: var(--bg-subtle);
-      font-weight: 700;
-      color: var(--color-text-title);
-    }
+
     .details-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
+      gap: 1.75rem;
       margin: 2rem 0;
     }
     .details-box {
       background: var(--color-surface);
       border: 1px solid var(--color-border);
-      border-radius: 12px;
-      padding: 1.75rem;
+      border-radius: 10px;
+      padding: 1.5rem;
     }
   </style>
 </head>
@@ -301,16 +324,16 @@
   </header>
 
   <main class="container" id="main">
-    <div class="breadcrumb-nav">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
       <a href="../index.html">Home</a> &gt; 
       <a href="../services.html">Services &amp; Packages</a> &gt; 
       <a href="../services.html#academic">Academic & Student Integrity</a> &gt; 
-      <span>AI Content Humanization & Detection Removal (0% Score Guaranteed)</span>
-    </div>
+      <span aria-current="page">AI Content Humanization & Detection Removal (0% Score Guaranteed)</span>
+    </nav>
 
     <section class="service-detail-hero">
-      <div style="display:inline-flex; align-items:center; gap:0.5rem; font-size:0.82rem; font-weight:700; color:var(--brand-primary); text-transform:uppercase; letter-spacing:0.04em;">
-        <span>●</span> Academic & Student Integrity • 🕒 1–4 Hours Turnaround
+      <div style="font-size:0.8rem; font-weight:700; color:var(--brand-primary); text-transform:uppercase; letter-spacing:0.04em;">
+        Academic & Student Integrity • 1–4 Hours SLA
       </div>
       <h1 class="service-detail-title">AI Content Humanization & Detection Removal Service</h1>
 
@@ -323,16 +346,16 @@
 
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.25rem;">
         
-    <span class="trust-pill" style="display:inline-flex; align-items:center; gap:0.35rem; background:var(--bg-subtle); border:1px solid var(--color-border-subtle); border-radius:9999px; padding:0.35rem 0.8rem; font-size:0.82rem; font-weight:600; color:var(--color-text-body);">🎯 0% AI Score Guarantee</span>
+    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">0% AI SCORE GUARANTEE</span>
   
 
-    <span class="trust-pill" style="display:inline-flex; align-items:center; gap:0.35rem; background:var(--bg-subtle); border:1px solid var(--color-border-subtle); border-radius:9999px; padding:0.35rem 0.8rem; font-size:0.82rem; font-weight:600; color:var(--color-text-body);">📚 Preserves References & Citations</span>
+    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">CITATIONS 100% PRESERVED</span>
   
 
-    <span class="trust-pill" style="display:inline-flex; align-items:center; gap:0.35rem; background:var(--bg-subtle); border:1px solid var(--color-border-subtle); border-radius:9999px; padding:0.35rem 0.8rem; font-size:0.82rem; font-weight:600; color:var(--color-text-body);">✍️ Human Expert Editorial Pass</span>
+    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">MANUAL EDITORIAL REWRITE</span>
   
 
-    <span class="trust-pill" style="display:inline-flex; align-items:center; gap:0.35rem; background:var(--bg-subtle); border:1px solid var(--color-border-subtle); border-radius:9999px; padding:0.35rem 0.8rem; font-size:0.82rem; font-weight:600; color:var(--color-text-body);">🔍 Scanned on Turnitin Post-Edit</span>
+    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">PROOF SCAN INCLUDED</span>
   
       </div>
 
@@ -348,91 +371,158 @@
       </div>
     </section>
 
+    <!-- SECTION: ARCHITECTURAL DECISION MATRIX -->
+    <section class="decision-matrix-card">
+      <div class="matrix-eyebrow">ARCHITECTURAL SELECTION MATRIX</div>
+      <h2>Content Humanization Decision Matrix: Automated Spinners vs Manual Editorial</h2>
+      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Standardized evaluation criteria based on production reliability, compliance, and total cost of ownership.</p>
+      
+      <div class="table-container">
+        <table class="decision-table">
+          <thead>
+            <tr>
+              
+    <th style="width:28%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Method</th>
+  
+    <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Turnitin AI Score</th>
+  
+    <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Readability & Flow</th>
+  
+    <th style="width:26%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Academic Integrity</th>
+  
+            </tr>
+          </thead>
+          <tbody>
+            
+    <tr style="background:rgba(3, 105, 161, 0.03);">
+      <td style="font-weight:700; color:var(--brand-primary); font-size:0.9rem;">
+        ★ AIDigiTools Editorial Humanization
+      </td>
+      <td style="font-size:0.88rem; color:var(--color-text-body);">Guaranteed 0% to <5% with proof report</td>
+      <td style="font-size:0.85rem; color:var(--color-text-muted);">High: Coherent, natural, academic vocabulary</td>
+      <td style="font-size:0.88rem; font-weight:600; color:#047857;">100% Preserved: Formulas, names, citations intact</td>
+    </tr>
+  
+
+    <tr style="">
+      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
+        Automated Spinners (BypassGPT)
+      </td>
+      <td style="font-size:0.88rem; color:var(--color-text-body);">Fails unpredictably on newer 2026 detectors</td>
+      <td style="font-size:0.85rem; color:var(--color-text-muted);">Poor: Bizarre synonyms and awkward phrasing</td>
+      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Corrupts citations and in-text references</td>
+    </tr>
+  
+
+    <tr style="">
+      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
+        Prompt Engineering ("Write like a human")
+      </td>
+      <td style="font-size:0.88rem; color:var(--color-text-body);">Fails Turnitin (typically 40%–80% AI detection)</td>
+      <td style="font-size:0.85rem; color:var(--color-text-muted);">Moderate: Still exhibits uniform sentence lengths</td>
+      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Frequent hallucinations of reference sources</td>
+    </tr>
+  
+
+    <tr style="">
+      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
+        Raw AI Output (ChatGPT/Claude)
+      </td>
+      <td style="font-size:0.88rem; color:var(--color-text-body);">100% Flagged on Turnitin and GPTZero</td>
+      <td style="font-size:0.85rem; color:var(--color-text-muted);">Mechanical cadence with AI cliches ("tapestry", "delve")</td>
+      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">High risk of university disciplinary review</td>
+    </tr>
+  
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- SECTION: FEATURES & SCOPE OF WORK -->
     <section class="details-grid">
       <div class="details-box">
-        <h2 style="font-size:1.35rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
+        <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
         <ul style="list-style:none; padding:0; margin:0;">
           
-    <li style="padding:0.4rem 0 0.4rem 1.4rem; position:relative; font-size:0.92rem; color:var(--color-text-body);">
-      <span style="position:absolute; left:0; color:#047857; font-weight:bold;">✓</span> Line-by-line restructuring to remove AI cliches ("delve", "tapestry", "crucial")
+    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+      <span style="position:absolute; left:0; color:#047857; font-weight:700;">✓</span> Line-by-line restructuring to remove AI cliches ("delve", "tapestry", "crucial")
     </li>
   
 
-    <li style="padding:0.4rem 0 0.4rem 1.4rem; position:relative; font-size:0.92rem; color:var(--color-text-body);">
-      <span style="position:absolute; left:0; color:#047857; font-weight:bold;">✓</span> Variation of sentence lengths (high burstiness) to mimic human cognitive patterns
+    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+      <span style="position:absolute; left:0; color:#047857; font-weight:700;">✓</span> Variation of sentence lengths (high burstiness) to mimic human cognitive patterns
     </li>
   
 
-    <li style="padding:0.4rem 0 0.4rem 1.4rem; position:relative; font-size:0.92rem; color:var(--color-text-body);">
-      <span style="position:absolute; left:0; color:#047857; font-weight:bold;">✓</span> Includes complimentary Turnitin AI & Plagiarism PDF proof report
+    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+      <span style="position:absolute; left:0; color:#047857; font-weight:700;">✓</span> Includes complimentary Turnitin AI & Plagiarism PDF proof report
     </li>
   
 
-    <li style="padding:0.4rem 0 0.4rem 1.4rem; position:relative; font-size:0.92rem; color:var(--color-text-body);">
-      <span style="position:absolute; left:0; color:#047857; font-weight:bold;">✓</span> Strict adherence to university academic standards and client confidentiality
+    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+      <span style="position:absolute; left:0; color:#047857; font-weight:700;">✓</span> Strict adherence to university academic standards and client confidentiality
     </li>
   
 
-    <li style="padding:0.4rem 0 0.4rem 1.4rem; position:relative; font-size:0.92rem; color:var(--color-text-body);">
-      <span style="position:absolute; left:0; color:#047857; font-weight:bold;">✓</span> Available for thesis chapters, research papers, blog posts, and assignments
+    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+      <span style="position:absolute; left:0; color:#047857; font-weight:700;">✓</span> Available for thesis chapters, research papers, blog posts, and assignments
     </li>
   
         </ul>
       </div>
 
       <div class="details-box">
-        <h2 style="font-size:1.35rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">How It Works &amp; Fulfillment Flow</h2>
-        <ol style="padding-left:1.25rem; margin:0; line-height:1.7; font-size:0.92rem; color:var(--color-text-body);">
-          <li><strong>Step 1:</strong> Click the WhatsApp Order button to submit your request or file directly to our Islamabad support desk.</li>
-          <li><strong>Step 2:</strong> Settle the fixed PKR or USD amount locally via EasyPaisa, JazzCash, SadaPay, Raast, or Stripe/Wise.</li>
-          <li><strong>Step 3:</strong> Our engineering or editorial desk processes your order within the designated SLA timeframe (🕒 1–4 Hours Turnaround).</li>
-          <li><strong>Step 4:</strong> Receive your verified deliverable, report, or system handover with our post-delivery warranty support.</li>
+        <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Execution &amp; Handover Process</h2>
+        <ol style="padding-left:1.25rem; margin:0; line-height:1.7; font-size:0.9rem; color:var(--color-text-body);">
+          <li><strong>Step 1 (Intake):</strong> Send project specifications or document to our WhatsApp desk (+92 332 6861112).</li>
+          <li><strong>Step 2 (Settlement):</strong> Settle the transparent PKR or USD quote locally via EasyPaisa, JazzCash, SadaPay, or Stripe/Wise.</li>
+          <li><strong>Step 3 (Engineering):</strong> Our technical or editorial desk processes your order within the guaranteed SLA window (1–4 Hours SLA).</li>
+          <li><strong>Step 4 (Handover):</strong> Receive your verified deliverable, telemetry report, or Git repository with post-delivery warranty support.</li>
         </ol>
       </div>
     </section>
 
-    <!-- SECTION: COMPARISON MATRIX -->
-    <section style="margin:3rem 0;">
-      <h2 style="font-size:1.5rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Expert Humanization vs Automated AI Spinner Tools</h2>
-      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0 0 1.25rem;">Why professional engineering and verified standards matter for critical projects.</p>
+    <!-- SECTION: BENCHMARK COMPARISON MATRIX -->
+    <section style="margin:2.5rem 0;">
+      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.4rem;">Expert Humanization vs Automated AI Spinners</h2>
+      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0 0 1.25rem;">Side-by-side comparison illustrating why verified engineering standards outperform unmanaged alternatives.</p>
       
-      <div class="comparison-table-wrap">
-        <table class="comparison-table">
+      <div class="table-container">
+        <table class="decision-table">
           <thead>
             <tr>
-              <th style="width:25%;">Comparison Dimension</th>
-              <th style="width:40%;">AIDigiTools Human Editorial Pass</th>
-              <th style="width:35%;">Automated AI Spinners (BypassGPT, etc.)</th>
+              <th style="width:25%; background:var(--bg-subtle);">Dimension</th>
+              <th style="width:40%; background:var(--bg-subtle); color:#047857;">AIDigiTools Editorial Pass</th>
+              <th style="width:35%; background:var(--bg-subtle); color:var(--color-text-muted);">Automated AI Spinners</th>
             </tr>
           </thead>
           <tbody>
             
     <tr>
-      <td style="font-weight:600; color:var(--color-text-title);">Turnitin AI Score</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light);">Guaranteed 0% to <5% with proof report</td>
-      <td style="color:var(--color-text-muted);">Often fails Turnitin newer 2026 models</td>
+      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Turnitin AI Score</td>
+      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Guaranteed 0% to <5% with proof report</td>
+      <td style="color:var(--color-text-muted); font-size:0.88rem;">Often fails Turnitin newer 2026 models</td>
     </tr>
   
 
     <tr>
-      <td style="font-weight:600; color:var(--color-text-title);">Academic Flow</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light);">Reads naturally, coherent arguments and authentic tone</td>
-      <td style="color:var(--color-text-muted);">Produces awkward phrasing and invented synonyms</td>
+      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Academic Flow</td>
+      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Reads naturally, coherent arguments and authentic tone</td>
+      <td style="color:var(--color-text-muted); font-size:0.88rem;">Produces awkward phrasing and invented synonyms</td>
     </tr>
   
 
     <tr>
-      <td style="font-weight:600; color:var(--color-text-title);">Citations & Facts</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light);">100% Preserved with correct APA/Harvard formatting</td>
-      <td style="color:var(--color-text-muted);">Often corrupts formulas, names, and academic references</td>
+      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Citations & Facts</td>
+      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">100% Preserved with correct APA/Harvard formatting</td>
+      <td style="color:var(--color-text-muted); font-size:0.88rem;">Often corrupts formulas, names, and academic references</td>
     </tr>
   
 
     <tr>
-      <td style="font-weight:600; color:var(--color-text-title);">Verification</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light);">Includes Turnitin AI report proving zero detection</td>
-      <td style="color:var(--color-text-muted);">No proof provided, extra fees for verification</td>
+      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Verification</td>
+      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Includes Turnitin AI report proving zero detection</td>
+      <td style="color:var(--color-text-muted); font-size:0.88rem;">No proof provided, extra fees for verification</td>
     </tr>
   
           </tbody>
@@ -441,16 +531,16 @@
     </section>
 
     <!-- SECTION: FAQS -->
-    <section style="margin:3rem 0;">
-      <h2 style="font-size:1.5rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
+    <section style="margin:2.5rem 0;">
+      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
       
-    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:8px; margin-bottom:0.75rem; padding:1.2rem;">
+    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
       <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Do you provide proof that the text has 0% AI detection?</h3>
       <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes! Every humanized document is returned with a fresh Turnitin AI detection scan report showing 0% AI score.</p>
     </div>
   
 
-    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:8px; margin-bottom:0.75rem; padding:1.2rem;">
+    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
       <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How long does it take for a 5,000-word thesis chapter?</h3>
       <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">A 5,000-word document is typically completed, proofread, and verified within 4 to 8 hours.</p>
     </div>
@@ -458,11 +548,11 @@
     </section>
 
     <!-- SECTION: RETURN TO HUB -->
-    <section style="background:var(--bg-subtle); border:1px solid var(--color-border); border-radius:12px; padding:2rem; text-align:center; margin:3rem 0;">
-      <h3 style="font-size:1.35rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Need a Custom Scope or Multiple Services?</h3>
-      <p style="font-size:0.95rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Explore our full catalog of 16 digital domains or choose an all-in-one bundled package to save up to 40% on total project cost.</p>
+    <section style="background:var(--bg-surface); border:1.5px solid var(--color-border); border-radius:12px; padding:2rem; text-align:center; margin:3rem 0;">
+      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Need a Custom Scope or Bundled Package?</h3>
+      <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Explore our complete catalog of 16 digital domains or choose an all-in-one bundled package to save up to 40% on overall project cost.</p>
       <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
-        <a href="../services.html" class="btn-main-order" style="background:var(--color-surface); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem;">
+        <a href="../services.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem;">
           View All Services &amp; Bundled Packages →
         </a>
         <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20have%20a%20custom%20service%20inquiry." target="_blank" rel="noopener noreferrer" class="btn-main-order" style="font-size:0.92rem;">
@@ -475,11 +565,11 @@
   <footer style="background:var(--color-surface); border-top:1px solid var(--color-border); padding:3rem 0 2rem; margin-top:3rem;">
     <div class="container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; margin-bottom:2rem;">
       <div>
-        <h4 style="font-size:1.1rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
-        <p style="font-size:0.85rem; color:var(--color-text-muted); line-height:1.5;">Your full-stack digital, AI and automation partner in Pakistan. One partner instead of ten freelancers.</p>
+        <h4 style="font-size:1.05rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
+        <p style="font-size:0.85rem; color:var(--color-text-muted); line-height:1.5;">Full-stack digital, AI and automation partner in Pakistan. One partner instead of ten freelancers.</p>
       </div>
       <div>
-        <h4 style="font-size:0.95rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Related Services</h4>
+        <h4 style="font-size:0.92rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Related Services</h4>
         <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem; line-height:1.8;">
           <li><a href="turnitin-plagiarism-report.html" style="color:var(--color-text-body); text-decoration:none;">Turnitin Similarity Check</a></li>
           <li><a href="google-play-20-testers.html" style="color:var(--color-text-body); text-decoration:none;">Google Play 20-Testers QA</a></li>
@@ -489,7 +579,7 @@
         </ul>
       </div>
       <div>
-        <h4 style="font-size:0.95rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Popular Tools</h4>
+        <h4 style="font-size:0.92rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Popular Tools</h4>
         <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem; line-height:1.8;">
           <li><a href="../tools/chatgpt-plus.html" style="color:var(--color-text-body); text-decoration:none;">ChatGPT Plus Pakistan</a></li>
           <li><a href="../tools/claude-pro.html" style="color:var(--color-text-body); text-decoration:none;">Claude Pro Pakistan</a></li>
@@ -498,7 +588,7 @@
         </ul>
       </div>
       <div>
-        <h4 style="font-size:0.95rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Support &amp; Trust</h4>
+        <h4 style="font-size:0.92rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Support &amp; Trust</h4>
         <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem; line-height:1.8;">
           <li><a href="../contact.html" style="color:var(--color-text-body); text-decoration:none;">WhatsApp Help Desk</a></li>
           <li><a href="../policies.html" style="color:var(--color-text-body); text-decoration:none;">Privacy &amp; Warranties</a></li>
