@@ -136,18 +136,66 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Can I sell physical products with this package?",
+          "name": "What is included in the Turnkey Launch Package?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes! We configure your product catalog with local shipping rates, cash on delivery (COD), and WhatsApp or card payment options."
+            "text": "The Launch Package includes a high-performance custom website (up to 5 pages or e-commerce catalog), vector brand identity (logo, typography, palette), zero-cost business email (support@yourdomain.com), Cloudflare Full Strict SSL and DDoS shielding, direct WhatsApp ordering integration, Google Search Console indexing, and 30 days of post-launch warranty support."
           }
         },
         {
           "@type": "Question",
-          "name": "Do I need technical knowledge to manage the website after handover?",
+          "name": "How much does the Launch Package cost and are there any recurring monthly fees?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. We provide a recorded video walkthrough showing you how to update text, add new products, and view incoming customer inquiries."
+            "text": "The complete package costs a flat one-time fee of Rs. 45,000 PKR ($250 USD) for commerce businesses or Rs. 35,000 PKR ($125 USD) for service ventures. Because we engineer using self-hosted infrastructure and Cloudflare free routing, your recurring email and software licensing fees are $0/month forever."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I sell physical products with Cash on Delivery (COD) in Pakistan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! We configure your online store with local Pakistani checkout mechanisms—including automated Cash on Delivery (COD) order notifications, WhatsApp 1-click ordering, and local courier shipping fee calculators (TCS, Trax, Leopards, Call Courier)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need technical knowledge to manage my website after handover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. We hand over an intuitive content management interface and recorded video walkthroughs demonstrating how to add new products, edit text, update banners, and manage incoming customer inquiries with zero coding knowledge."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the zero-cost custom business email work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We configure enterprise Cloudflare Email Routing directly into your existing personal Gmail inbox, coupled with authenticated 'Send Mail As' SMTP. You receive and send professional emails as name@yourdomain.com with 10/10 SPF, DKIM, and DMARC deliverability without paying Google Workspace monthly seat fees."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will my website be optimized for mobile phones and Google Search?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every website is built mobile-first, ensuring sub-second loading speeds on 4G cellular connections across Pakistan. We configure schema.org JSON-LD microdata, OpenGraph social cards, XML sitemaps, and submit directly to Google Search Console and Bing Webmaster Tools."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who owns the domain name, hosting server, and source code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You retain 100% full intellectual property and account ownership. Domains and hosting accounts are registered under your own name and email, and we deliver clean, unencrypted source code upon final settlement with zero agency lock-in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is your delivery timeline and post-launch warranty?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The entire Launch Package is completed within 7 to 10 business days across structured milestone sprints (Brand → Prototype → Production → QA). Following handover, you receive 30 days of complimentary technical warranty support covering bug fixes, minor tweaks, and operational assistance."
           }
         }
       ]
@@ -200,50 +248,145 @@
       color: var(--color-text-title);
       margin: 0 0 0.5rem;
     }
-    .pricing-cta-strip {
-      background: var(--bg-surface);
+
+    /* Three-Tier Transparent Pricing Cards */
+    .pricing-tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .tier-card {
+      background: var(--color-surface);
       border: 1.5px solid var(--color-border);
       border-radius: 12px;
-      padding: 1.5rem 1.75rem;
-      margin: 1.75rem 0;
+      padding: 1.75rem 1.5rem;
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      gap: 1.25rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .price-display {
-      font-size: 1.85rem;
+    .tier-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-primary);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .tier-card.popular {
+      border: 2px solid var(--brand-primary);
+      background: linear-gradient(180deg, rgba(3, 105, 161, 0.02) 0%, var(--color-surface) 100%);
+    }
+    .tier-tag {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .tier-title {
+      font-size: 1.2rem;
       font-weight: 800;
       color: var(--color-text-title);
+      margin: 0 0 0.35rem;
     }
-    .price-display span {
-      font-size: 0.88rem;
+    .tier-price {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--color-text-title);
+      margin: 0.5rem 0 0.25rem;
+    }
+    .tier-price span {
+      font-size: 0.85rem;
       font-weight: 500;
       color: var(--color-text-muted);
-      display: block;
-      margin-top: 0.15rem;
     }
-    .btn-main-order {
-      min-height: 48px;
+    .tier-desc {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+    .tier-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.5rem;
+      font-size: 0.86rem;
+      color: var(--color-text-body);
+      line-height: 1.6;
+    }
+    .tier-features li {
+      padding: 0.35rem 0 0.35rem 1.4rem;
+      position: relative;
+    }
+    .tier-features li svg {
+      position: absolute;
+      left: 0;
+      top: 0.45rem;
+      stroke: #047857;
+    }
+    .btn-tier {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--brand-primary);
-      color: #FFFFFF;
-      font-size: 1rem;
+      width: 100%;
+      min-height: 44px;
+      padding: 0.75rem 1.2rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      padding: 0.85rem 1.6rem;
       border-radius: 8px;
       text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
       transition: background 0.15s ease;
+      background: var(--bg-subtle);
+      color: var(--color-text-title);
+      border: 1px solid var(--color-border);
     }
-    .btn-main-order:hover {
+    .tier-card.popular .btn-tier {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      border: none;
+    }
+    .btn-tier:hover {
       background: #0284C7;
       color: #FFFFFF;
+    }
+
+    /* Security & Privacy Banner */
+    .security-guarantee-banner {
+      background: rgba(16, 185, 129, 0.05);
+      border: 1.5px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin: 2.5rem 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .security-pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+    .security-pillar svg {
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+    }
+    .security-pillar h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-text-title);
+      margin: 0 0 0.25rem;
+    }
+    .security-pillar p {
+      font-size: 0.82rem;
+      color: var(--color-text-body);
+      margin: 0;
+      line-height: 1.45;
     }
     
     /* Architectural Decision Card */
@@ -305,7 +448,7 @@
       outline: 2px solid var(--brand-primary);
       outline-offset: 2px;
     }
-    .btn-main-order:active {
+    .btn-tier:active {
       transform: scale(0.98);
     }
     .pill-badge {
@@ -314,7 +457,6 @@
     .pill-badge:hover {
       border-color: var(--brand-primary);
     }
-    
   </style>
 </head>
 
@@ -341,7 +483,7 @@
         <a href="../deals.html">Deals</a>
         <a href="../blog.html">Blog</a>
         <a href="../contact.html">Contact</a>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20Launch%20Package%3A%20Complete%20Startup%20Website%20%26%20Brand%20Setup." 
+        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Launch%20Startup%20Package." 
            target="_blank" rel="noopener noreferrer" class="nav-cta" style="text-decoration:none;">
           <span>WhatsApp Concierge</span>
         </a>
@@ -354,111 +496,172 @@
       <a href="../index.html">Home</a> &gt; 
       <a href="../services.html">Services &amp; Packages</a> &gt; 
       <a href="../services.html#packages">Turnkey Bundled Packages</a> &gt; 
-      <span aria-current="page">Launch Package: Complete Startup Website & Brand Setup</span>
+      <span aria-current="page">Launch Package: Complete Startup Website &amp; Brand Setup</span>
     </nav>
 
     <section class="service-detail-hero">
       <div style="font-size:0.8rem; font-weight:700; color:var(--brand-primary); text-transform:uppercase; letter-spacing:0.04em;">
-        Turnkey Bundled Packages • 7–10 Business Days SLA
+        Turnkey Bundled Packages • 7–10 Days SLA
       </div>
-      <h1 class="service-detail-title">The Launch Package: Complete Brand & Web Setup</h1>
+      <h1 class="service-detail-title">Launch Package: Turnkey Startup Website &amp; Brand Setup in Pakistan</h1>
 
       <article class="direct-answer-card" aria-labelledby="answer-header" itemscope itemtype="https://schema.org/Answer">
-        <h2 id="answer-header">What is included in the Launch Package and what is the cost in Pakistan?</h2>
+        <h2 id="answer-header">What is included in the Turnkey Launch Package and how fast is delivery?</h2>
         <p class="quick-answer" itemprop="text" style="margin:0; line-height:1.6; color:var(--color-text-body);">
-          The Launch Package from AIDigiTools costs <strong>Rs. 45,000 PKR ($250 USD)</strong>. It delivers everything required to take a new business from scratch to a revenue-ready online presence in <strong>7 to 10 business days</strong>: custom domain, high-speed hosting, responsive website or e-commerce store, vector logo design, brand kit, zero-cost business email, and local payment checkout hooks.
+          The Launch Package from AIDigiTools costs <strong>Rs. 45,000 PKR ($250 USD)</strong> and delivers in <strong>7–10 days</strong>. It includes a custom responsive website or e-commerce store, professional vector branding &amp; logo, zero-cost business email ($0/mo forever), Cloudflare Full Strict SSL security, WhatsApp ordering, and search console indexing with <strong>zero monthly agency lock-in</strong>.
         </p>
       </article>
 
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.25rem;">
-        
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">DOMAIN & CLOUD HOSTING</span>
-  
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">7–10 DAYS TURNKEY DELIVERY</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">$0/MO RECURRING EMAIL &amp; SSL</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">1 PARTNER INSTEAD OF 10 FREELANCERS</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">30-DAY BUG WARRANTY</span>
+      </div>
+    </section>
 
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">VECTOR LOGO & BRAND KIT</span>
-  
-
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">RESPONSIVE WEB STORE</span>
-  
-
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">ZERO-COST BUSINESS EMAIL</span>
-  
+    <!-- SECTION: THREE TRANSPARENT PRICING TIERS -->
+    <section>
+      <div style="text-align:center; max-width:700px; margin:0 auto 1.5rem;">
+        <h2 style="font-size:1.6rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Turnkey Startup Launch Package Tiers</h2>
+        <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Complete digital foundation delivered on time. Settle locally in PKR via EasyPaisa/JazzCash or globally via Wise/Stripe.</p>
       </div>
 
-      <div class="pricing-cta-strip">
-        <div>
-          <div class="price-display">Rs. 45,000 PKR <span>~$250 USD Complete</span></div>
-          <div style="font-size:0.82rem; color:var(--color-text-muted); margin-top:0.25rem;">EasyPaisa, JazzCash, SadaPay, Bank IBFT, Wise &amp; USDT accepted</div>
+      <div class="pricing-tiers-grid">
+        <!-- Tier 1 -->
+        <div class="tier-card">
+          <div>
+            <div class="tier-title">Essential Service Launch</div>
+            <div class="tier-desc">Ideal for professional service firms, consultants, clinics, and law offices requiring a clean high-converting presence.</div>
+            <div class="tier-price">Rs. 35,000 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:1rem;">~$125 USD • 5-7 Days Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Up to 5 Custom Responsive Service Pages</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Vector Brand Identity &amp; High-Res SVG Logo</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Zero-Cost Business Email (support@yourdomain.com)</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Cloudflare Full Strict SSL &amp; Global CDN Caching</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> WhatsApp Inquiry Click-to-Chat Button</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 30-Day Post-Launch Bug Warranty</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Essential%20Service%20Launch%20(Rs.%2035%2C000%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Order Service Launch →
+          </a>
         </div>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20Launch%20Package%3A%20Complete%20Startup%20Website%20%26%20Brand%20Setup%20(Rs.%2045%2C000%20PKR).%20Please%20guide%20me." 
-           target="_blank" rel="noopener noreferrer" class="btn-main-order">
-          <span>Order via WhatsApp (+92 332 6861112) →</span>
-        </a>
+
+        <!-- Tier 2 -->
+        <div class="tier-card popular">
+          <div class="tier-tag">MOST POPULAR</div>
+          <div>
+            <div class="tier-title">Complete Commerce Launch</div>
+            <div class="tier-desc">Complete e-commerce store with Cash on Delivery (COD), product catalog, zero-cost email, and SEO indexing.</div>
+            <div class="tier-price">Rs. 45,000 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--brand-primary); font-weight:600; margin-bottom:1rem;">~$250 USD • 7-10 Days Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Everything in Essential Service Launch</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Full E-Commerce Store with Product Catalog &amp; Cart</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Cash on Delivery (COD) &amp; Bank Transfer Checkout</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Automated 1-Click WhatsApp Order Dispatch</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Google Search Console &amp; IndexNow Submission</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 30-Day Post-Launch SLA &amp; Video Walkthrough</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Complete%20Commerce%20Launch%20Package%20(Rs.%2045%2C000%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Order Complete Commerce →
+          </a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="tier-card">
+          <div>
+            <div class="tier-title">Growth Launch Pro</div>
+            <div class="tier-desc">Adds automated AI WhatsApp lead response, CRM synchronization via n8n, and Google Analytics conversion tracking.</div>
+            <div class="tier-price">Rs. 65,000 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:1rem;">~$350 USD • 10-14 Days Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Everything in Complete Commerce Launch</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Automated AI WhatsApp Business Response Bot</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> n8n Order Sync to Google Sheets &amp; CRM</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> GA4 &amp; Meta Pixel Conversion Event Tracking</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Priority Staging Review with Founder</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 60-Day Priority Engineering SLA</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Growth%20Launch%20Pro%20(Rs.%2065%2C000%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Deploy Growth Launch Pro →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: TRIPLE SECURITY & PRIVACY GUARANTEE -->
+    <section class="security-guarantee-banner" aria-label="Security and Privacy Guarantee">
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div>
+          <h4>100% Asset &amp; Code Ownership</h4>
+          <p>You own all vector logo source files, domain registrations, Cloudflare settings, and website code. Zero hidden licensing fees or agency lock-in.</p>
+        </div>
+      </div>
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <div>
+          <h4>7–10 Day Delivery Guarantee</h4>
+          <p>We work in disciplined milestone sprints. If we do not deliver your staging prototype within the agreed SLA window, we provide a 15% discount credit.</p>
+        </div>
+      </div>
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <div>
+          <h4>30-Day Post-Launch Warranty</h4>
+          <p>We remain by your side after launch. Our technical desk resolves any bugs, browser compatibility issues, or email routing questions free of charge.</p>
+        </div>
       </div>
     </section>
 
     <!-- SECTION: ARCHITECTURAL DECISION MATRIX -->
     <section class="decision-matrix-card">
       <div class="matrix-eyebrow">ARCHITECTURAL SELECTION MATRIX</div>
-      <h2>Founder Execution Decision Matrix: Turnkey Launch vs DIY vs Multi-Freelancer</h2>
-      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Standardized evaluation criteria based on production reliability, compliance, and total cost of ownership.</p>
+      <h2>Startup Launch Strategy Matrix: Turnkey AIDigiTools vs Traditional Agency vs Freelancers</h2>
+      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Comparison of delivery speed, total project cost, vendor coordination friction, and long-term operating overhead.</p>
       
       <div class="table-container">
         <table class="decision-table">
           <thead>
             <tr>
-              
-    <th style="width:28%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Execution Model</th>
-  
-    <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Delivery Timeline</th>
-  
-    <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Total Cost Outlay</th>
-  
-    <th style="width:26%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Single Point of Accountability</th>
-  
+              <th style="width:28%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Approach</th>
+              <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Total Investment</th>
+              <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Turnaround Timeline</th>
+              <th style="width:26%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Accountability</th>
             </tr>
           </thead>
           <tbody>
-            
-    <tr style="background:rgba(3, 105, 161, 0.03);">
-      <td style="font-weight:700; color:var(--brand-primary); font-size:0.9rem;">
-        <span class="badge-recommended" style="display:inline-block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:#ECFDF5; color:#047857; padding:0.18rem 0.45rem; border-radius:4px; margin-right:0.35rem; border:1px solid #A7F3D0;">Recommended</span>AIDigiTools Launch Package
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">7 to 10 Business Days guaranteed</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">Fixed all-inclusive Rs. 45,000 PKR ($250 USD)</td>
-      <td style="font-size:0.88rem; font-weight:600; color:#047857;">Yes: Single engineering partner owns code, brand, and email</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        Hiring 5 Separate Freelancers
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">4 to 8 Weeks with endless delays</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">Exceeds Rs. 100,000–150,000 across multiple gigs</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Zero: Designers blame coders; coders blame host</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        DIY Website Builders (Shopify/Wix)
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">2 to 4 Weeks of founder learning curve</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">High recurring fees ($35–$65/mo + transaction markups)</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Founder is left alone troubleshooting DNS and payment gateways</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        Traditional Digital Agency
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">6 to 12 Weeks of corporate meetings</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">Rs. 250,000 to 500,000+ PKR</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Yes, but price is prohibitive for pre-revenue startups</td>
-    </tr>
-  
+            <tr style="background:rgba(3, 105, 161, 0.03);">
+              <td style="font-weight:700; color:var(--brand-primary); font-size:0.9rem;">
+                <span class="badge-recommended" style="display:inline-block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:#ECFDF5; color:#047857; padding:0.18rem 0.45rem; border-radius:4px; margin-right:0.35rem; border:1px solid #A7F3D0;">Recommended</span>Turnkey Launch Package (AIDigiTools)
+              </td>
+              <td style="font-size:0.88rem; color:#047857; font-weight:700;">Rs. 45,000 flat ($0/mo recurring)</td>
+              <td style="font-size:0.85rem; color:#047857; font-weight:600;">7–10 days guaranteed SLA</td>
+              <td style="font-size:0.88rem; font-weight:600; color:#047857;">1 unified partner for code, email, and brand</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">Traditional Creative Agency</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">Rs. 150,000–300,000 + monthly retainer</td>
+              <td style="font-size:0.85rem; color:var(--color-text-muted);">6–8 weeks with slow revision rounds</td>
+              <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Account manager layer; developer disconnect</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">Fragmented Freelancers (Fiverr/Upwork)</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">Rs. 60,000–90,000 across 4 gigs</td>
+              <td style="font-size:0.85rem; color:var(--color-text-muted);">3–5 weeks with frequent ghosting</td>
+              <td style="font-size:0.88rem; font-weight:600; color:#DC2626;">Zero accountability; blame games between gigs</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">Wix / Squarespace DIY</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">$25–$45/mo recurring + founder time</td>
+              <td style="font-size:0.85rem; color:var(--color-text-muted);">40+ hours of founder labor burn</td>
+              <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Founder handles all bugs alone</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -469,130 +672,86 @@
       <div class="details-box">
         <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
         <ul style="list-style:none; padding:0; margin:0;">
-          
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Custom domain registration & DNS configuration on Cloudflare
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Responsive, high-converting website or e-commerce store (Shopify/Next.js/WP)
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Professional vector logo design with source files (SVG, AI, PNG)
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Complete brand identity kit: color palette, typography tokens, social templates
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Zero-cost custom business email (`support@yourdomain.com`) forwarding to Gmail
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Local payment gateway & WhatsApp order integration
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> On-page technical SEO, XML sitemap, and Google Analytics 4 tracking
-    </li>
-  
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Custom high-converting website or e-commerce store with mobile-first responsiveness
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Complete vector brand kit (SVG logo, favicon, color palette, typography hierarchy)
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Zero-cost custom domain business email routing with verified Gmail SMTP sending
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Cloudflare Full Strict SSL encryption, Anycast CDN caching, and DDoS shielding
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Google Search Console sitemap indexing, OpenGraph preview cards, and 30-day warranty
+          </li>
         </ul>
       </div>
 
       <div class="details-box">
         <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Execution &amp; Handover Process</h2>
         <ol style="padding-left:1.25rem; margin:0; line-height:1.7; font-size:0.9rem; color:var(--color-text-body);">
-          <li><strong>Step 1 (Intake):</strong> Send project specifications or document to our WhatsApp desk (+92 332 6861112).</li>
-          <li><strong>Step 2 (Settlement):</strong> Settle the transparent PKR or USD quote locally via EasyPaisa, JazzCash, SadaPay, or Stripe/Wise.</li>
-          <li><strong>Step 3 (Engineering):</strong> Our technical or editorial desk processes your order within the guaranteed SLA window (7–10 Business Days SLA).</li>
-          <li><strong>Step 4 (Handover):</strong> Receive your verified deliverable, telemetry report, or Git repository with post-delivery warranty support.</li>
+          <li><strong>Step 1 (Intake):</strong> Complete our quick 5-minute brand questionnaire on WhatsApp (+92 332 6861112).</li>
+          <li><strong>Step 2 (Prototype):</strong> Review your live interactive prototype and brand logo concepts within 72 hours.</li>
+          <li><strong>Step 3 (Engineering):</strong> We configure custom email DNS, Cloudflare security, and product catalog within 7 days.</li>
+          <li><strong>Step 4 (Handover):</strong> We connect your domain, record your walkthrough video, and activate your 30-day warranty.</li>
         </ol>
       </div>
     </section>
 
-    <!-- SECTION: BENCHMARK COMPARISON MATRIX -->
-    <section style="margin:2.5rem 0;">
-      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.4rem;">Launch Package vs Hiring 5 Separate Freelancers</h2>
-      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0 0 1.25rem;">Side-by-side comparison illustrating why verified engineering standards outperform unmanaged alternatives.</p>
-      
-      <div class="table-container">
-        <table class="decision-table">
-          <thead>
-            <tr>
-              <th style="width:25%; background:var(--bg-subtle);">Dimension</th>
-              <th style="width:40%; background:var(--bg-subtle); color:#047857;">AIDigiTools Launch Package</th>
-              <th style="width:35%; background:var(--bg-subtle); color:var(--color-text-muted);">Hiring 5 Separate Freelancers</th>
-            </tr>
-          </thead>
-          <tbody>
-            
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Accountability</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">One unified engineering partner responsible for everything</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Designers blame developers; developers blame host</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Delivery Speed</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Turnkey handover in 7 to 10 business days</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Takes 4 to 8 weeks with endless coordination delays</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Cost</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Fixed all-inclusive Rs. 45,000 PKR ($250 USD)</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Exceeds Rs. 90,000–140,000 PKR across 5 separate gigs</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Email & Host Overhead</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Zero-cost business email ($0/mo forever)</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Forces you into $6/user/mo Google Workspace bills</td>
-    </tr>
-  
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- SECTION: FAQS -->
+    <!-- SECTION: 8 COMPREHENSIVE FAQS -->
     <section style="margin:2.5rem 0;">
       <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
       
-    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-      <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can I sell physical products with this package?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes! We configure your product catalog with local shipping rates, cash on delivery (COD), and WhatsApp or card payment options.</p>
-    </div>
-  
-
-    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-      <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Do I need technical knowledge to manage the website after handover?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">No. We provide a recorded video walkthrough showing you how to update text, add new products, and view incoming customer inquiries.</p>
-    </div>
-  
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What is included in the Turnkey Launch Package?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">The Launch Package includes a high-performance custom website (up to 5 pages or e-commerce catalog), vector brand identity (logo, typography, palette), zero-cost business email (support@yourdomain.com), Cloudflare Full Strict SSL and DDoS shielding, direct WhatsApp ordering integration, Google Search Console indexing, and 30 days of post-launch warranty support.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How much does the Launch Package cost and are there any recurring monthly fees?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">The complete package costs a flat one-time fee of Rs. 45,000 PKR ($250 USD) for commerce businesses or Rs. 35,000 PKR ($125 USD) for service ventures. Because we engineer using self-hosted infrastructure and Cloudflare free routing, your recurring email and software licensing fees are $0/month forever.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can I sell physical products with Cash on Delivery (COD) in Pakistan?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes! We configure your online store with local Pakistani checkout mechanisms—including automated Cash on Delivery (COD) order notifications, WhatsApp 1-click ordering, and local courier shipping fee calculators (TCS, Trax, Leopards, Call Courier).</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Do I need technical knowledge to manage my website after handover?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">No. We hand over an intuitive content management interface and recorded video walkthroughs demonstrating how to add new products, edit text, update banners, and manage incoming customer inquiries with zero coding knowledge.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How does the zero-cost custom business email work?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We configure enterprise Cloudflare Email Routing directly into your existing personal Gmail inbox, coupled with authenticated 'Send Mail As' SMTP. You receive and send professional emails as name@yourdomain.com with 10/10 SPF, DKIM, and DMARC deliverability without paying Google Workspace monthly seat fees.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Will my website be optimized for mobile phones and Google Search?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes. Every website is built mobile-first, ensuring sub-second loading speeds on 4G cellular connections across Pakistan. We configure schema.org JSON-LD microdata, OpenGraph social cards, XML sitemaps, and submit directly to Google Search Console and Bing Webmaster Tools.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Who owns the domain name, hosting server, and source code?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">You retain 100% full intellectual property and account ownership. Domains and hosting accounts are registered under your own name and email, and we deliver clean, unencrypted source code upon final settlement with zero agency lock-in.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What is your delivery timeline and post-launch warranty?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">The entire Launch Package is completed within 7 to 10 business days across structured milestone sprints (Brand → Prototype → Production → QA). Following handover, you receive 30 days of complimentary technical warranty support covering bug fixes, minor tweaks, and operational assistance.</p>
+      </div>
     </section>
 
     <!-- SECTION: RETURN TO HUB -->
     <section style="background:var(--bg-surface); border:1.5px solid var(--color-border); border-radius:12px; padding:2rem; text-align:center; margin:3rem 0;">
-      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Need a Custom Scope or Bundled Package?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Explore our complete catalog of 16 digital domains or choose an all-in-one bundled package to save up to 40% on overall project cost.</p>
+      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Ready to Launch Your New Business in 7 Days?</h3>
+      <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Chat with our senior launch concierge on WhatsApp to lock in your sprint slot and receive a free domain name consultation.</p>
       <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
-        <a href="../services.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem;">
-          View All Services &amp; Bundled Packages →
+        <a href="grow-package.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600;">
+          Explore Grow Package →
         </a>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20have%20a%20custom%20service%20inquiry." target="_blank" rel="noopener noreferrer" class="btn-main-order" style="font-size:0.92rem;">
-          Custom Project Consultation
+        <a href="automate-package.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600;">
+          Explore Automate Package →
+        </a>
+        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Launch%20Package%20(Rs.%2045%2C000%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-main-order" style="font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; background:var(--brand-primary); color:#FFFFFF;">
+          Order Launch Package (WhatsApp)
         </a>
       </div>
     </section>
@@ -605,13 +764,13 @@
         <p style="font-size:0.85rem; color:var(--color-text-muted); line-height:1.5;">Full-stack digital, AI and automation partner in Pakistan. One partner instead of ten freelancers.</p>
       </div>
       <div>
-        <h4 style="font-size:0.92rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Related Services</h4>
+        <h4 style="font-size:0.92rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Bundled Packages</h4>
         <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem; line-height:1.8;">
-          <li><a href="turnitin-plagiarism-report.html" style="color:var(--color-text-body); text-decoration:none;">Turnitin Similarity Check</a></li>
-          <li><a href="google-play-20-testers.html" style="color:var(--color-text-body); text-decoration:none;">Google Play 20-Testers QA</a></li>
-          <li><a href="ai-voice-agents.html" style="color:var(--color-text-body); text-decoration:none;">AI Voice Phone Agents</a></li>
-          <li><a href="n8n-workflow-automation.html" style="color:var(--color-text-body); text-decoration:none;">n8n Workflow Automation</a></li>
           <li><a href="launch-package.html" style="color:var(--color-text-body); text-decoration:none;">Launch Startup Package</a></li>
+          <li><a href="grow-package.html" style="color:var(--color-text-body); text-decoration:none;">Grow Marketing Package</a></li>
+          <li><a href="automate-package.html" style="color:var(--color-text-body); text-decoration:none;">Automate Operations Package</a></li>
+          <li><a href="business-brain-package.html" style="color:var(--color-text-body); text-decoration:none;">Business Brain Package</a></li>
+          <li><a href="secure-save-package.html" style="color:var(--color-text-body); text-decoration:none;">Secure &amp; Save Package</a></li>
         </ul>
       </div>
       <div>
