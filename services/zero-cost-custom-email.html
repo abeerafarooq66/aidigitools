@@ -139,15 +139,63 @@
           "name": "Can I reply to customers using my custom business email address?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes! We configure Gmail's built-in \"Send Mail As\" feature using free Google or provider SMTP so your outgoing emails display `support@yourdomain.com`."
+            "text": "Yes! We configure Gmail's built-in \"Send Mail As\" feature using verified Google or transactional SMTP credentials. When customers receive your email, they see your professional custom address (e.g., support@yourdomain.com) with zero trace of your personal @gmail.com address."
           }
         },
         {
           "@type": "Question",
-          "name": "How many email addresses can I create?",
+          "name": "How much money does this save compared to Google Workspace?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cloudflare Email Routing allows unlimited custom email aliases forwarding to your destination address."
+            "text": "Google Workspace costs $7.20 to $14.40 per user per month. For a team of 5 members, that amounts to $432 to $864 every year. Our zero-cost infrastructure setup requires only a one-time setup fee of Rs. 2,500 PKR ($9 USD) with $0/month recurring fees forever."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many custom email addresses and aliases can I create?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cloudflare Email Routing supports unlimited custom email aliases. You can configure info@, sales@, support@, ceo@, and individual team addresses, routing them to the same or multiple different personal Gmail inboxes at no additional cost."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will my emails land in the spam folder or promotional tab?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. We implement full cryptographic email authentication—including SPF (Sender Policy Framework), 2048-bit DKIM (DomainKeys Identified Mail), and strict DMARC enforcement—ensuring 10/10 deliverability directly into recipient primary inboxes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are SPF, DKIM, and DMARC, and why are they necessary in 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google and Yahoo now enforce strict authentication rules. Any domain without valid SPF, DKIM, and DMARC records is automatically rejected or sent to spam. We calibrate all three DNS security standards to protect your domain reputation from spoofing and phishing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this on my iPhone, Android, and Mac/Windows Mail?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Because outgoing send-as and incoming routing are configured at the core Gmail account level, your business email works seamlessly across the official Gmail mobile apps (iOS & Android), Apple Mail, Outlook, and desktop web browsers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if I change my domain registrar or web hosting provider?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your email routing is managed independently through Cloudflare's edge DNS. Changing your web hosting (e.g. moving from shared hosting to a VPS) will never disrupt your email receiving or sending pipelines."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does the setup sprint take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We execute the complete DNS migration, Cloudflare routing configuration, and Gmail bidirectional SMTP setup within 24 to 48 hours of intake confirmation."
           }
         }
       ]
@@ -200,50 +248,145 @@
       color: var(--color-text-title);
       margin: 0 0 0.5rem;
     }
-    .pricing-cta-strip {
-      background: var(--bg-surface);
+
+    /* Three-Tier Transparent Pricing Cards */
+    .pricing-tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .tier-card {
+      background: var(--color-surface);
       border: 1.5px solid var(--color-border);
       border-radius: 12px;
-      padding: 1.5rem 1.75rem;
-      margin: 1.75rem 0;
+      padding: 1.75rem 1.5rem;
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      gap: 1.25rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .price-display {
-      font-size: 1.85rem;
+    .tier-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-primary);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .tier-card.popular {
+      border: 2px solid var(--brand-primary);
+      background: linear-gradient(180deg, rgba(3, 105, 161, 0.02) 0%, var(--color-surface) 100%);
+    }
+    .tier-tag {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .tier-title {
+      font-size: 1.2rem;
       font-weight: 800;
       color: var(--color-text-title);
+      margin: 0 0 0.35rem;
     }
-    .price-display span {
-      font-size: 0.88rem;
+    .tier-price {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--color-text-title);
+      margin: 0.5rem 0 0.25rem;
+    }
+    .tier-price span {
+      font-size: 0.85rem;
       font-weight: 500;
       color: var(--color-text-muted);
-      display: block;
-      margin-top: 0.15rem;
     }
-    .btn-main-order {
-      min-height: 48px;
+    .tier-desc {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+    .tier-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.5rem;
+      font-size: 0.86rem;
+      color: var(--color-text-body);
+      line-height: 1.6;
+    }
+    .tier-features li {
+      padding: 0.35rem 0 0.35rem 1.4rem;
+      position: relative;
+    }
+    .tier-features li svg {
+      position: absolute;
+      left: 0;
+      top: 0.45rem;
+      stroke: #047857;
+    }
+    .btn-tier {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--brand-primary);
-      color: #FFFFFF;
-      font-size: 1rem;
+      width: 100%;
+      min-height: 44px;
+      padding: 0.75rem 1.2rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      padding: 0.85rem 1.6rem;
       border-radius: 8px;
       text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
       transition: background 0.15s ease;
+      background: var(--bg-subtle);
+      color: var(--color-text-title);
+      border: 1px solid var(--color-border);
     }
-    .btn-main-order:hover {
+    .tier-card.popular .btn-tier {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      border: none;
+    }
+    .btn-tier:hover {
       background: #0284C7;
       color: #FFFFFF;
+    }
+
+    /* Security & Privacy Banner */
+    .security-guarantee-banner {
+      background: rgba(16, 185, 129, 0.05);
+      border: 1.5px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin: 2.5rem 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .security-pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+    .security-pillar svg {
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+    }
+    .security-pillar h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-text-title);
+      margin: 0 0 0.25rem;
+    }
+    .security-pillar p {
+      font-size: 0.82rem;
+      color: var(--color-text-body);
+      margin: 0;
+      line-height: 1.45;
     }
     
     /* Architectural Decision Card */
@@ -305,7 +448,7 @@
       outline: 2px solid var(--brand-primary);
       outline-offset: 2px;
     }
-    .btn-main-order:active {
+    .btn-tier:active {
       transform: scale(0.98);
     }
     .pill-badge {
@@ -314,7 +457,6 @@
     .pill-badge:hover {
       border-color: var(--brand-primary);
     }
-    
   </style>
 </head>
 
@@ -341,7 +483,7 @@
         <a href="../deals.html">Deals</a>
         <a href="../blog.html">Blog</a>
         <a href="../contact.html">Contact</a>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20Zero-Cost%20Custom%20Domain%20Business%20Email%20Infrastructure." 
+        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20Zero-Cost%20Custom%20Domain%20Email." 
            target="_blank" rel="noopener noreferrer" class="nav-cta" style="text-decoration:none;">
           <span>WhatsApp Concierge</span>
         </a>
@@ -353,112 +495,173 @@
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
       <a href="../index.html">Home</a> &gt; 
       <a href="../services.html">Services &amp; Packages</a> &gt; 
-      <a href="../services.html#cloud">Cloud Infrastructure & Email</a> &gt; 
+      <a href="../services.html#cloud">Cloud, Security &amp; Email</a> &gt; 
       <span aria-current="page">Zero-Cost Custom Domain Business Email Infrastructure</span>
     </nav>
 
     <section class="service-detail-hero">
       <div style="font-size:0.8rem; font-weight:700; color:var(--brand-primary); text-transform:uppercase; letter-spacing:0.04em;">
-        Cloud Infrastructure & Email • 2–4 Hours SLA
+        Cloud, Security &amp; Email • 24–48 Hours SLA
       </div>
-      <h1 class="service-detail-title">Zero-Cost Custom Domain Business Email Setup</h1>
+      <h1 class="service-detail-title">Zero-Cost Custom Domain Business Email Setup in Pakistan</h1>
 
       <article class="direct-answer-card" aria-labelledby="answer-header" itemscope itemtype="https://schema.org/Answer">
-        <h2 id="answer-header">How does zero-cost business email work and why pay $0 instead of Google Workspace?</h2>
+        <h2 id="answer-header">How do you setup custom business email for $0/month forever?</h2>
         <p class="quick-answer" itemprop="text" style="margin:0; line-height:1.6; color:var(--color-text-body);">
-          AIDigiTools sets up professional custom domain business email (e.g. `support@yourdomain.com`) for a <strong>one-time fee of Rs. 2,500 PKR ($19 USD)</strong> with <strong>$0 monthly fees forever</strong>. Leveraging Cloudflare Free Email Routing, unlimited corporate email aliases forward instantly to your personal Gmail inbox with full SPF, DKIM, and DMARC verification.
+          Professional custom domain email from AIDigiTools costs a flat <strong>Rs. 2,500 PKR ($9 USD)</strong> one-time setup. Using Cloudflare's free enterprise Email Routing to your personal Gmail and configuring verified "Send Mail As" SMTP, you receive and reply as <strong>name@yourdomain.com</strong> with 10/10 SPF, DKIM, and DMARC deliverability with <strong>$0/month recurring fees forever</strong>.
         </p>
       </article>
 
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.25rem;">
-        
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">ZERO MONTHLY FEES FOREVER</span>
-  
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">$0/MO RECURRING BILLS</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">10/10 INBOX DELIVERABILITY</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">SPF / DKIM / DMARC ALIGNED</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">UNLIMITED CUSTOM ALIASES</span>
+      </div>
+    </section>
 
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">FORWARD TO PERSONAL GMAIL</span>
-  
-
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">FULL SPF, DKIM & DMARC</span>
-  
-
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">2–4 HOUR TURNAROUND</span>
-  
+    <!-- SECTION: THREE TRANSPARENT PRICING TIERS -->
+    <section>
+      <div style="text-align:center; max-width:700px; margin:0 auto 1.5rem;">
+        <h2 style="font-size:1.6rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Zero-Cost Business Email Setup Tiers</h2>
+        <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Flat one-time engineering implementation with lifetime zero recurring monthly invoices. Settle via EasyPaisa or JazzCash.</p>
       </div>
 
-      <div class="pricing-cta-strip">
-        <div>
-          <div class="price-display">Rs. 2,500 PKR <span>~$19.00 USD (One-Time)</span></div>
-          <div style="font-size:0.82rem; color:var(--color-text-muted); margin-top:0.25rem;">EasyPaisa, JazzCash, SadaPay, Bank IBFT, Wise &amp; USDT accepted</div>
+      <div class="pricing-tiers-grid">
+        <!-- Tier 1 -->
+        <div class="tier-card popular">
+          <div class="tier-tag">MOST POPULAR</div>
+          <div>
+            <div class="tier-title">Single Domain Standard</div>
+            <div class="tier-desc">Ideal for solo founders, freelancers, and small businesses needing up to 5 custom email addresses.</div>
+            <div class="tier-price">Rs. 2,500 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--brand-primary); font-weight:600; margin-bottom:1rem;">~$9 USD • 24 Hours Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 1 Custom Domain Setup on Cloudflare</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Up to 5 Forwarding Aliases (e.g. info@, support@)</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Gmail "Send Mail As" Outgoing SMTP Config</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Cryptographic SPF, DKIM &amp; DMARC Records</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Mobile (iOS &amp; Android) Configuration Guide</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 30-Day Deliverability Warranty</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Single%20Domain%20Zero-Cost%20Email%20(Rs.%202%2C500%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Order Single Domain Setup →
+          </a>
         </div>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20Zero-Cost%20Custom%20Domain%20Business%20Email%20Infrastructure%20(Rs.%202%2C500%20PKR).%20Please%20guide%20me." 
-           target="_blank" rel="noopener noreferrer" class="btn-main-order">
-          <span>Order via WhatsApp (+92 332 6861112) →</span>
-        </a>
+
+        <!-- Tier 2 -->
+        <div class="tier-card">
+          <div>
+            <div class="tier-title">Multi-Domain Startup Pack</div>
+            <div class="tier-desc">Designed for multi-brand agencies and startups operating up to 3 separate websites or brand entities.</div>
+            <div class="tier-price">Rs. 5,000 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:1rem;">~$18 USD • 24–48 Hours Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Everything in Single Domain Standard</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Up to 3 Complete Custom Domains Configured</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Up to 15 Bi-Directional Email Aliases</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Catch-All Routing (anything@yourdomain.com)</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Custom HTML Signature Integration</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 60-Day Priority Support &amp; DNS Monitoring</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Multi-Domain%20Startup%20Pack%20(Rs.%205%2C000%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Order Startup Pack →
+          </a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="tier-card">
+          <div>
+            <div class="tier-title">Enterprise Security Hardening</div>
+            <div class="tier-desc">Complete cryptographic hardening with strict DMARC quarantine/reject policies, BIMI logo validation, and DMARC reporting.</div>
+            <div class="tier-price">Rs. 8,500 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:1rem;">~$30 USD • 2-3 Days Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Everything in Multi-Domain Pack</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Strict DMARC Reject/Quarantine Enforcement</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Free DMARC Aggregate XML Report Monitoring</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> BIMI Brand Verification Record Calibration</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Mail-Tester 10/10 Score Verification Audit</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 90-Day Enterprise Deliverability SLA</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Enterprise%20Email%20Security%20Hardening%20(Rs.%208%2C500%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Deploy Enterprise Security →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: TRIPLE SECURITY & PRIVACY GUARANTEE -->
+    <section class="security-guarantee-banner" aria-label="Security and Privacy Guarantee">
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div>
+          <h4>$0/Month Recurring Guarantee</h4>
+          <p>We leverage Cloudflare's free enterprise tier and Google's free SMTP. You will never receive a monthly bill or per-seat invoice for your business email.</p>
+        </div>
+      </div>
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8l-8 8"/><path d="M8 8l8 8"/></svg>
+        <div>
+          <h4>10/10 Deliverability Guarantee</h4>
+          <p>Every implementation is certified against 2026 Google and Yahoo inbox requirements with calibrated SPF, 2048-bit DKIM, and DMARC alignment.</p>
+        </div>
+      </div>
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <div>
+          <h4>Zero Lock-In Direct Access</h4>
+          <p>You retain full ownership of your Cloudflare and Google accounts. We hand over exact DNS records and configuration steps with zero reliance on our agency.</p>
+        </div>
       </div>
     </section>
 
     <!-- SECTION: ARCHITECTURAL DECISION MATRIX -->
     <section class="decision-matrix-card">
       <div class="matrix-eyebrow">ARCHITECTURAL SELECTION MATRIX</div>
-      <h2>Business Email Architecture Decision Matrix: Cloudflare Routing vs Workspace vs Mailcow</h2>
-      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Standardized evaluation criteria based on production reliability, compliance, and total cost of ownership.</p>
+      <h2>Business Email Architecture: Zero-Cost Cloudflare vs Google Workspace vs cPanel</h2>
+      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Standardized comparison of recurring licensing costs, deliverability, and mobile accessibility.</p>
       
       <div class="table-container">
         <table class="decision-table">
           <thead>
             <tr>
-              
-    <th style="width:28%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Email Architecture</th>
-  
-    <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Monthly Cost per User</th>
-  
-    <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Deliverability & Security</th>
-  
-    <th style="width:26%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Best Fits For</th>
-  
+              <th style="width:28%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Solution</th>
+              <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Monthly Cost</th>
+              <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Deliverability (Anti-Spam)</th>
+              <th style="width:26%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Interface &amp; Mobile</th>
             </tr>
           </thead>
           <tbody>
-            
-    <tr style="background:rgba(3, 105, 161, 0.03);">
-      <td style="font-weight:700; color:var(--brand-primary); font-size:0.9rem;">
-        <span class="badge-recommended" style="display:inline-block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:#ECFDF5; color:#047857; padding:0.18rem 0.45rem; border-radius:4px; margin-right:0.35rem; border:1px solid #A7F3D0;">Recommended</span>Cloudflare Email Routing to Gmail
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">$0.00 / month forever</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">High: Cloudflare enterprise MX + Gmail anti-spam</td>
-      <td style="font-size:0.88rem; font-weight:600; color:#047857;">Startups, founders, SMBs wanting zero ongoing overhead</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        Google Workspace / M365
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">$6.00 to $18.00 / user / month</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">Standard Google enterprise infrastructure</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Corporations requiring shared Google Drive & Google Docs collaboration</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        Self-Hosted Mailcow on VPS
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">Flat VPS cost (~$10/mo for 100+ mailboxes)</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">Requires IP reputation warm-up & PTR record setup</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Agencies hosting 50+ corporate client mailboxes privately</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        Cheap Shared Hosting Webmail
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">Included in cPanel hosting</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">Poor: Shared server IPs are frequently blacklisted in spam lists</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Not recommended for business-critical customer communications</td>
-    </tr>
-  
+            <tr style="background:rgba(3, 105, 161, 0.03);">
+              <td style="font-weight:700; color:var(--brand-primary); font-size:0.9rem;">
+                <span class="badge-recommended" style="display:inline-block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:#ECFDF5; color:#047857; padding:0.18rem 0.45rem; border-radius:4px; margin-right:0.35rem; border:1px solid #A7F3D0;">Recommended</span>AIDigiTools Zero-Cost Cloudflare
+              </td>
+              <td style="font-size:0.88rem; color:#047857; font-weight:700;">$0/mo forever (One-time Rs. 2,500)</td>
+              <td style="font-size:0.85rem; color:#047857; font-weight:600;">10/10 (SPF + 2048-bit DKIM + DMARC)</td>
+              <td style="font-size:0.88rem; font-weight:600; color:#047857;">Native Gmail web and mobile apps</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">Google Workspace</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">$7.20–$14.40/user/mo recurring</td>
+              <td style="font-size:0.85rem; color:var(--color-text-muted);">10/10 (Requires manual DNS auth)</td>
+              <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Native Gmail ecosystem</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">Microsoft 365 Business</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">$6.00–$12.50/user/mo recurring</td>
+              <td style="font-size:0.85rem; color:var(--color-text-muted);">9/10 (Requires complex tenant setup)</td>
+              <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Microsoft Outlook app</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">cPanel Webmail (Roundcube)</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">Included in hosting ($5–$15/mo)</td>
+              <td style="font-size:0.85rem; color:#DC2626; font-weight:600;">Poor (Shared IPs frequently blacklisted)</td>
+              <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Clunky 1990s web interface</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -469,120 +672,86 @@
       <div class="details-box">
         <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
         <ul style="list-style:none; padding:0; margin:0;">
-          
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Configuration of custom business email addresses (`support@`, `contact@`, `ceo@`)
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Automated forwarding to personal Gmail, Outlook, or Yahoo inboxes
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Complete DNS provisioning: MX, SPF TXT, DKIM, and anti-spoofing DMARC
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Guidance on setting up free "Send As" custom email aliases inside Gmail SMTP
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> One-time setup with zero recurring platform subscription charges
-    </li>
-  
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Nameserver migration to Cloudflare edge DNS with zero site downtime
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Configuration of Cloudflare Email Routing rules and destination Gmail addresses
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Bi-directional Gmail "Send Mail As" configuration with verified SMTP handshake
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Strict SPF, DKIM, and DMARC DNS record calibration for spam prevention
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Comprehensive live test email sending, inbox verification, and delivery report
+          </li>
         </ul>
       </div>
 
       <div class="details-box">
         <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Execution &amp; Handover Process</h2>
         <ol style="padding-left:1.25rem; margin:0; line-height:1.7; font-size:0.9rem; color:var(--color-text-body);">
-          <li><strong>Step 1 (Intake):</strong> Send project specifications or document to our WhatsApp desk (+92 332 6861112).</li>
-          <li><strong>Step 2 (Settlement):</strong> Settle the transparent PKR or USD quote locally via EasyPaisa, JazzCash, SadaPay, or Stripe/Wise.</li>
-          <li><strong>Step 3 (Engineering):</strong> Our technical or editorial desk processes your order within the guaranteed SLA window (2–4 Hours SLA).</li>
-          <li><strong>Step 4 (Handover):</strong> Receive your verified deliverable, telemetry report, or Git repository with post-delivery warranty support.</li>
+          <li><strong>Step 1 (Intake):</strong> Send your domain name and destination Gmail address to WhatsApp (+92 332 6861112).</li>
+          <li><strong>Step 2 (Settlement):</strong> Settle the flat Rs. 2,500 PKR fee locally via EasyPaisa, JazzCash, SadaPay, or IBFT.</li>
+          <li><strong>Step 3 (Configuration):</strong> We configure Cloudflare DNS, route email traffic, and authenticate SMTP within 24 hours.</li>
+          <li><strong>Step 4 (Handover):</strong> We send a live test email to your inbox, verify 10/10 deliverability score, and activate 30-day warranty.</li>
         </ol>
       </div>
     </section>
 
-    <!-- SECTION: BENCHMARK COMPARISON MATRIX -->
-    <section style="margin:2.5rem 0;">
-      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.4rem;">Zero-Cost Cloudflare Routing vs $6/mo Google Workspace</h2>
-      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0 0 1.25rem;">Side-by-side comparison illustrating why verified engineering standards outperform unmanaged alternatives.</p>
-      
-      <div class="table-container">
-        <table class="decision-table">
-          <thead>
-            <tr>
-              <th style="width:25%; background:var(--bg-subtle);">Dimension</th>
-              <th style="width:40%; background:var(--bg-subtle); color:#047857;">AIDigiTools Zero-Cost Routing</th>
-              <th style="width:35%; background:var(--bg-subtle); color:var(--color-text-muted);">Google Workspace / M365</th>
-            </tr>
-          </thead>
-          <tbody>
-            
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Monthly Subscription</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">$0.00 / month forever</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">$6.00 to $18.00 per user every month</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">5-User Annual Cost</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Rs. 0 / year</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Rs. 100,800+ PKR / year ($360 USD)</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Deliverability & Security</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Enterprise Cloudflare MX, SPF, DKIM, and DMARC</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Standard Google MX records</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Ease of Management</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Read all emails directly in your existing primary Gmail</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Separate login inbox and storage billing</td>
-    </tr>
-  
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- SECTION: FAQS -->
+    <!-- SECTION: 8 COMPREHENSIVE FAQS -->
     <section style="margin:2.5rem 0;">
       <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
       
-    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-      <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can I reply to customers using my custom business email address?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes! We configure Gmail's built-in "Send Mail As" feature using free Google or provider SMTP so your outgoing emails display `support@yourdomain.com`.</p>
-    </div>
-  
-
-    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-      <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How many email addresses can I create?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Cloudflare Email Routing allows unlimited custom email aliases forwarding to your destination address.</p>
-    </div>
-  
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can I reply to customers using my custom business email address?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes! We configure Gmail's built-in "Send Mail As" feature using verified Google or transactional SMTP credentials. When customers receive your email, they see your professional custom address (e.g., support@yourdomain.com) with zero trace of your personal @gmail.com address.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How much money does this save compared to Google Workspace?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Google Workspace costs $7.20 to $14.40 per user per month. For a team of 5 members, that amounts to $432 to $864 every year. Our zero-cost infrastructure setup requires only a one-time setup fee of Rs. 2,500 PKR ($9 USD) with $0/month recurring fees forever.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How many custom email addresses and aliases can I create?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Cloudflare Email Routing supports unlimited custom email aliases. You can configure info@, sales@, support@, ceo@, and individual team addresses, routing them to the same or multiple different personal Gmail inboxes at no additional cost.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Will my emails land in the spam folder or promotional tab?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">No. We implement full cryptographic email authentication—including SPF (Sender Policy Framework), 2048-bit DKIM (DomainKeys Identified Mail), and strict DMARC enforcement—ensuring 10/10 deliverability directly into recipient primary inboxes.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What are SPF, DKIM, and DMARC, and why are they necessary in 2026?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Google and Yahoo now enforce strict authentication rules. Any domain without valid SPF, DKIM, and DMARC records is automatically rejected or sent to spam. We calibrate all three DNS security standards to protect your domain reputation from spoofing and phishing.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can I use this on my iPhone, Android, and Mac/Windows Mail?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes. Because outgoing send-as and incoming routing are configured at the core Gmail account level, your business email works seamlessly across the official Gmail mobile apps (iOS & Android), Apple Mail, Outlook, and desktop web browsers.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What happens if I change my domain registrar or web hosting provider?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Your email routing is managed independently through Cloudflare's edge DNS. Changing your web hosting (e.g. moving from shared hosting to a VPS) will never disrupt your email receiving or sending pipelines.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How long does the setup sprint take?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We execute the complete DNS migration, Cloudflare routing configuration, and Gmail bidirectional SMTP setup within 24 to 48 hours of intake confirmation.</p>
+      </div>
     </section>
 
     <!-- SECTION: RETURN TO HUB -->
     <section style="background:var(--bg-surface); border:1.5px solid var(--color-border); border-radius:12px; padding:2rem; text-align:center; margin:3rem 0;">
-      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Need a Custom Scope or Bundled Package?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Explore our complete catalog of 16 digital domains or choose an all-in-one bundled package to save up to 40% on overall project cost.</p>
+      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Looking for Full Cloud Security &amp; Hosting Optimization?</h3>
+      <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Combine your business email with Cloudflare WAF Security and Coolify Docker VPS hosting for total infrastructure freedom.</p>
       <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
-        <a href="../services.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem;">
-          View All Services &amp; Bundled Packages →
+        <a href="cloudflare-security-hardening.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600;">
+          Explore Cloudflare Hardening →
         </a>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20have%20a%20custom%20service%20inquiry." target="_blank" rel="noopener noreferrer" class="btn-main-order" style="font-size:0.92rem;">
-          Custom Project Consultation
+        <a href="coolify-docker-vps.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600;">
+          Explore Coolify Docker VPS →
+        </a>
+        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20Zero-Cost%20Email%20Setup." target="_blank" rel="noopener noreferrer" class="btn-main-order" style="font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; background:var(--brand-primary); color:#FFFFFF;">
+          Order on WhatsApp (Rs. 2,500)
         </a>
       </div>
     </section>
@@ -597,11 +766,11 @@
       <div>
         <h4 style="font-size:0.92rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Related Services</h4>
         <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem; line-height:1.8;">
-          <li><a href="turnitin-plagiarism-report.html" style="color:var(--color-text-body); text-decoration:none;">Turnitin Similarity Check</a></li>
-          <li><a href="google-play-20-testers.html" style="color:var(--color-text-body); text-decoration:none;">Google Play 20-Testers QA</a></li>
-          <li><a href="ai-voice-agents.html" style="color:var(--color-text-body); text-decoration:none;">AI Voice Phone Agents</a></li>
-          <li><a href="n8n-workflow-automation.html" style="color:var(--color-text-body); text-decoration:none;">n8n Workflow Automation</a></li>
-          <li><a href="launch-package.html" style="color:var(--color-text-body); text-decoration:none;">Launch Startup Package</a></li>
+          <li><a href="cloudflare-security-hardening.html" style="color:var(--color-text-body); text-decoration:none;">Cloudflare Security Hardening</a></li>
+          <li><a href="coolify-docker-vps.html" style="color:var(--color-text-body); text-decoration:none;">Coolify &amp; Docker VPS PaaS</a></li>
+          <li><a href="saas-cost-optimization.html" style="color:var(--color-text-body); text-decoration:none;">SaaS Stack Cost Optimization</a></li>
+          <li><a href="custom-web-development.html" style="color:var(--color-text-body); text-decoration:none;">Custom Web Development</a></li>
+          <li><a href="secure-save-package.html" style="color:var(--color-text-body); text-decoration:none;">Secure &amp; Save Package</a></li>
         </ul>
       </div>
       <div>
