@@ -1,0 +1,21 @@
+{
+  "name": "aidigitools",
+  "version": "2.9.0",
+  "description": "AIDigiTools — Verified AI Subscriptions & Digital Engineering Services in Pakistan",
+  "private": true,
+  "scripts": {
+    "test": "node scripts/run_node_ci_tests.js",
+    "check": "node scripts/audit_19_point_prelaunch.js",
+    "build": "node scripts/production_build.js",
+    "indexnow": "node scripts/submit_indexnow.js"
+  },
+  "keywords": [
+    "ai-tools",
+    "pakistan",
+    "chatgpt-plus",
+    "turnitin",
+    "cursor-pro"
+  ],
+  "author": "AIDigiTools Technical Desk",
+  "license": "UNLICENSED"
+}
