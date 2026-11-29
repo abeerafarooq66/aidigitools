@@ -13,6 +13,7 @@
 - **Business**: Premier localized AI software marketplace, AI video tools, creative suites, and intelligence hub serving Pakistan and worldwide.
 - **Operations Model**: 100% genuine online digital marketplace desk based in Islamabad, Pakistan, serving domestic and international customers with instant WhatsApp order routing (`03326861112` / `+92 332 6861112`).
 - **Core Value Proposition**: Transparent PKR & USD pricing, verified domestic payment rails (EasyPaisa, JazzCash, SadaPay, NayaPay, Raast, Bank IBFT), global settlement (Wise, Binance Pay / Crypto USDT, Payoneer), 15-minute delivery SLA, and 30-day replacement warranty.
+- **Dual Engine Architecture**: Engine A (49+ Self-Service AI Subscriptions) + Engine B (Full-Stack Digital, AI & Automation Services Hub at `/services.html` offering Turnitin No-Repository reports, Google Play 20-testers QA, custom web/app dev, AI voice agents, n8n automations, and 5 turnkey bundled packages).
 - **Primary Goal**: Top-tier Google Search rankings + Google AI Overviews & AI Mode citations + Bing/Perplexity/ChatGPT retrieval + high-converting authentic user experience.
 - **The Golden Rule**: **Human-first, original, useful, technically clean content.** Content must be created for real human beings solving real workflow problems, never written for search engine spiders or AI bots.
 

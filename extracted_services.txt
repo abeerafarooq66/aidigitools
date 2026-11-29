@@ -1,0 +1,119 @@
+﻿Services Catalog
+Full-Stack Digital, AI & Automation Partner: from domain to deployment, from idea to fully automated business.
+I design, build, automate, secure and grow digital businesses end to end: websites and apps, AI agents and knowledge systems, social media and paid ads, branding, video and 3D, and the infrastructure underneath it all. One partner instead of ten freelancers.
+1. Web Development, Hosting & E-Commerce
+Domain to hosting to design to launch to maintenance, all handled.
+Custom website development: business sites, portfolios, landing pages, web portals, SaaS front-ends (React, Next.js, HTML/CSS/JS, PHP)
+WordPress development (advanced): custom themes, plugins and integrations: Elementor, Divi, Gutenberg, ACF, WooCommerce, LearnDash, MemberPress, WPML, Rank Math / Yoast SEO, WP Rocket, Wordfence, Gravity Forms, Jetpack
+Website builders & platforms: Shopify, Wix, Webflow, Squarespace, Framer, Hostinger Website Builder
+Domain & DNS management: domain purchase and transfer (Namecheap, GoDaddy, Cloudflare, Porkbun), DNS, SSL certificates, email records (SPF, DKIM, DMARC)
+Hosting setup on any platform: cPanel and shared hosting (Hostinger, SiteGround, Bluehost, A2), cloud and VPS (AWS, Google Cloud, Azure, DigitalOcean, Vultr, Hetzner, Linode), Vercel, Netlify, Cloudflare Pages, Railway, Render
+E-commerce stores: WooCommerce and Shopify stores, TikTok Shop setup, product listings, payment gateways (Stripe, PayPal, local gateways), shipping and inventory
+Ready-made online stores for sale: fully built, stocked and launch-ready stores
+Website care: speed optimization, migration, backups, updates, uptime monitoring, technical SEO
+2. App & Software Development
+Apps for every screen: phone, desktop and browser.
+Android & iOS apps: Flutter, React Native, Kotlin, Swift; publishing to Google Play and App Store
+Windows & desktop applications: Electron, Tauri, Rust, .NET / C#, Python desktop tools
+Browser applications & extensions: Chrome, Edge and Firefox extensions; web apps and Progressive Web Apps (PWAs)
+SaaS & custom software: dashboards, portals, internal tools, MVPs for startups
+Vibe-coding rescue & code polishing: debugging, refactoring and production-hardening code built with AI tools (Cursor, Claude Code, GitHub Copilot, Lovable, Bolt.new, Replit, v0, Windsurf)
+API development & integrations: REST and GraphQL APIs, webhooks, payment, CRM, ERP and social platform integrations
+Remote website control & browser automation: Playwright, Puppeteer, Selenium; automated website operations and data collection
+3. AI Solutions & Knowledge Systems
+Your business knowledge, turned into AI that works 24/7.
+Custom AI agents & multi-agent systems: OpenAI (GPT), Anthropic (Claude), Google Gemini, DeepSeek, Mistral, Llama / Qwen
+AI Business Brain (Satellite Knowledge System): one central AI brain holding your company knowledge that powers every bot, assistant and channel
+RAG systems: AI that answers from your own data: LangChain, LlamaIndex, Haystack; Pinecone, Qdrant, Weaviate, Chroma, pgvector
+Knowledge graphs: Neo4j and graph-based knowledge models for connected, explainable answers
+Bot sets & AI teams: specialised bots (sales, support, HR, research) sharing one knowledge base
+Private / local AI: self-hosted models with Ollama, LM Studio, vLLM; data stays on your premises
+AI integrations: Custom GPTs, Claude Projects, MCP servers, AI inside WordPress, CRMs and internal tools
+4. AI Client Handling & Conversational AI
+Never miss a client: AI replies first, humans step in when needed.
+AI + Human hybrid auto-reply system: runs on website, WhatsApp, Messenger, Instagram DM, Telegram, TikTok and email
+WhatsApp automation: WhatsApp Business API, AI text and voice-note replies, broadcasts, order updates (Twilio, 360dialog, WATI, Meta Cloud API)
+AI voice agents: inbound and outbound voice assistants (Vapi, Retell AI, ElevenLabs Agents, Bland AI)
+Website live chat & chatbots: Chatwoot, Tidio, Intercom, Crisp, Botpress, Voiceflow, ManyChat
+Lead capture & qualification: bots that collect details, qualify leads, book appointments and push them to your CRM
+5. Business Process Automation
+Hours of manual work down to zero, up to fully autonomous operations.
+Workflow automation: n8n, Make, Zapier, Pabbly Connect, Microsoft Power Automate
+AI-powered automation: workflows that read, write, decide and act (email triage, document processing, content, reporting)
+Fully autonomous business operations: bot-driven, scheduled systems with no human in the loop: posting, invoicing, follow-ups, reporting, data sync
+RPA (Robotic Process Automation): UiPath, Power Automate Desktop
+CRM & marketing automation: HubSpot, Zoho, GoHighLevel, Airtable, Notion, Google Sheets
+Data scraping & syncing: automated collection, cleaning and transfer between systems
+6. Social Media Management & Paid Advertising
+One dashboard, every platform, measurable growth.
+Centralised social media management: Meta Business Suite, Metricool, Buffer, Hootsuite, Later
+Account handling: content calendars, posting, replies and growth for Facebook, Instagram, TikTok, YouTube, LinkedIn, X, Pinterest
+Paid ads management: Meta Ads, Google Ads, YouTube Ads, TikTok Ads, LinkedIn Ads, Snapchat Ads
+Tracking & analytics setup: Google Analytics 4, Google Tag Manager, Meta Pixel & Conversions API, TikTok Pixel
+TikTok Shop & social commerce: store setup, product catalogues, shoppable content
+7. Video, Ads & AI Voice Production
+Scroll-stopping content, produced fast with AI.
+Ad creatives: video ads, image ads, carousels, UGC-style ads
+Video editing & polishing: Premiere Pro, After Effects, DaVinci Resolve, CapCut; reels, shorts, YouTube
+AI video production: AI avatars (HeyGen, Synthesia), AI scenes (Runway, Kling, Pika, Veo, Sora)
+AI character replacement: replace characters and avatars in videos with AI-generated ones (with rights and consent)
+Voice cloning: realistic voice clones with the owner's consent (ElevenLabs, PlayHT, Resemble AI, RVC)
+Multi-voice & voiceovers: different characters, accents and languages; dubbing and narration
+8. Branding & Visual Identity
+From logo to a complete, consistent brand system.
+Logo design: original vector logos (Illustrator, Inkscape, Figma, CorelDRAW)
+Brand identity kits: colours, typography, logo variations, social templates, stationery
+Brand guidelines & brand architecture: designing and implementing brand structure across all channels
+Logo animation: 2D and 3D animated logos (Blender, After Effects)
+Graphic design: social posts, banners, flyers, thumbnails (Photoshop, Canva, Figma)
+9. 3D, Animation & Game Development
+3D modelling in Blender: products, characters, environments, architecture
+3D rendering & animation: product renders, explainer animations, 3D logo reveals
+Game development: Unity, Unreal Engine, Godot; mobile, PC and web games
+10. Cybersecurity & Code Hardening
+Find weaknesses before attackers do, on systems you own or are authorised to test.
+Security scans & vulnerability assessment: OWASP ZAP, Burp Suite, Nmap, WPScan, Nessus, Snyk, SonarQube
+Security implementation: Cloudflare WAF, SSL/TLS, 2FA, access control, malware removal, secure backups
+WordPress & website hardening: Wordfence, Sucuri, iThemes Security, login protection
+Secure code review: fixing security holes in AI-generated and legacy code
+11. Email, Workspace & Self-Hosted Infrastructure
+Professional email and private servers, even with zero monthly fees.
+Google Workspace & Microsoft 365: setup, migration, users, shared drives, security
+Zero-cost local email system: self-hosted business email, no cloud subscription (Mailcow, iRedMail, Mail-in-a-Box, Poste.io)
+Local / on-premise hosting: Proxmox, Docker, Coolify, CapRover, Nginx
+Private cloud & collaboration: Nextcloud, self-hosted file sharing, chat and meetings
+Home-lab & local AI servers: compact servers for AI inference and automation
+12. IT Cost Optimization
+Same results, lower bills, better security.
+SaaS & subscription audit: find what you overpay for and what you don't use
+Secure open-source alternatives: Zapier to n8n, Slack to Mattermost, Zoom to Jitsi, Google Drive to Nextcloud, Mailchimp to Listmonk / Mautic
+Migration & hardening: move to the new tools safely and lock them down
+13. Freelance & On-Demand Digital Services
+Project-based development: any web, app, AI or automation project, fixed price or hourly
+Content writing & copywriting: website copy, blogs, product descriptions, ad copy, scripts
+Content humanisation: editing AI-drafted content into a natural, on-brand voice
+Dashboard building: Power BI, Looker Studio, Tableau, Excel, Google Sheets, Grafana, Metabase, Notion
+Video editing, 3D modelling & Blender work: on demand
+Service Packages
+Package
+Best for
+Includes
+Launch
+New businesses
+Domain, hosting, website or store, logo, business email
+Grow
+Businesses wanting customers
+Social media management, paid ads, ad creatives, tracking
+Automate
+Busy owners & teams
+AI client-handling bot, WhatsApp automation, workflow automation
+Business Brain
+Scaling companies
+AI knowledge system (RAG), multi-agent bots, dashboards, autonomous operations
+Secure & Save
+Existing businesses
+Security scan, hardening, cost audit, open-source migration
+Short Versions for Social Media & Ads
+Social bio: Websites | Apps | AI Agents | Automation | Ads | Branding. Your full-stack digital & AI partner.
+Ad headline: Build it, automate it, grow it: websites, apps, AI bots and ads under one roof.
+One-line service list: Web & WordPress development, E-commerce, Android/iOS/Windows/Browser apps, AI agents, RAG & knowledge graphs, WhatsApp & AI auto-reply, Business automation, Social media & paid ads, Video, AI voice & ad creatives, Logo & branding, 3D, Blender & games, Cybersecurity, Self-hosted email & servers, IT cost cutting.

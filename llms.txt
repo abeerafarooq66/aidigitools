@@ -58,6 +58,18 @@
 ## Software Bundles & Discounts
 - [Bundle Deals & Packs](https://aidigitools.tech/deals.html): Creator Studio, Developer Power Suite, and Privacy Pack.
 
+## Digital, AI & Automation Services Hub
+
+- [Full-Stack Digital, AI & Automation Services](https://aidigitools.tech/services.html): Complete digital solutions and turnkey business packages.
+  - **Turnitin Plagiarism & Similarity Report**: Official PDF similarity reports with strict 100% No-Repository Privacy Guarantee (never saved in database). 10–15 min delivery. (Pricing: Rs. 450)
+  - **Google Play 20-Testers Closed Testing**: Mandatory 14-day continuous testing on 20 verified real Android devices with daily logs and production questionnaire support. (Pricing: Rs. 8,500 / $35)
+  - **AI Content Humanization & Detection Removal**: Rewriting and polishing AI-drafted text to score 0% AI detection on Turnitin, GPTZero, and Winston AI. (Pricing: Rs. 1,200 / 1k words)
+  - **Custom Web & SaaS Development**: High-performance React & Next.js applications, e-commerce stores, and custom APIs with 28-day bug-fixing warranty. (Pricing: From Rs. 45,000 / $250)
+  - **AI Voice Agents (Vapi / Retell)**: Inbound receptionist and outbound qualifying phone bots with real-time calendar and CRM booking sync. (Pricing: From Rs. 35,000 / $250)
+  - **n8n & Make Workflow Automation**: Multi-app autonomous pipelines connecting webhooks, databases, and AI models with full .json workflow ownership. (Pricing: From Rs. 20,000 / $120)
+  - **Zero-Cost Custom Domain Business Email**: Cloudflare email routing setup forwarding unlimited addresses to Gmail for lifetime $0/mo fees. (Pricing: Rs. 2,500 / $19)
+  - **Turnkey Bundled Packages**: Launch Package (Rs. 45,000), Grow Package (Rs. 55,000), Automate Package (Rs. 65,000), Business Brain Package (Rs. 120,000), and Secure & Save Package (Rs. 35,000).
+
 ## Tool Category Hubs
 
 - [Best AI Coding Tools in Pakistan (2026 PKR)](https://aidigitools.tech/categories/coding.html): Compare top AI coding tools in Pakistan: Cursor Pro, GitHub Copilot & Claude Pro. Verified PKR pricing, local payment via EasyPaisa/JazzCash, and 15-minute delivery.
