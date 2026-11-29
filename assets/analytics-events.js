@@ -79,6 +79,24 @@
     }
   }
 
+  // Tactile Copy Contact Phone / WhatsApp Helper
+  window.copyContactPhone = function (btn, phone) {
+    if (!phone) phone = '+923326861112';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(phone).then(function () {
+        var origText = btn.innerHTML;
+        btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> <span style="color:#047857; font-weight:700;">Copied +92 332 6861112!</span>';
+        setTimeout(function () {
+          btn.innerHTML = origText;
+        }, 2200);
+      }).catch(function () {
+        window.open('https://wa.me/' + phone.replace(/[^0-9]/g, ''), '_blank');
+      });
+    } else {
+      window.open('https://wa.me/' + phone.replace(/[^0-9]/g, ''), '_blank');
+    }
+  };
+
   // Document-level event delegation (captures dynamically created elements from cart.js / simulator)
   document.addEventListener('click', function (e) {
     var waLink = e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]');

@@ -226,7 +226,7 @@
     }
     .service-detail-title {
       font-size: clamp(1.85rem, 3.2vw, 2.4rem);
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       line-height: 1.2;
       margin: 0.4rem 0 0.85rem;
@@ -287,7 +287,7 @@
     }
     .tier-name {
       font-size: 1.15rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0 0 0.35rem;
     }
@@ -298,7 +298,7 @@
     }
     .tier-price {
       font-size: 1.5rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin-bottom: 0.25rem;
     }
@@ -371,7 +371,7 @@
     }
     .guarantee-card h3 {
       font-size: 1.05rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0 0 0.35rem;
     }
@@ -392,7 +392,7 @@
     }
     .esl-research-box h2 {
       font-size: 1.35rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0 0 0.5rem;
     }
@@ -408,13 +408,13 @@
     }
     .decision-matrix-card h2 {
       font-size: 1.4rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0.35rem 0 0.5rem;
     }
     .matrix-eyebrow {
       font-size: 0.75rem;
-      font-weight: 800;
+      font-weight:700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--brand-primary);
@@ -510,6 +510,23 @@
           <span>WhatsApp Concierge</span>
         </a>
       </nav>
+
+    <!-- Agency Live Human Desk Status Bar -->
+    <div class="agency-live-desk-bar" role="region" aria-label="Agency Desk Status">
+      <div class="desk-status-indicator">
+        <span class="live-pulse-dot" aria-hidden="true"></span>
+        <span class="desk-status-text">Technical &amp; Editorial Desk Active • Islamabad (PKT)</span>
+      </div>
+      <div class="desk-sla-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>WhatsApp SLA: 10–15 Mins</span>
+      </div>
+      <button type="button" class="btn-copy-contact" onclick="copyContactPhone(this, '+923326861112')" aria-label="Copy WhatsApp number">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>+92 332 6861112</span>
+      </button>
+    </div>
+
     </div>
   </header>
 
@@ -535,10 +552,10 @@
       </article>
 
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.25rem;">
-        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">OFFICIAL TURNITIN AI ENGINE</span>
-        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">SENTENCE-LEVEL CYAN HEATMAP</span>
-        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">NO REPOSITORY RETENTION</span>
-        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">10–15 MIN FULFILLMENT</span>
+        <span class="pill-badge">Official turnitin AI engine</span>
+        <span class="pill-badge">Sentence-level cyan heatmap</span>
+        <span class="pill-badge">No repository retention</span>
+        <span class="pill-badge">10–15 min fulfillment</span>
       </div>
     </section>
 
@@ -579,7 +596,7 @@
     <section>
       <div style="text-align:center; margin-bottom:1.5rem;">
         <span class="matrix-eyebrow">TRANSPARENT PKR RATES</span>
-        <h2 style="font-size:1.6rem; font-weight:800; color:var(--color-text-title); margin:0.3rem 0;">Turnitin AI Detection Pricing Tiers</h2>
+        <h2 style="font-size:1.6rem; font-weight:700; color:var(--color-text-title); margin:0.3rem 0;">Turnitin AI Detection Pricing Tiers</h2>
         <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Pay only per file. No recurring subscriptions or expensive USD cards needed.</p>
       </div>
 
@@ -668,7 +685,7 @@
 
     <!-- SECTION: THE STANFORD ESL FALSE-POSITIVE STUDY -->
     <section class="esl-research-box">
-      <div class="matrix-eyebrow">ACADEMIC RESEARCH EVIDENCE</div>
+      <div class="matrix-eyebrow" aria-label="ACADEMIC RESEARCH EVIDENCE">Academic research evidence</div>
       <h2>Why Does Turnitin Flag Genuine Non-Native English Writing as AI?</h2>
       <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0 0 1.25rem;">
         In a landmark research study conducted at Stanford University (Liang et al., published in <em>Patterns</em>), researchers evaluated multiple leading AI detectors on essays written by non-native English (ESL/TOEFL) students. The study revealed a staggering <strong>61.3% false-positive rate</strong>.
@@ -676,21 +693,21 @@
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.25rem;">
         <div style="background:var(--bg-subtle); border-radius:8px; padding:1.25rem;">
-          <h3 style="font-size:1.05rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Perplexity &amp; Burstiness Bias:</h3>
+          <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.5rem;">Perplexity &amp; Burstiness Bias:</h3>
           <p style="font-size:0.86rem; color:var(--color-text-body); line-height:1.5; margin:0;">
             AI detectors evaluate text predictability (perplexity) and sentence length variation (burstiness). Non-native ESL students naturally use standardized grammar templates, simpler transitions, and uniform sentence structures—patterns that AI models also produce, leading to unfair false accusations.
           </p>
         </div>
 
         <div style="background:var(--bg-subtle); border-radius:8px; padding:1.25rem;">
-          <h3 style="font-size:1.05rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Grammar Checkers Flatten Text:</h3>
+          <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.5rem;">Grammar Checkers Flatten Text:</h3>
           <p style="font-size:0.86rem; color:var(--color-text-body); line-height:1.5; margin:0;">
             When students run human-written text through grammar tools like Grammarly or ProWritingAid, the tool replaces unique idiosyncrasies with predictable phrasing. This often pushes human writing over Turnitin's AI threshold.
           </p>
         </div>
 
         <div style="background:var(--bg-subtle); border-radius:8px; padding:1.25rem;">
-          <h3 style="font-size:1.05rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">How AIDigiTools Protects You:</h3>
+          <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.5rem;">How AIDigiTools Protects You:</h3>
           <p style="font-size:0.86rem; color:var(--color-text-body); line-height:1.5; margin:0;">
             By checking your Turnitin AI score before submitting to your university supervisor, you discover flagged sentences in advance. If your score is elevated, our <a href="ai-content-humanization.html" style="color:var(--brand-primary); font-weight:700;">Humanization Service</a> can restructure the text to score 0% AI detection.
           </p>
@@ -700,10 +717,11 @@
 
     <!-- SECTION: ARCHITECTURAL SELECTION MATRIX -->
     <section class="decision-matrix-card">
-      <div class="matrix-eyebrow">ARCHITECTURAL SELECTION MATRIX • COMPETITIVE GAP ANALYSIS</div>
+      <div class="matrix-eyebrow" aria-label="ARCHITECTURAL SELECTION MATRIX">Architectural Selection Matrix</div>
       <h2>AI Detection Method Comparison: Turnitin vs Alternatives</h2>
       <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Why checking on generic third-party detectors does not predict your university Turnitin outcome.</p>
       
+      <div class="table-scroll-hint" aria-hidden="true"><span>← Swipe to compare features →</span></div>
       <div class="table-container">
         <table class="decision-table">
           <thead>
@@ -759,30 +777,30 @@
     <section style="margin:3rem 0;">
       <div style="text-align:center; margin-bottom:1.75rem;">
         <span class="matrix-eyebrow">FAST ONBOARDING</span>
-        <h2 style="font-size:1.55rem; font-weight:800; color:var(--color-text-title); margin:0.3rem 0;">How to Check Your AI Score in 4 Steps</h2>
+        <h2 style="font-size:1.55rem; font-weight:700; color:var(--color-text-title); margin:0.3rem 0;">How to Check Your AI Score in 4 Steps</h2>
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:1.25rem;">
         <div style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; padding:1.25rem;">
-          <div style="font-size:1.1rem; font-weight:800; color:var(--brand-primary); margin-bottom:0.4rem;">Step 1</div>
+          <div style="font-size:1.1rem; font-weight:700; color:var(--brand-primary); margin-bottom:0.4rem;">Step 1</div>
           <h3 style="font-size:1rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.35rem;">Send Your Document</h3>
           <p style="font-size:0.85rem; color:var(--color-text-muted); margin:0;">Send your DOCX or PDF file directly to our WhatsApp concierge (+92 332 6861112).</p>
         </div>
 
         <div style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; padding:1.25rem;">
-          <div style="font-size:1.1rem; font-weight:800; color:var(--brand-primary); margin-bottom:0.4rem;">Step 2</div>
+          <div style="font-size:1.1rem; font-weight:700; color:var(--brand-primary); margin-bottom:0.4rem;">Step 2</div>
           <h3 style="font-size:1rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.35rem;">Pay via PKR Rails</h3>
           <p style="font-size:0.85rem; color:var(--color-text-muted); margin:0;">Pay Rs. 450 PKR via EasyPaisa, JazzCash, SadaPay, or direct Bank Transfer.</p>
         </div>
 
         <div style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; padding:1.25rem;">
-          <div style="font-size:1.1rem; font-weight:800; color:var(--brand-primary); margin-bottom:0.4rem;">Step 3</div>
+          <div style="font-size:1.1rem; font-weight:700; color:var(--brand-primary); margin-bottom:0.4rem;">Step 3</div>
           <h3 style="font-size:1rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.35rem;">AI Scan Execution</h3>
           <p style="font-size:0.85rem; color:var(--color-text-muted); margin:0;">Scanned through official Turnitin AI indicator with repository set to None.</p>
         </div>
 
         <div style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; padding:1.25rem;">
-          <div style="font-size:1.1rem; font-weight:800; color:var(--brand-primary); margin-bottom:0.4rem;">Step 4</div>
+          <div style="font-size:1.1rem; font-weight:700; color:var(--brand-primary); margin-bottom:0.4rem;">Step 4</div>
           <h3 style="font-size:1rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.35rem;">Get Heatmap Report</h3>
           <p style="font-size:0.85rem; color:var(--color-text-muted); margin:0;">Receive your official PDF showing sentence highlights. File is auto-purged in 24h.</p>
         </div>
@@ -793,7 +811,7 @@
     <section class="faq-clean-section">
       <div style="text-align:center; margin-bottom:1.75rem;">
         <span class="matrix-eyebrow">COMMON QUERIES</span>
-        <h2 style="font-size:1.55rem; font-weight:800; color:var(--color-text-title); margin:0.3rem 0;">Frequently Asked Questions</h2>
+        <h2 style="font-size:1.55rem; font-weight:700; color:var(--color-text-title); margin:0.3rem 0;">Frequently Asked Questions</h2>
         <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Everything you need to know about Turnitin AI detection in Pakistan.</p>
       </div>
 
@@ -880,7 +898,7 @@
 
     <!-- SECTION: RELATED ACADEMIC SERVICES (INTERNAL LINKING) -->
     <section style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:12px; padding:1.75rem; margin-bottom:3rem;">
-      <h2 style="font-size:1.25rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Explore Related Academic Integrity Services</h2>
+      <h2 style="font-size:1.25rem; font-weight:700; color:var(--color-text-title); margin:0 0 1rem;">Explore Related Academic Integrity Services</h2>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem;">
         <a href="turnitin-plagiarism-report.html" style="text-decoration:none; display:block; padding:1rem; border:1px solid var(--color-border); border-radius:8px; background:var(--bg-surface);">
           <div style="font-weight:700; color:var(--brand-primary); font-size:0.95rem; margin-bottom:0.25rem;">Turnitin Plagiarism Report (No Repository) →</div>
@@ -903,7 +921,7 @@
 
     <!-- SECTION: ORDER CTA STRIP -->
     <div style="background:#0f172a; color:#ffffff; border-radius:12px; padding:2rem; text-align:center; margin-bottom:3.5rem;">
-      <h2 style="color:#ffffff; font-size:1.5rem; font-weight:800; margin:0 0 0.5rem;">Need to Check Your AI Score Before Submission?</h2>
+      <h2 style="color:#ffffff; font-size:1.5rem; font-weight:700; margin:0 0 0.5rem;">Need to Check Your AI Score Before Submission?</h2>
       <p style="color:#94a3b8; font-size:0.95rem; max-width:550px; margin:0 auto 1.5rem;">
         Send your file on WhatsApp. We confirm word count and deliver your official Turnitin AI report within 10–15 minutes.
       </p>
@@ -912,12 +930,24 @@
         <span>Order on WhatsApp (+92 332 6861112) →</span>
       </a>
     </div>
+  
+    <!-- Verified Local Pakistani Payment Channels Strip -->
+    <div class="verified-payment-strip" role="region" aria-label="Accepted Payment Channels">
+      <strong>Direct Payment Channels (Pakistan &amp; Global):</strong>
+      <span class="payment-method-tag">Raast Instant (0% Fee)</span>
+      <span class="payment-method-tag">Bank Alfalah / Meezan IBFT</span>
+      <span class="payment-method-tag">SadaPay &amp; NayaPay</span>
+      <span class="payment-method-tag">JazzCash &amp; EasyPaisa</span>
+      <span class="payment-method-tag">Wise / Payoneer</span>
+      <span class="payment-method-tag">USDT (TRC-20)</span>
+    </div>
+
   </main>
 
   <footer style="background:var(--color-surface); border-top:1px solid var(--color-border); padding:3rem 0 2rem; margin-top:3rem;">
     <div class="container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; margin-bottom:2rem;">
       <div>
-        <h4 style="font-size:1.1rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
+        <h4 style="font-size:1.1rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
         <p style="font-size:0.85rem; color:var(--color-text-muted); line-height:1.5;">Your full-stack digital, AI and academic integrity partner in Pakistan. Transparent pricing, fast delivery, and real human support.</p>
         <p style="font-size:0.85rem; color:var(--color-text-body); font-weight:600; margin-top:0.5rem;">Islamabad, Pakistan · Serving Worldwide</p>
       </div>

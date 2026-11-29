@@ -227,7 +227,7 @@
     }
     .service-detail-title {
       font-size: clamp(1.85rem, 3.2vw, 2.4rem);
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       line-height: 1.2;
       margin: 0.4rem 0 0.85rem;
@@ -283,7 +283,7 @@
       background: var(--brand-primary);
       color: #FFFFFF;
       font-size: 0.72rem;
-      font-weight: 800;
+      font-weight:700;
       padding: 0.2rem 0.6rem;
       border-radius: 20px;
       letter-spacing: 0.04em;
@@ -291,13 +291,13 @@
     }
     .tier-title {
       font-size: 1.2rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0 0 0.35rem;
     }
     .tier-price {
       font-size: 1.75rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0.5rem 0 0.25rem;
     }
@@ -400,13 +400,13 @@
     }
     .decision-matrix-card h2 {
       font-size: 1.45rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0.35rem 0 0.5rem;
     }
     .matrix-eyebrow {
       font-size: 0.75rem;
-      font-weight: 800;
+      font-weight:700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--brand-primary);
@@ -488,6 +488,23 @@
           <span>WhatsApp Concierge</span>
         </a>
       </nav>
+
+    <!-- Agency Live Human Desk Status Bar -->
+    <div class="agency-live-desk-bar" role="region" aria-label="Agency Desk Status">
+      <div class="desk-status-indicator">
+        <span class="live-pulse-dot" aria-hidden="true"></span>
+        <span class="desk-status-text">Technical &amp; Editorial Desk Active • Islamabad (PKT)</span>
+      </div>
+      <div class="desk-sla-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>WhatsApp SLA: 10–15 Mins</span>
+      </div>
+      <button type="button" class="btn-copy-contact" onclick="copyContactPhone(this, '+923326861112')" aria-label="Copy WhatsApp number">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>+92 332 6861112</span>
+      </button>
+    </div>
+
     </div>
   </header>
 
@@ -513,17 +530,17 @@
       </article>
 
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.25rem;">
-        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">PUSH-TO-DEPLOY GIT CI/CD</span>
-        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">1-CLICK POSTGRES / REDIS / MYSQL</span>
-        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">AUTOMATIC WILDCARD SSL (TRAEFIK)</span>
-        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">ZERO VENDOR LOCK-IN</span>
+        <span class="pill-badge">Push-to-deploy git ci/cd</span>
+        <span class="pill-badge">1-click postgres / redis / mysql</span>
+        <span class="pill-badge">Automatic wildcard SSL (traefik)</span>
+        <span class="pill-badge">Zero vendor lock-in</span>
       </div>
     </section>
 
     <!-- SECTION: THREE TRANSPARENT PRICING TIERS -->
     <section>
       <div style="text-align:center; max-width:700px; margin:0 auto 1.5rem;">
-        <h2 style="font-size:1.6rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Transparent Coolify Deployment Tiers</h2>
+        <h2 style="font-size:1.6rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.5rem;">Transparent Coolify Deployment Tiers</h2>
         <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">One-time engineering implementation with zero monthly platform lock-in. Settle locally in PKR or globally via Wise/Stripe.</p>
       </div>
 
@@ -621,10 +638,11 @@
 
     <!-- SECTION: ARCHITECTURAL DECISION MATRIX -->
     <section class="decision-matrix-card">
-      <div class="matrix-eyebrow">ARCHITECTURAL SELECTION MATRIX</div>
+      <div class="matrix-eyebrow" aria-label="ARCHITECTURAL SELECTION MATRIX">Architectural Selection Matrix</div>
       <h2>Deployment Platform Comparison: Coolify VPS vs Heroku vs Vercel</h2>
       <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Technical comparison of cost scaling, runtime restrictions, database pricing, and deployment control.</p>
       
+      <div class="table-scroll-hint" aria-hidden="true"><span>← Swipe to compare features →</span></div>
       <div class="table-container">
         <table class="decision-table">
           <thead>
@@ -670,7 +688,7 @@
     <!-- SECTION: FEATURES & SCOPE OF WORK -->
     <section class="details-grid">
       <div class="details-box">
-        <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
+        <h2 style="font-size:1.3rem; font-weight:700; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
         <ul style="list-style:none; padding:0; margin:0;">
           <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Linux VPS security hardening (SSH keys, UFW firewall, fail2ban, Docker daemon)
@@ -691,7 +709,7 @@
       </div>
 
       <div class="details-box">
-        <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Execution &amp; Handover Process</h2>
+        <h2 style="font-size:1.3rem; font-weight:700; color:var(--color-text-title); margin:0 0 1rem;">Execution &amp; Handover Process</h2>
         <ol style="padding-left:1.25rem; margin:0; line-height:1.7; font-size:0.9rem; color:var(--color-text-body);">
           <li><strong>Step 1 (Intake):</strong> Provide your VPS IP address or request our server purchasing recommendation (+92 332 6861112).</li>
           <li><strong>Step 2 (Settlement):</strong> Confirm project tier and settle locally in PKR via EasyPaisa, JazzCash, SadaPay, or IBFT.</li>
@@ -703,45 +721,114 @@
 
     <!-- SECTION: 8 COMPREHENSIVE FAQS -->
     <section style="margin:2.5rem 0;">
-      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
+      <h2 style="font-size:1.45rem; font-weight:700; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
       
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What is Coolify and how does it replace Heroku and Vercel?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Coolify is an open-source, self-hosted Platform-as-a-Service (PaaS) that transforms any Linux VPS into an all-in-one cloud platform. It provides the smooth developer experience of Heroku or Vercel—including automatic Git deployments, instant databases, and SSL certificates—running directly on your own hardware for a flat ~$5 to $10/month VPS fee.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Which VPS provider should I purchase and how much does it cost?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We recommend Hetzner Cloud (Germany or US) or Contabo for exceptional cost-to-performance value. An 8GB RAM, 4 vCPU server typically costs around $6 to $10/month, allowing you to run a dozen production apps and databases simultaneously with zero platform surcharges.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can I deploy Node.js, Python, PHP, Go, and Next.js applications on Coolify?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes. Coolify supports any tech stack using Docker, Nixpacks, or Docker Compose. Whether you are running Next.js SSR apps, Python FastAPI/Django, Node.js Express, Laravel, Go binaries, or WordPress, Coolify builds and runs them seamlessly.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How do automated push-to-deploy Git builds work?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We connect Coolify directly to your GitHub or GitLab repository via webhooks. Whenever you push code to your `main` branch, Coolify automatically pulls the update, rebuilds the container, executes health checks, and shifts traffic with zero downtime.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can I run databases like PostgreSQL, MySQL, and Redis on the same VPS?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes. Coolify allows 1-click deployments of isolated database containers including PostgreSQL, MySQL, MariaDB, Redis, MongoDB, and ClickHouse, equipped with internal private networking so your databases are never exposed to the public internet.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How does Coolify handle SSL certificates and domain mapping?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Coolify integrates Traefik reverse proxy out-of-the-box. When you assign a custom domain to an application, Traefik automatically requests, verifies, and renews free Let's Encrypt wildcard SSL certificates with zero manual intervention.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Is Coolify difficult for a non-technical founder or client to operate?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Not at all. Coolify features a clean, intuitive web dashboard. You can start, stop, restart, view real-time terminal logs, and check CPU/RAM metrics with simple point-and-click controls without needing to use terminal SSH commands.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How are database backups managed to prevent data loss?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We configure automated daily or hourly database dump crons directly inside Coolify, streaming compressed backups to external S3-compatible cloud storage (such as Cloudflare R2 or AWS S3), ensuring your data remains 100% safe even if the server crashes.</p>
-      </div>
+      <details class="faq-accordion-item" open>
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">What is Coolify and how does it replace Heroku and Vercel?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">Coolify is an open-source, self-hosted Platform-as-a-Service (PaaS) that transforms any Linux VPS into an all-in-one cloud platform. It provides the smooth developer experience of Heroku or Vercel—including automatic Git deployments, instant databases, and SSL certificates—running directly on your own hardware for a flat ~$5 to $10/month VPS fee.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item" open>
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">Which VPS provider should I purchase and how much does it cost?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">We recommend Hetzner Cloud (Germany or US) or Contabo for exceptional cost-to-performance value. An 8GB RAM, 4 vCPU server typically costs around $6 to $10/month, allowing you to run a dozen production apps and databases simultaneously with zero platform surcharges.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">Can I deploy Node.js, Python, PHP, Go, and Next.js applications on Coolify?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">Yes. Coolify supports any tech stack using Docker, Nixpacks, or Docker Compose. Whether you are running Next.js SSR apps, Python FastAPI/Django, Node.js Express, Laravel, Go binaries, or WordPress, Coolify builds and runs them seamlessly.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">How do automated push-to-deploy Git builds work?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">We connect Coolify directly to your GitHub or GitLab repository via webhooks. Whenever you push code to your `main` branch, Coolify automatically pulls the update, rebuilds the container, executes health checks, and shifts traffic with zero downtime.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">Can I run databases like PostgreSQL, MySQL, and Redis on the same VPS?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">Yes. Coolify allows 1-click deployments of isolated database containers including PostgreSQL, MySQL, MariaDB, Redis, MongoDB, and ClickHouse, equipped with internal private networking so your databases are never exposed to the public internet.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">How does Coolify handle SSL certificates and domain mapping?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">Coolify integrates Traefik reverse proxy out-of-the-box. When you assign a custom domain to an application, Traefik automatically requests, verifies, and renews free Let's Encrypt wildcard SSL certificates with zero manual intervention.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">Is Coolify difficult for a non-technical founder or client to operate?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">Not at all. Coolify features a clean, intuitive web dashboard. You can start, stop, restart, view real-time terminal logs, and check CPU/RAM metrics with simple point-and-click controls without needing to use terminal SSH commands.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">How are database backups managed to prevent data loss?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">We configure automated daily or hourly database dump crons directly inside Coolify, streaming compressed backups to external S3-compatible cloud storage (such as Cloudflare R2 or AWS S3), ensuring your data remains 100% safe even if the server crashes.</p>
+        </div>
+      </details>
     </section>
+
+    
+    <!-- Verified Local Pakistani Payment Channels Strip -->
+    <div class="verified-payment-strip" role="region" aria-label="Accepted Payment Channels">
+      <strong>Direct Payment Channels (Pakistan &amp; Global):</strong>
+      <span class="payment-method-tag">Raast Instant (0% Fee)</span>
+      <span class="payment-method-tag">Bank Alfalah / Meezan IBFT</span>
+      <span class="payment-method-tag">SadaPay &amp; NayaPay</span>
+      <span class="payment-method-tag">JazzCash &amp; EasyPaisa</span>
+      <span class="payment-method-tag">Wise / Payoneer</span>
+      <span class="payment-method-tag">USDT (TRC-20)</span>
+    </div>
+
 
     <!-- SECTION: RETURN TO HUB -->
     <section style="background:var(--bg-surface); border:1.5px solid var(--color-border); border-radius:12px; padding:2rem; text-align:center; margin:3rem 0;">
-      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Ready to Slash Your Cloud Hosting Bills by 80%?</h3>
+      <h3 style="font-size:1.3rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.5rem;">Ready to Slash Your Cloud Hosting Bills by 80%?</h3>
       <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Combine Coolify VPS hosting with SaaS Cost Optimization and Cloudflare Security Hardening for maximum profit margins.</p>
       <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
         <a href="saas-cost-optimization.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600;">
@@ -760,7 +847,7 @@
   <footer style="background:var(--color-surface); border-top:1px solid var(--color-border); padding:3rem 0 2rem; margin-top:3rem;">
     <div class="container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; margin-bottom:2rem;">
       <div>
-        <h4 style="font-size:1.05rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
+        <h4 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
         <p style="font-size:0.85rem; color:var(--color-text-muted); line-height:1.5;">Full-stack digital, AI and automation partner in Pakistan. One partner instead of ten freelancers.</p>
       </div>
       <div>

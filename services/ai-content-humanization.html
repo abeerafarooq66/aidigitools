@@ -255,7 +255,7 @@
     }
     .service-detail-title {
       font-size: clamp(1.85rem, 3.2vw, 2.5rem);
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       line-height: 1.2;
       margin: 0.4rem 0 0.85rem;
@@ -328,7 +328,7 @@
     }
     .pricing-tag {
       font-size: 0.75rem;
-      font-weight: 800;
+      font-weight:700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--brand-primary);
@@ -336,13 +336,13 @@
     }
     .pricing-name {
       font-size: 1.15rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0 0 0.5rem;
     }
     .pricing-price {
       font-size: 1.85rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       line-height: 1.1;
     }
@@ -426,7 +426,7 @@
     }
     .guarantee-card h3 {
       font-size: 1.05rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0 0 0.35rem;
     }
@@ -447,7 +447,7 @@
     }
     .science-box h2 {
       font-size: 1.35rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0 0 0.5rem;
     }
@@ -463,13 +463,13 @@
     }
     .decision-matrix-card h2 {
       font-size: 1.4rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0.35rem 0 0.5rem;
     }
     .matrix-eyebrow {
       font-size: 0.75rem;
-      font-weight: 800;
+      font-weight:700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--brand-primary);
@@ -550,7 +550,7 @@
       background: var(--brand-primary);
       color: #ffffff;
       font-size: 0.85rem;
-      font-weight: 800;
+      font-weight:700;
       margin-bottom: 0.75rem;
     }
 
@@ -593,6 +593,23 @@
           <span>WhatsApp Concierge</span>
         </a>
       </nav>
+
+    <!-- Agency Live Human Desk Status Bar -->
+    <div class="agency-live-desk-bar" role="region" aria-label="Agency Desk Status">
+      <div class="desk-status-indicator">
+        <span class="live-pulse-dot" aria-hidden="true"></span>
+        <span class="desk-status-text">Technical &amp; Editorial Desk Active • Islamabad (PKT)</span>
+      </div>
+      <div class="desk-sla-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>WhatsApp SLA: 10–15 Mins</span>
+      </div>
+      <button type="button" class="btn-copy-contact" onclick="copyContactPhone(this, '+923326861112')" aria-label="Copy WhatsApp number">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>+92 332 6861112</span>
+      </button>
+    </div>
+
     </div>
   </header>
 
@@ -620,29 +637,17 @@
 
       <!-- Trust Badges -->
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.25rem;">
-        <span class="pill-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-          0% AI Detection Guaranteed
-        </span>
-        <span class="pill-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-          Turnitin Proof PDF Included
-        </span>
-        <span class="pill-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-          Citations &amp; Formulas 100% Intact
-        </span>
-        <span class="pill-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-          100% No-Repository Privacy
-        </span>
+        <span class="pill-badge"><svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> 0% AI detection guaranteed</span>
+        <span class="pill-badge"><svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> turnitin proof pdf included</span>
+        <span class="pill-badge"><svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> citations &amp; formulas 100% intact</span>
+        <span class="pill-badge"><svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> 100% no-repository privacy</span>
       </div>
     </section>
 
     <!-- SECTION: PRICING TIERS -->
     <section>
       <div style="text-align:center; max-width:650px; margin:0 auto 1.5rem;">
-        <h2 style="font-size:1.5rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.35rem;">Transparent Word-Count Pricing (PKR)</h2>
+        <h2 style="font-size:1.5rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.35rem;">Transparent Word-Count Pricing (PKR)</h2>
         <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">
           Fair local rates with no USD subscriptions. Settle locally via EasyPaisa, JazzCash, SadaPay, or Bank IBFT. Every order includes a verified Turnitin 0% proof report.
         </p>
@@ -684,7 +689,7 @@
 
         <!-- Tier 2 (Featured) -->
         <div class="pricing-card featured">
-          <div style="position:absolute; top:-10px; right:15px; background:#047857; color:#ffffff; font-size:0.7rem; font-weight:800; padding:0.2rem 0.5rem; border-radius:4px; text-transform:uppercase; letter-spacing:0.04em;">
+          <div style="position:absolute; top:-10px; right:15px; background:#047857; color:#ffffff; font-size:0.7rem; font-weight:700; padding:0.2rem 0.5rem; border-radius:4px; text-transform:uppercase; letter-spacing:0.04em;">
             Most Popular
           </div>
           <div class="pricing-header">
@@ -825,13 +830,13 @@
       </p>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.25rem;">
         <div style="background:var(--bg-surface); padding:1.25rem; border-radius:8px; border:1px solid var(--color-border);">
-          <h3 style="font-size:1.05rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.4rem;">1. Perplexity (Word Predictability)</h3>
+          <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">1. Perplexity (Word Predictability)</h3>
           <p style="font-size:0.86rem; color:var(--color-text-body); line-height:1.5; margin:0;">
             Perplexity measures how surprised a language model is by the next word. Large Language Models (LLMs) consistently pick high-probability tokens, resulting in unnaturally low perplexity. Automated spinners substitute common synonyms, but the statistical sequence remains predictable to Turnitin.
           </p>
         </div>
         <div style="background:var(--bg-surface); padding:1.25rem; border-radius:8px; border:1px solid var(--color-border);">
-          <h3 style="font-size:1.05rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.4rem;">2. Burstiness (Sentence Variance)</h3>
+          <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">2. Burstiness (Sentence Variance)</h3>
           <p style="font-size:0.86rem; color:var(--color-text-body); line-height:1.5; margin:0;">
             Burstiness measures the variation in sentence length and syntactic complexity. Humans write with high burstiness—combining a short 5-word assertion with a 30-word compound-complex sentence. AI models write with flat, monotonous sentence lengths that immediately trigger detector alarms.
           </p>
@@ -844,12 +849,13 @@
 
     <!-- SECTION: ARCHITECTURAL SELECTION MATRIX -->
     <section class="decision-matrix-card">
-      <div class="matrix-eyebrow">ARCHITECTURAL SELECTION MATRIX • COMPETITIVE GAP ANALYSIS</div>
+      <div class="matrix-eyebrow" aria-label="ARCHITECTURAL SELECTION MATRIX">Architectural Selection Matrix</div>
       <h2>Content Humanization Decision Matrix: AIDigiTools vs Alternatives</h2>
       <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">
         Objective comparison of human editorial rewriting versus automated bypass tools and unregulated freelance writers.
       </p>
       
+      <div class="table-scroll-hint" aria-hidden="true"><span>← Swipe to compare features →</span></div>
       <div class="table-container">
         <table class="decision-table">
           <thead>
@@ -898,34 +904,34 @@
 
     <!-- SECTION: 4-STEP ORDERING PROCESS -->
     <section style="margin:2.5rem 0;">
-      <h2 style="font-size:1.35rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">How Our AI Humanization Service Works</h2>
+      <h2 style="font-size:1.35rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.5rem;">How Our AI Humanization Service Works</h2>
       <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0 0 1.25rem;">Simple 4-step workflow to get your thesis or paper cleared for submission.</p>
 
       <div class="workflow-grid">
         <div class="workflow-card">
           <div class="step-badge">1</div>
-          <h3 style="font-size:1rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.35rem;">Send Document</h3>
+          <h3 style="font-size:1rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.35rem;">Send Document</h3>
           <p style="font-size:0.85rem; color:var(--color-text-body); margin:0; line-height:1.5;">
             Send your DOCX or PDF file to our WhatsApp concierge (+92 332 6861112) with your specific word count.
           </p>
         </div>
         <div class="workflow-card">
           <div class="step-badge">2</div>
-          <h3 style="font-size:1rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.35rem;">Settle Quote</h3>
+          <h3 style="font-size:1rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.35rem;">Settle Quote</h3>
           <p style="font-size:0.85rem; color:var(--color-text-body); margin:0; line-height:1.5;">
             Confirm the transparent PKR rate and transfer via EasyPaisa, JazzCash, SadaPay, or direct Bank IBFT.
           </p>
         </div>
         <div class="workflow-card">
           <div class="step-badge">3</div>
-          <h3 style="font-size:1rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.35rem;">Editorial Rewrite</h3>
+          <h3 style="font-size:1rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.35rem;">Editorial Rewrite</h3>
           <p style="font-size:0.85rem; color:var(--color-text-body); margin:0; line-height:1.5;">
             Our academic specialists manually restructure flagged text, preserving 100% of your citations and meaning.
           </p>
         </div>
         <div class="workflow-card">
           <div class="step-badge">4</div>
-          <h3 style="font-size:1rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.35rem;">Proof Handover</h3>
+          <h3 style="font-size:1rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.35rem;">Proof Handover</h3>
           <p style="font-size:0.85rem; color:var(--color-text-body); margin:0; line-height:1.5;">
             Receive your humanized DOCX along with an official Turnitin AI report verifying a 0% detection score.
           </p>
@@ -935,7 +941,7 @@
 
     <!-- SECTION: CLEAN FAQS -->
     <section class="faq-clean-section">
-      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.4rem;">Frequently Asked Questions</h2>
+      <h2 style="font-size:1.45rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Frequently Asked Questions</h2>
       <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0 0 1.25rem;">
         Everything you need to know about AI detection removal, Turnitin scores, and our guarantee.
       </p>
@@ -1023,7 +1029,7 @@
 
     <!-- SECTION: RELATED ACADEMIC SERVICES (INTERNAL LINKING) -->
     <section style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:12px; padding:1.75rem; margin-bottom:3rem;">
-      <h2 style="font-size:1.25rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Explore Related Academic Integrity Services</h2>
+      <h2 style="font-size:1.25rem; font-weight:700; color:var(--color-text-title); margin:0 0 1rem;">Explore Related Academic Integrity Services</h2>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem;">
         <a href="turnitin-ai-detection.html" style="text-decoration:none; display:block; padding:1rem; border:1px solid var(--color-border); border-radius:8px; background:var(--bg-surface);">
           <div style="font-weight:700; color:var(--brand-primary); font-size:0.95rem; margin-bottom:0.25rem;">Turnitin AI Writing Detection (Check Score) →</div>
@@ -1046,7 +1052,7 @@
 
     <!-- SECTION: ORDER CTA STRIP -->
     <div style="background:#0f172a; color:#ffffff; border-radius:12px; padding:2rem; text-align:center; margin-bottom:3.5rem;">
-      <h2 style="color:#ffffff; font-size:1.5rem; font-weight:800; margin:0 0 0.5rem;">Need Guaranteed 0% AI Score on Turnitin?</h2>
+      <h2 style="color:#ffffff; font-size:1.5rem; font-weight:700; margin:0 0 0.5rem;">Need Guaranteed 0% AI Score on Turnitin?</h2>
       <p style="color:#94a3b8; font-size:0.95rem; max-width:550px; margin:0 auto 1.5rem;">
         Send your document to our WhatsApp desk. We review word count, provide an instant confirmation, and deliver your humanized manuscript with an official Turnitin proof report.
       </p>
@@ -1055,12 +1061,24 @@
         <span>Order on WhatsApp (+92 332 6861112) →</span>
       </a>
     </div>
+  
+    <!-- Verified Local Pakistani Payment Channels Strip -->
+    <div class="verified-payment-strip" role="region" aria-label="Accepted Payment Channels">
+      <strong>Direct Payment Channels (Pakistan &amp; Global):</strong>
+      <span class="payment-method-tag">Raast Instant (0% Fee)</span>
+      <span class="payment-method-tag">Bank Alfalah / Meezan IBFT</span>
+      <span class="payment-method-tag">SadaPay &amp; NayaPay</span>
+      <span class="payment-method-tag">JazzCash &amp; EasyPaisa</span>
+      <span class="payment-method-tag">Wise / Payoneer</span>
+      <span class="payment-method-tag">USDT (TRC-20)</span>
+    </div>
+
   </main>
 
   <footer style="background:var(--color-surface); border-top:1px solid var(--color-border); padding:3rem 0 2rem; margin-top:3rem;">
     <div class="container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; margin-bottom:2rem;">
       <div>
-        <h4 style="font-size:1.1rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
+        <h4 style="font-size:1.1rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
         <p style="font-size:0.85rem; color:var(--color-text-muted); line-height:1.5;">Your full-stack digital, AI and academic integrity partner in Pakistan. Transparent pricing, fast delivery, and real human support.</p>
         <p style="font-size:0.85rem; color:var(--color-text-body); font-weight:600; margin-top:0.5rem;">Islamabad, Pakistan · Serving Worldwide</p>
       </div>

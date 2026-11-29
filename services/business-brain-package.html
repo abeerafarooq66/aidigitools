@@ -248,7 +248,7 @@
     }
     .service-detail-title {
       font-size: clamp(1.85rem, 3.2vw, 2.4rem);
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       line-height: 1.2;
       margin: 0.4rem 0 0.85rem;
@@ -303,7 +303,7 @@
       background: var(--brand-primary);
       color: #FFFFFF;
       font-size: 0.72rem;
-      font-weight: 800;
+      font-weight:700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       padding: 0.2rem 0.65rem;
@@ -311,13 +311,13 @@
     }
     .tier-name {
       font-size: 1.25rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0 0 0.35rem;
     }
     .tier-price {
       font-size: 1.85rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin-bottom: 0.25rem;
     }
@@ -429,13 +429,13 @@
     }
     .decision-matrix-card h2 {
       font-size: 1.45rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0.35rem 0 0.5rem;
     }
     .matrix-eyebrow {
       font-size: 0.75rem;
-      font-weight: 800;
+      font-weight:700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--brand-primary);
@@ -517,6 +517,23 @@
           <span>WhatsApp Concierge</span>
         </a>
       </nav>
+
+    <!-- Agency Live Human Desk Status Bar -->
+    <div class="agency-live-desk-bar" role="region" aria-label="Agency Desk Status">
+      <div class="desk-status-indicator">
+        <span class="live-pulse-dot" aria-hidden="true"></span>
+        <span class="desk-status-text">Technical &amp; Editorial Desk Active • Islamabad (PKT)</span>
+      </div>
+      <div class="desk-sla-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>WhatsApp SLA: 10–15 Mins</span>
+      </div>
+      <button type="button" class="btn-copy-contact" onclick="copyContactPhone(this, '+923326861112')" aria-label="Copy WhatsApp number">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>+92 332 6861112</span>
+      </button>
+    </div>
+
     </div>
   </header>
 
@@ -542,17 +559,17 @@
       </article>
 
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.25rem;">
-        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">HYBRID VECTOR RAG</span>
-        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">4 AUTONOMOUS AGENT BOTS</span>
-        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">PRIVATE AIR-GAPPED OPTION</span>
-        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">EXECUTIVE OBSERVABILITY</span>
+        <span class="pill-badge">Hybrid vector RAG</span>
+        <span class="pill-badge">4 autonomous agent bots</span>
+        <span class="pill-badge">Private air-gapped option</span>
+        <span class="pill-badge">Executive observability</span>
       </div>
     </section>
 
     <!-- SECTION: TIERED PRICING ARCHITECTURE -->
     <section>
       <div style="text-align:center; margin-bottom:1.5rem;">
-        <h2 style="font-size:1.55rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.4rem;">Select Your Business Brain Architecture</h2>
+        <h2 style="font-size:1.55rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Select Your Business Brain Architecture</h2>
         <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Transparent PKR fixed pricing with zero per-user recurring software seat licenses.</p>
       </div>
 
@@ -702,10 +719,11 @@
 
     <!-- SECTION: ARCHITECTURAL DECISION MATRIX -->
     <section class="decision-matrix-card">
-      <div class="matrix-eyebrow">ARCHITECTURAL SELECTION MATRIX</div>
+      <div class="matrix-eyebrow" aria-label="ARCHITECTURAL SELECTION MATRIX">Architectural Selection Matrix</div>
       <h2>Enterprise AI Strategy Decision Matrix: Business Brain vs Consumer Seats vs Fine-Tuning</h2>
       <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Standardized evaluation criteria based on production reliability, compliance, data sovereignty, and total cost of ownership.</p>
       
+      <div class="table-scroll-hint" aria-hidden="true"><span>← Swipe to compare features →</span></div>
       <div class="table-container">
         <table class="decision-table">
           <thead>
@@ -757,7 +775,7 @@
     <!-- SECTION: FEATURES & SCOPE OF WORK -->
     <section class="details-grid">
       <div class="details-box">
-        <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
+        <h2 style="font-size:1.3rem; font-weight:700; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
         <ul style="list-style:none; padding:0; margin:0;">
           <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Central Enterprise RAG vector architecture (Pinecone / Qdrant / pgvector)
@@ -784,7 +802,7 @@
       </div>
 
       <div class="details-box">
-        <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Execution &amp; Handover Process</h2>
+        <h2 style="font-size:1.3rem; font-weight:700; color:var(--color-text-title); margin:0 0 1rem;">Execution &amp; Handover Process</h2>
         <ol style="padding-left:1.25rem; margin:0; line-height:1.7; font-size:0.9rem; color:var(--color-text-body);">
           <li><strong>Step 1 (Audit &amp; Ingestion):</strong> We audit your corporate knowledge base, SOPs, Notion, and databases under strict bilateral NDA.</li>
           <li><strong>Step 2 (RAG Vector Engineering):</strong> Chunking, embedding generation, and hybrid dense-sparse indexing with re-ranking thresholds.</li>
@@ -796,9 +814,10 @@
 
     <!-- SECTION: BENCHMARK COMPARISON MATRIX -->
     <section style="margin:2.5rem 0;">
-      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.4rem;">Enterprise Business Brain vs Disconnected AI Subscriptions</h2>
+      <h2 style="font-size:1.45rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Enterprise Business Brain vs Disconnected AI Subscriptions</h2>
       <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0 0 1.25rem;">Side-by-side comparison illustrating why verified engineering standards outperform unmanaged alternatives.</p>
       
+      <div class="table-scroll-hint" aria-hidden="true"><span>← Swipe to compare features →</span></div>
       <div class="table-container">
         <table class="decision-table">
           <thead>
@@ -836,52 +855,121 @@
 
     <!-- SECTION: FAQS -->
     <section style="margin:2.5rem 0;">
-      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
+      <h2 style="font-size:1.45rem; font-weight:700; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
       
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How does the Business Brain prevent AI hallucinations and fabricated answers?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Our architecture utilizes hybrid dense-sparse vector retrieval (BM25 combined with Qdrant/pgvector embeddings) paired with a semantic reranker. We enforce strict cosine similarity thresholds and contextual prompt grounding. If verified company documentation does not explicitly answer the query, the agent states that information is not available and logs the gap rather than speculating.</p>
-      </div>
+      <details class="faq-accordion-item" open>
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">How does the Business Brain prevent AI hallucinations and fabricated answers?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">Our architecture utilizes hybrid dense-sparse vector retrieval (BM25 combined with Qdrant/pgvector embeddings) paired with a semantic reranker. We enforce strict cosine similarity thresholds and contextual prompt grounding. If verified company documentation does not explicitly answer the query, the agent states that information is not available and logs the gap rather than speculating.</p>
+        </div>
+      </details>
 
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can sensitive company financials and executive payroll be isolated from ordinary employee bots?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes. We enforce granular Role-Based Access Control (RBAC) and document metadata segregation. Sales and customer support bots query only public documentation, SOPs, and pricing guides, while financial statements, payroll, and executive minutes are queryable only by authenticated executive credentials.</p>
-      </div>
+      <details class="faq-accordion-item" open>
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">Can sensitive company financials and executive payroll be isolated from ordinary employee bots?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">Yes. We enforce granular Role-Based Access Control (RBAC) and document metadata segregation. Sales and customer support bots query only public documentation, SOPs, and pricing guides, while financial statements, payroll, and executive minutes are queryable only by authenticated executive credentials.</p>
+        </div>
+      </details>
 
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What document formats and data sources can the Business Brain ingest?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">The ingestion pipeline processes structured and unstructured data including PDFs, DOCX, Google Drive folders, Notion workspaces, Confluence pages, Markdown documentation, CSV/Excel records, customer support ticket histories, and PostgreSQL/MySQL database schemas.</p>
-      </div>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">What document formats and data sources can the Business Brain ingest?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">The ingestion pipeline processes structured and unstructured data including PDFs, DOCX, Google Drive folders, Notion workspaces, Confluence pages, Markdown documentation, CSV/Excel records, customer support ticket histories, and PostgreSQL/MySQL database schemas.</p>
+        </div>
+      </details>
 
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Is our private company data used to train OpenAI, Anthropic, or external models?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">No. When using commercial APIs (Claude 3.5 Sonnet or GPT-4o), we configure zero-data-retention enterprise API endpoints that guarantee by contract that data is never retained or used for foundation model training. Furthermore, our Sovereign tier deploys private local open-weight models (Llama 3.3 or Mistral) on your dedicated hardware with zero external API calls.</p>
-      </div>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">Is our private company data used to train OpenAI, Anthropic, or external models?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">No. When using commercial APIs (Claude 3.5 Sonnet or GPT-4o), we configure zero-data-retention enterprise API endpoints that guarantee by contract that data is never retained or used for foundation model training. Furthermore, our Sovereign tier deploys private local open-weight models (Llama 3.3 or Mistral) on your dedicated hardware with zero external API calls.</p>
+        </div>
+      </details>
 
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can the Business Brain run completely offline on a private on-premise server?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes. In our Sovereign Air-Gapped tier, the entire stack—including the vector database (Qdrant or pgvector), inference engine (Ollama or vLLM), multi-agent orchestration runtime, and web UI—is containerized via Docker to run entirely on your private VPS or on-premise GPU workstation without internet dependency.</p>
-      </div>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">Can the Business Brain run completely offline on a private on-premise server?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">Yes. In our Sovereign Air-Gapped tier, the entire stack—including the vector database (Qdrant or pgvector), inference engine (Ollama or vLLM), multi-agent orchestration runtime, and web UI—is containerized via Docker to run entirely on your private VPS or on-premise GPU workstation without internet dependency.</p>
+        </div>
+      </details>
 
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How do the multi-agent bots collaborate across different departments?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">The suite deploys specialized agent roles (Sales Lead Qualification, 24/7 Customer Support, HR &amp; Employee Onboarding, and Executive Market Intelligence). Each bot is governed by customized system prompts and tool access while sharing a centralized verified memory core, preventing conflicting company statements.</p>
-      </div>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">How do the multi-agent bots collaborate across different departments?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">The suite deploys specialized agent roles (Sales Lead Qualification, 24/7 Customer Support, HR &amp; Employee Onboarding, and Executive Market Intelligence). Each bot is governed by customized system prompts and tool access while sharing a centralized verified memory core, preventing conflicting company statements.</p>
+        </div>
+      </details>
 
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What ongoing operational costs should we expect after delivery?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">There are zero recurring per-seat software licensing fees paid to AIDigiTools. If utilizing cloud models, you pay direct at-cost API usage (typically $10 to $40 per month for moderate company workloads) and standard VPS hosting ($12 to $35 per month). If using local models on your own hardware, recurring software fees are $0.</p>
-      </div>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">What ongoing operational costs should we expect after delivery?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">There are zero recurring per-seat software licensing fees paid to AIDigiTools. If utilizing cloud models, you pay direct at-cost API usage (typically $10 to $40 per month for moderate company workloads) and standard VPS hosting ($12 to $35 per month). If using local models on your own hardware, recurring software fees are $0.</p>
+        </div>
+      </details>
 
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What payment methods are supported in Pakistan and internationally?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We accept all major Pakistani payment channels including Bank IBFT, Raast, SadaPay, Nayapay, JazzCash, and EasyPaisa with instant tax invoices. For international clients, we support Wise, Payoneer, Stripe, Wire Transfer, and USDT (TRC-20).</p>
-      </div>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">What payment methods are supported in Pakistan and internationally?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">We accept all major Pakistani payment channels including Bank IBFT, Raast, SadaPay, Nayapay, JazzCash, and EasyPaisa with instant tax invoices. For international clients, we support Wise, Payoneer, Stripe, Wire Transfer, and USDT (TRC-20).</p>
+        </div>
+      </details>
     </section>
+
+    
+    <!-- Verified Local Pakistani Payment Channels Strip -->
+    <div class="verified-payment-strip" role="region" aria-label="Accepted Payment Channels">
+      <strong>Direct Payment Channels (Pakistan &amp; Global):</strong>
+      <span class="payment-method-tag">Raast Instant (0% Fee)</span>
+      <span class="payment-method-tag">Bank Alfalah / Meezan IBFT</span>
+      <span class="payment-method-tag">SadaPay &amp; NayaPay</span>
+      <span class="payment-method-tag">JazzCash &amp; EasyPaisa</span>
+      <span class="payment-method-tag">Wise / Payoneer</span>
+      <span class="payment-method-tag">USDT (TRC-20)</span>
+    </div>
+
 
     <!-- SECTION: RETURN TO HUB -->
     <section style="background:var(--bg-surface); border:1.5px solid var(--color-border); border-radius:12px; padding:2rem; text-align:center; margin:3rem 0;">
-      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Need a Custom Enterprise AI Architecture?</h3>
+      <h3 style="font-size:1.3rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.5rem;">Need a Custom Enterprise AI Architecture?</h3>
       <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Explore our complete catalog of 16 digital domains or choose an all-in-one bundled package to save up to 40% on overall project cost.</p>
       <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
         <a href="../services.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem; width:auto;">
@@ -897,7 +985,7 @@
   <footer style="background:var(--color-surface); border-top:1px solid var(--color-border); padding:3rem 0 2rem; margin-top:3rem;">
     <div class="container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; margin-bottom:2rem;">
       <div>
-        <h4 style="font-size:1.05rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
+        <h4 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
         <p style="font-size:0.85rem; color:var(--color-text-muted); line-height:1.5;">Full-stack digital, AI and automation partner in Pakistan. One partner instead of ten freelancers.</p>
       </div>
       <div>

@@ -227,7 +227,7 @@
     }
     .service-detail-title {
       font-size: clamp(1.85rem, 3.2vw, 2.4rem);
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       line-height: 1.2;
       margin: 0.4rem 0 0.85rem;
@@ -283,7 +283,7 @@
       background: var(--brand-primary);
       color: #FFFFFF;
       font-size: 0.72rem;
-      font-weight: 800;
+      font-weight:700;
       padding: 0.2rem 0.6rem;
       border-radius: 20px;
       letter-spacing: 0.04em;
@@ -291,13 +291,13 @@
     }
     .tier-title {
       font-size: 1.2rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0 0 0.35rem;
     }
     .tier-price {
       font-size: 1.75rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0.5rem 0 0.25rem;
     }
@@ -400,13 +400,13 @@
     }
     .decision-matrix-card h2 {
       font-size: 1.45rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0.35rem 0 0.5rem;
     }
     .matrix-eyebrow {
       font-size: 0.75rem;
-      font-weight: 800;
+      font-weight:700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--brand-primary);
@@ -488,6 +488,23 @@
           <span>WhatsApp Concierge</span>
         </a>
       </nav>
+
+    <!-- Agency Live Human Desk Status Bar -->
+    <div class="agency-live-desk-bar" role="region" aria-label="Agency Desk Status">
+      <div class="desk-status-indicator">
+        <span class="live-pulse-dot" aria-hidden="true"></span>
+        <span class="desk-status-text">Technical &amp; Editorial Desk Active • Islamabad (PKT)</span>
+      </div>
+      <div class="desk-sla-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>WhatsApp SLA: 10–15 Mins</span>
+      </div>
+      <button type="button" class="btn-copy-contact" onclick="copyContactPhone(this, '+923326861112')" aria-label="Copy WhatsApp number">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>+92 332 6861112</span>
+      </button>
+    </div>
+
     </div>
   </header>
 
@@ -513,17 +530,17 @@
       </article>
 
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.25rem;">
-        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">ZERO DATA LEAKAGE</span>
-        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">VERIFIABLE CITATION ANCHORS</span>
-        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">HYBRID VECTOR + BM25 RAG</span>
-        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">ROLE-BASED ACCESS CONTROL</span>
+        <span class="pill-badge">Zero data leakage</span>
+        <span class="pill-badge">Verifiable citation anchors</span>
+        <span class="pill-badge">Hybrid vector + bm25 RAG</span>
+        <span class="pill-badge">Role-based access control</span>
       </div>
     </section>
 
     <!-- SECTION: THREE TRANSPARENT PRICING TIERS -->
     <section>
       <div style="text-align:center; max-width:700px; margin:0 auto 1.5rem;">
-        <h2 style="font-size:1.6rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Enterprise RAG Knowledge System Tiers</h2>
+        <h2 style="font-size:1.6rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.5rem;">Enterprise RAG Knowledge System Tiers</h2>
         <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Deploy complete private intelligence with zero recurring seat fees. Settle locally in PKR or globally via Wise/Stripe.</p>
       </div>
 
@@ -621,10 +638,11 @@
 
     <!-- SECTION: ARCHITECTURAL DECISION MATRIX -->
     <section class="decision-matrix-card">
-      <div class="matrix-eyebrow">ARCHITECTURAL SELECTION MATRIX</div>
+      <div class="matrix-eyebrow" aria-label="ARCHITECTURAL SELECTION MATRIX">Architectural Selection Matrix</div>
       <h2>Enterprise Knowledge Search Matrix: Private RAG vs Cloud SaaS vs Glean</h2>
       <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Comparison of enterprise data governance, retrieval precision, and total cost of ownership.</p>
       
+      <div class="table-scroll-hint" aria-hidden="true"><span>← Swipe to compare features →</span></div>
       <div class="table-container">
         <table class="decision-table">
           <thead>
@@ -670,7 +688,7 @@
     <!-- SECTION: FEATURES & SCOPE OF WORK -->
     <section class="details-grid">
       <div class="details-box">
-        <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
+        <h2 style="font-size:1.3rem; font-weight:700; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
         <ul style="list-style:none; padding:0; margin:0;">
           <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Automated data parsing for PDFs, Word DOCX, Excel spreadsheets, and scanned contracts
@@ -691,7 +709,7 @@
       </div>
 
       <div class="details-box">
-        <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Execution &amp; Handover Process</h2>
+        <h2 style="font-size:1.3rem; font-weight:700; color:var(--color-text-title); margin:0 0 1rem;">Execution &amp; Handover Process</h2>
         <ol style="padding-left:1.25rem; margin:0; line-height:1.7; font-size:0.9rem; color:var(--color-text-body);">
           <li><strong>Step 1 (Audit):</strong> Submit sample company documents and security requirements to our WhatsApp desk (+92 332 6861112).</li>
           <li><strong>Step 2 (Settlement):</strong> Confirm project tier and settle locally in PKR via EasyPaisa, JazzCash, SadaPay, or IBFT.</li>
@@ -703,45 +721,114 @@
 
     <!-- SECTION: 8 COMPREHENSIVE FAQS -->
     <section style="margin:2.5rem 0;">
-      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
+      <h2 style="font-size:1.45rem; font-weight:700; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
       
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What is an AI Business Brain and how does it prevent hallucinations?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">An AI Business Brain uses Retrieval-Augmented Generation (RAG) to index your internal PDFs, spreadsheets, contracts, and SOPs into an encrypted vector database. When a user asks a question, the model retrieves the exact matching paragraphs and provides an answer grounded strictly in verified company records with clickable source page citations, eliminating fabricated facts.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How much does a custom private RAG system cost in Pakistan?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Our private AI Business Brain implementations start from Rs. 50,000 PKR for an Internal Document AI setup, Rs. 75,000 PKR for an Enterprise Hybrid RAG Suite with Role-Based Access Control, and Rs. 120,000 PKR for completely Sovereign Air-Gapped clusters deployed on your on-premise hardware.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can this run completely offline without internet on our own office servers?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes. For legal, financial, healthcare, or defense contractors requiring zero internet exposure, we deploy local open-weight models (such as Llama 3.3, Mistral, or DeepSeek) using Ollama and local vector stores (Qdrant or pgvector) on your physical workstation or office server.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How do we update the Business Brain when new company files are created?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We configure an automated ingestion pipeline. Whenever your team saves or updates documents in a designated Google Drive folder, Nextcloud directory, or network SMB share, an automated background worker automatically extracts the text, regenerates semantic embeddings, and refreshes the index within minutes.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can we restrict sensitive documents so only specific employees or managers can access them?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes. We implement Role-Based Access Control (RBAC). Query pre-filtering ensures that standard employees can only retrieve public company policies, while confidential financial statements, executive board minutes, and HR salary records remain exclusively accessible to authorized management logins.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can the Business Brain parse scanned PDFs, tables, and financial statements?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes. Unlike naive vector setups that garble tabular rows, our data pipeline uses advanced OCR (Tesseract / Docling) and specialized chunking algorithms that preserve table relationships, cell alignments, and headers, ensuring accurate mathematical and financial queries.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What vector databases and AI models do you use for deployment?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We architect flexible production stacks utilizing Qdrant, pgvector (PostgreSQL), or ChromaDB for high-throughput vector search, paired with hybrid BM25 full-text indexing, cross-encoder rerankers (BGE / Cohere), and your choice of private local LLMs or enterprise API endpoints.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Who owns the code, embeddings, and intellectual property?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">You retain 100% intellectual property ownership of all source code, database embeddings, server configurations, and vector indices. We deliver complete Git repositories, Docker Compose files, and administrative root access upon project completion.</p>
-      </div>
+      <details class="faq-accordion-item" open>
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">What is an AI Business Brain and how does it prevent hallucinations?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">An AI Business Brain uses Retrieval-Augmented Generation (RAG) to index your internal PDFs, spreadsheets, contracts, and SOPs into an encrypted vector database. When a user asks a question, the model retrieves the exact matching paragraphs and provides an answer grounded strictly in verified company records with clickable source page citations, eliminating fabricated facts.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item" open>
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">How much does a custom private RAG system cost in Pakistan?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">Our private AI Business Brain implementations start from Rs. 50,000 PKR for an Internal Document AI setup, Rs. 75,000 PKR for an Enterprise Hybrid RAG Suite with Role-Based Access Control, and Rs. 120,000 PKR for completely Sovereign Air-Gapped clusters deployed on your on-premise hardware.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">Can this run completely offline without internet on our own office servers?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">Yes. For legal, financial, healthcare, or defense contractors requiring zero internet exposure, we deploy local open-weight models (such as Llama 3.3, Mistral, or DeepSeek) using Ollama and local vector stores (Qdrant or pgvector) on your physical workstation or office server.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">How do we update the Business Brain when new company files are created?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">We configure an automated ingestion pipeline. Whenever your team saves or updates documents in a designated Google Drive folder, Nextcloud directory, or network SMB share, an automated background worker automatically extracts the text, regenerates semantic embeddings, and refreshes the index within minutes.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">Can we restrict sensitive documents so only specific employees or managers can access them?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">Yes. We implement Role-Based Access Control (RBAC). Query pre-filtering ensures that standard employees can only retrieve public company policies, while confidential financial statements, executive board minutes, and HR salary records remain exclusively accessible to authorized management logins.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">Can the Business Brain parse scanned PDFs, tables, and financial statements?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">Yes. Unlike naive vector setups that garble tabular rows, our data pipeline uses advanced OCR (Tesseract / Docling) and specialized chunking algorithms that preserve table relationships, cell alignments, and headers, ensuring accurate mathematical and financial queries.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">What vector databases and AI models do you use for deployment?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">We architect flexible production stacks utilizing Qdrant, pgvector (PostgreSQL), or ChromaDB for high-throughput vector search, paired with hybrid BM25 full-text indexing, cross-encoder rerankers (BGE / Cohere), and your choice of private local LLMs or enterprise API endpoints.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">Who owns the code, embeddings, and intellectual property?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">You retain 100% intellectual property ownership of all source code, database embeddings, server configurations, and vector indices. We deliver complete Git repositories, Docker Compose files, and administrative root access upon project completion.</p>
+        </div>
+      </details>
     </section>
+
+    
+    <!-- Verified Local Pakistani Payment Channels Strip -->
+    <div class="verified-payment-strip" role="region" aria-label="Accepted Payment Channels">
+      <strong>Direct Payment Channels (Pakistan &amp; Global):</strong>
+      <span class="payment-method-tag">Raast Instant (0% Fee)</span>
+      <span class="payment-method-tag">Bank Alfalah / Meezan IBFT</span>
+      <span class="payment-method-tag">SadaPay &amp; NayaPay</span>
+      <span class="payment-method-tag">JazzCash &amp; EasyPaisa</span>
+      <span class="payment-method-tag">Wise / Payoneer</span>
+      <span class="payment-method-tag">USDT (TRC-20)</span>
+    </div>
+
 
     <!-- SECTION: RETURN TO HUB -->
     <section style="background:var(--bg-surface); border:1.5px solid var(--color-border); border-radius:12px; padding:2rem; text-align:center; margin:3rem 0;">
-      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Ready to Unlock Your Company's Proprietary Knowledge?</h3>
+      <h3 style="font-size:1.3rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.5rem;">Ready to Unlock Your Company's Proprietary Knowledge?</h3>
       <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Combine your AI Business Brain with WhatsApp Automation and n8n Pipelines for autonomous operations.</p>
       <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
         <a href="whatsapp-automation.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600;">
@@ -760,7 +847,7 @@
   <footer style="background:var(--color-surface); border-top:1px solid var(--color-border); padding:3rem 0 2rem; margin-top:3rem;">
     <div class="container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; margin-bottom:2rem;">
       <div>
-        <h4 style="font-size:1.05rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
+        <h4 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
         <p style="font-size:0.85rem; color:var(--color-text-muted); line-height:1.5;">Full-stack digital, AI and automation partner in Pakistan. One partner instead of ten freelancers.</p>
       </div>
       <div>

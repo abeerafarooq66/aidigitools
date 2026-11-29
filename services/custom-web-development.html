@@ -255,7 +255,7 @@
     }
     .service-detail-title {
       font-size: clamp(1.85rem, 3.2vw, 2.5rem);
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       line-height: 1.2;
       margin: 0.4rem 0 0.85rem;
@@ -328,7 +328,7 @@
     }
     .pricing-tag {
       font-size: 0.75rem;
-      font-weight: 800;
+      font-weight:700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--brand-primary);
@@ -336,13 +336,13 @@
     }
     .pricing-name {
       font-size: 1.15rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0 0 0.5rem;
     }
     .pricing-price {
       font-size: 1.85rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       line-height: 1.1;
     }
@@ -426,7 +426,7 @@
     }
     .guarantee-card h3 {
       font-size: 1.05rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0 0 0.35rem;
     }
@@ -447,7 +447,7 @@
     }
     .science-box h2 {
       font-size: 1.35rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0 0 0.5rem;
     }
@@ -463,13 +463,13 @@
     }
     .decision-matrix-card h2 {
       font-size: 1.4rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0.35rem 0 0.5rem;
     }
     .matrix-eyebrow {
       font-size: 0.75rem;
-      font-weight: 800;
+      font-weight:700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--brand-primary);
@@ -550,7 +550,7 @@
       background: var(--brand-primary);
       color: #ffffff;
       font-size: 0.85rem;
-      font-weight: 800;
+      font-weight:700;
       margin-bottom: 0.75rem;
     }
 
@@ -593,6 +593,23 @@
           <span>WhatsApp Concierge</span>
         </a>
       </nav>
+
+    <!-- Agency Live Human Desk Status Bar -->
+    <div class="agency-live-desk-bar" role="region" aria-label="Agency Desk Status">
+      <div class="desk-status-indicator">
+        <span class="live-pulse-dot" aria-hidden="true"></span>
+        <span class="desk-status-text">Technical &amp; Editorial Desk Active • Islamabad (PKT)</span>
+      </div>
+      <div class="desk-sla-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>WhatsApp SLA: 10–15 Mins</span>
+      </div>
+      <button type="button" class="btn-copy-contact" onclick="copyContactPhone(this, '+923326861112')" aria-label="Copy WhatsApp number">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>+92 332 6861112</span>
+      </button>
+    </div>
+
     </div>
   </header>
 
@@ -620,29 +637,17 @@
 
       <!-- Trust Badges -->
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.25rem;">
-        <span class="pill-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-          100/100 Core Web Vitals
-        </span>
-        <span class="pill-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-          Next.js 15 &amp; React 19 Stack
-        </span>
-        <span class="pill-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-          28-Day Bug-Fixing Warranty
-        </span>
-        <span class="pill-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-          100% Private GitHub Repo Handover
-        </span>
+        <span class="pill-badge"><svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> 100/100 core web vitals</span>
+        <span class="pill-badge"><svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> next.js 15 &amp; react 19 stack</span>
+        <span class="pill-badge"><svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> 28-day bug-fixing warranty</span>
+        <span class="pill-badge"><svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> 100% private github repo handover</span>
       </div>
     </section>
 
     <!-- SECTION: PRICING TIERS -->
     <section>
       <div style="text-align:center; max-width:650px; margin:0 auto 1.5rem;">
-        <h2 style="font-size:1.5rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.35rem;">Transparent Milestone-Based Pricing (PKR)</h2>
+        <h2 style="font-size:1.5rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.35rem;">Transparent Milestone-Based Pricing (PKR)</h2>
         <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">
           Fixed-price quotes with clear deliverables and weekly milestones. Settle locally in PKR or globally via Stripe/Wise. Backed by our 28-day warranty.
         </p>
@@ -688,7 +693,7 @@
 
         <!-- Tier 2 (Featured) -->
         <div class="pricing-card featured">
-          <div style="position:absolute; top:-10px; right:15px; background:#047857; color:#ffffff; font-size:0.7rem; font-weight:800; padding:0.2rem 0.5rem; border-radius:4px; text-transform:uppercase; letter-spacing:0.04em;">
+          <div style="position:absolute; top:-10px; right:15px; background:#047857; color:#ffffff; font-size:0.7rem; font-weight:700; padding:0.2rem 0.5rem; border-radius:4px; text-transform:uppercase; letter-spacing:0.04em;">
             Most Popular
           </div>
           <div class="pricing-header">
@@ -804,13 +809,13 @@
       </p>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.25rem;">
         <div style="background:var(--bg-surface); padding:1.25rem; border-radius:8px; border:1px solid var(--color-border);">
-          <h3 style="font-size:1.05rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.4rem;">1. Hybrid Rendering &amp; Edge Caching</h3>
+          <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">1. Hybrid Rendering &amp; Edge Caching</h3>
           <p style="font-size:0.86rem; color:var(--color-text-body); line-height:1.5; margin:0;">
             Next.js pre-renders static HTML at build time and streams dynamic content from the nearest edge node. Your users experience instantaneous clicks, while Google search bots index clean semantic markdown without executing heavy client-side scripts.
           </p>
         </div>
         <div style="background:var(--bg-surface); padding:1.25rem; border-radius:8px; border:1px solid var(--color-border);">
-          <h3 style="font-size:1.05rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.4rem;">2. Headless Architecture &amp; Zero Bloat</h3>
+          <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">2. Headless Architecture &amp; Zero Bloat</h3>
           <p style="font-size:0.86rem; color:var(--color-text-body); line-height:1.5; margin:0;">
             Instead of 40+ vulnerable plugins slowing down PHP servers, our stack decouples frontend UI from the backend database. Security is ironclad, database queries execute in under 15ms, and server maintenance costs drop by up to 80%.
           </p>
@@ -823,12 +828,13 @@
 
     <!-- SECTION: ARCHITECTURAL SELECTION MATRIX -->
     <section class="decision-matrix-card">
-      <div class="matrix-eyebrow">ARCHITECTURAL SELECTION MATRIX • TECHNOLOGY STACK COMPARISON</div>
+      <div class="matrix-eyebrow" aria-label="ARCHITECTURAL SELECTION MATRIX">Architectural Selection Matrix</div>
       <h2>Web Architecture Decision Matrix: Next.js vs WordPress vs Builders</h2>
       <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">
         Objective technical comparison across performance, long-term costs, vendor lock-in, and code maintainability.
       </p>
       
+      <div class="table-scroll-hint" aria-hidden="true"><span>← Swipe to compare features →</span></div>
       <div class="table-container">
         <table class="decision-table">
           <thead>
@@ -877,34 +883,34 @@
 
     <!-- SECTION: 4-STEP DEVELOPMENT WORKFLOW -->
     <section style="margin:2.5rem 0;">
-      <h2 style="font-size:1.35rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">How Our Engineering Workflow Operates</h2>
+      <h2 style="font-size:1.35rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.5rem;">How Our Engineering Workflow Operates</h2>
       <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0 0 1.25rem;">Transparent 4-step delivery pipeline from UI wireframes to live deployment.</p>
 
       <div class="workflow-grid">
         <div class="workflow-card">
           <div class="step-badge">1</div>
-          <h3 style="font-size:1rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.35rem;">Discovery &amp; Wireframing</h3>
+          <h3 style="font-size:1rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.35rem;">Discovery &amp; Wireframing</h3>
           <p style="font-size:0.85rem; color:var(--color-text-body); margin:0; line-height:1.5;">
             We align on your business requirements, user journeys, database schema, and design mockups within 48 hours.
           </p>
         </div>
         <div class="workflow-card">
           <div class="step-badge">2</div>
-          <h3 style="font-size:1rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.35rem;">Sprint Engineering</h3>
+          <h3 style="font-size:1rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.35rem;">Sprint Engineering</h3>
           <p style="font-size:0.85rem; color:var(--color-text-body); margin:0; line-height:1.5;">
             Our engineers build your frontend and backend in rapid sprints with private live staging previews for feedback.
           </p>
         </div>
         <div class="workflow-card">
           <div class="step-badge">3</div>
-          <h3 style="font-size:1rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.35rem;">QA &amp; Payment Webhooks</h3>
+          <h3 style="font-size:1rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.35rem;">QA &amp; Payment Webhooks</h3>
           <p style="font-size:0.85rem; color:var(--color-text-body); margin:0; line-height:1.5;">
             Rigorous cross-browser testing, mobile responsiveness checks, payment gateway testing, and SEO schema audits.
           </p>
         </div>
         <div class="workflow-card">
           <div class="step-badge">4</div>
-          <h3 style="font-size:1rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.35rem;">Launch &amp; Git Handover</h3>
+          <h3 style="font-size:1rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.35rem;">Launch &amp; Git Handover</h3>
           <p style="font-size:0.85rem; color:var(--color-text-body); margin:0; line-height:1.5;">
             Production DNS deployment, GitHub repository ownership transfer, and activation of your 28-day bug warranty!
           </p>
@@ -914,7 +920,7 @@
 
     <!-- SECTION: CLEAN FAQS -->
     <section class="faq-clean-section">
-      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.4rem;">Frequently Asked Questions</h2>
+      <h2 style="font-size:1.45rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Frequently Asked Questions</h2>
       <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0 0 1.25rem;">
         Everything you need to know about our tech stack, code ownership, timelines, and warranty.
       </p>
@@ -1002,7 +1008,7 @@
 
     <!-- SECTION: RELATED DEVELOPER SERVICES (INTERNAL LINKING) -->
     <section style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:12px; padding:1.75rem; margin-bottom:3rem;">
-      <h2 style="font-size:1.25rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Explore Related Engineering &amp; Business Services</h2>
+      <h2 style="font-size:1.25rem; font-weight:700; color:var(--color-text-title); margin:0 0 1rem;">Explore Related Engineering &amp; Business Services</h2>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem;">
         <a href="google-play-20-testers.html" style="text-decoration:none; display:block; padding:1rem; border:1px solid var(--color-border); border-radius:8px; background:var(--bg-surface);">
           <div style="font-weight:700; color:var(--brand-primary); font-size:0.95rem; margin-bottom:0.25rem;">Google Play 20-Testers Closed Testing →</div>
@@ -1025,7 +1031,7 @@
 
     <!-- SECTION: ORDER CTA STRIP -->
     <div style="background:#0f172a; color:#ffffff; border-radius:12px; padding:2rem; text-align:center; margin-bottom:3.5rem;">
-      <h2 style="color:#ffffff; font-size:1.5rem; font-weight:800; margin:0 0 0.5rem;">Have a Web App or E-Commerce Idea?</h2>
+      <h2 style="color:#ffffff; font-size:1.5rem; font-weight:700; margin:0 0 0.5rem;">Have a Web App or E-Commerce Idea?</h2>
       <p style="color:#94a3b8; font-size:0.95rem; max-width:550px; margin:0 auto 1.5rem;">
         Speak directly with our senior full-stack lead on WhatsApp. Get a transparent scope, architecture recommendation, and milestone plan within 30 minutes.
       </p>
@@ -1034,12 +1040,24 @@
         <span>Discuss Project on WhatsApp (+92 332 6861112) →</span>
       </a>
     </div>
+  
+    <!-- Verified Local Pakistani Payment Channels Strip -->
+    <div class="verified-payment-strip" role="region" aria-label="Accepted Payment Channels">
+      <strong>Direct Payment Channels (Pakistan &amp; Global):</strong>
+      <span class="payment-method-tag">Raast Instant (0% Fee)</span>
+      <span class="payment-method-tag">Bank Alfalah / Meezan IBFT</span>
+      <span class="payment-method-tag">SadaPay &amp; NayaPay</span>
+      <span class="payment-method-tag">JazzCash &amp; EasyPaisa</span>
+      <span class="payment-method-tag">Wise / Payoneer</span>
+      <span class="payment-method-tag">USDT (TRC-20)</span>
+    </div>
+
   </main>
 
   <footer style="background:var(--color-surface); border-top:1px solid var(--color-border); padding:3rem 0 2rem; margin-top:3rem;">
     <div class="container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; margin-bottom:2rem;">
       <div>
-        <h4 style="font-size:1.1rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
+        <h4 style="font-size:1.1rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
         <p style="font-size:0.85rem; color:var(--color-text-muted); line-height:1.5;">Your full-stack digital, mobile QA, and software engineering partner in Pakistan. Transparent pricing, fast delivery, and real human support.</p>
         <p style="font-size:0.85rem; color:var(--color-text-body); font-weight:600; margin-top:0.5rem;">Islamabad, Pakistan · Serving Worldwide</p>
       </div>

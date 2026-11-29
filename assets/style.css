@@ -3644,3 +3644,242 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   UNSLOPPED & UI/UX PRO MAX CRAFT SYSTEM (SERVICES & PACKAGES)
+   ========================================================================== */
+
+/* Human Agency Live Desk Status Bar */
+.agency-live-desk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.84rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.desk-status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--color-text-title);
+}
+
+.live-pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #10B981;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.desk-sla-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.desk-quick-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--brand-primary);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.82rem;
+  transition: color 0.15s ease;
+}
+
+.desk-quick-wa:hover {
+  text-decoration: underline;
+  color: #0284C7;
+}
+
+/* Unslopped Pill Badges (Sentence Case, Quiet Craft) */
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-body);
+  letter-spacing: normal;
+  text-transform: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.pill-badge:hover {
+  border-color: var(--brand-primary);
+  background: #FFFFFF;
+}
+
+/* Unslopped Matrix Eyebrow (Sentence Case) */
+.matrix-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--brand-primary);
+  text-transform: none;
+  margin-bottom: 0.25rem;
+}
+
+/* Service Detail Title Typography */
+.service-detail-title {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  color: var(--color-text-title);
+  line-height: 1.25;
+  margin: 0.4rem 0 0.85rem;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* Table Scroll Hint for Mobile */
+.table-scroll-hint {
+  display: none;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-align: right;
+  margin-bottom: 0.35rem;
+}
+
+@media (max-width: 768px) {
+  .table-scroll-hint {
+    display: block;
+  }
+}
+
+/* Interactive Accessible FAQ Accordion */
+.faq-accordion-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  margin-bottom: 0.65rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  overflow: hidden;
+}
+
+.faq-accordion-item:hover {
+  border-color: #94A3B8;
+}
+
+.faq-accordion-item[open] {
+  border-color: var(--brand-primary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.faq-accordion-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-title);
+  user-select: none;
+  gap: 1rem;
+}
+
+.faq-accordion-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-toggle-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  transition: transform 0.2s ease, color 0.15s ease;
+}
+
+.faq-accordion-item[open] .faq-toggle-icon {
+  transform: rotate(180deg);
+  color: var(--brand-primary);
+}
+
+.faq-accordion-content {
+  padding: 0 1.25rem 1.15rem;
+  font-size: 0.92rem;
+  color: var(--color-text-body);
+  line-height: 1.6;
+  border-top: 1px solid var(--color-border-subtle);
+  padding-top: 0.85rem;
+}
+
+/* Tactile Copy Contact Button */
+.btn-copy-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-copy-contact:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  background: #FFFFFF;
+}
+
+.btn-copy-contact:active {
+  transform: scale(0.97);
+}
+
+/* Verified Local Pakistani Payment Channels Strip */
+.verified-payment-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem 1.25rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 0.85rem 1.25rem;
+  margin: 1.5rem 0;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.verified-payment-strip strong {
+  color: var(--color-text-title);
+  font-weight: 600;
+}
+
+.payment-method-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--bg-subtle);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-text-body);
+}

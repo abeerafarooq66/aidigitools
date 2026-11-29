@@ -227,7 +227,7 @@
     }
     .service-detail-title {
       font-size: clamp(1.85rem, 3.2vw, 2.4rem);
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       line-height: 1.2;
       margin: 0.4rem 0 0.85rem;
@@ -283,7 +283,7 @@
       background: var(--brand-primary);
       color: #FFFFFF;
       font-size: 0.72rem;
-      font-weight: 800;
+      font-weight:700;
       padding: 0.2rem 0.6rem;
       border-radius: 20px;
       letter-spacing: 0.04em;
@@ -291,13 +291,13 @@
     }
     .tier-title {
       font-size: 1.2rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0 0 0.35rem;
     }
     .tier-price {
       font-size: 1.75rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0.5rem 0 0.25rem;
     }
@@ -400,13 +400,13 @@
     }
     .decision-matrix-card h2 {
       font-size: 1.45rem;
-      font-weight: 800;
+      font-weight:700;
       color: var(--color-text-title);
       margin: 0.35rem 0 0.5rem;
     }
     .matrix-eyebrow {
       font-size: 0.75rem;
-      font-weight: 800;
+      font-weight:700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--brand-primary);
@@ -488,6 +488,23 @@
           <span>WhatsApp Concierge</span>
         </a>
       </nav>
+
+    <!-- Agency Live Human Desk Status Bar -->
+    <div class="agency-live-desk-bar" role="region" aria-label="Agency Desk Status">
+      <div class="desk-status-indicator">
+        <span class="live-pulse-dot" aria-hidden="true"></span>
+        <span class="desk-status-text">Technical &amp; Editorial Desk Active • Islamabad (PKT)</span>
+      </div>
+      <div class="desk-sla-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>WhatsApp SLA: 10–15 Mins</span>
+      </div>
+      <button type="button" class="btn-copy-contact" onclick="copyContactPhone(this, '+923326861112')" aria-label="Copy WhatsApp number">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>+92 332 6861112</span>
+      </button>
+    </div>
+
     </div>
   </header>
 
@@ -513,17 +530,17 @@
       </article>
 
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.25rem;">
-        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">SUB-SECOND LATENCY (&lt;600MS)</span>
-        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">REAL-TIME CALENDAR SYNC</span>
-        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">ZERO TELEPHONY MARKUP</span>
-        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">HUMAN WARM TRANSFER</span>
+        <span class="pill-badge">Sub-second latency (&lt;600ms)</span>
+        <span class="pill-badge">Real-time calendar sync</span>
+        <span class="pill-badge">Zero telephony markup</span>
+        <span class="pill-badge">Human warm transfer</span>
       </div>
     </section>
 
     <!-- SECTION: THREE TRANSPARENT PRICING TIERS -->
     <section>
       <div style="text-align:center; max-width:700px; margin:0 auto 1.5rem;">
-        <h2 style="font-size:1.6rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Production-Ready Voice AI Pricing Tiers</h2>
+        <h2 style="font-size:1.6rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.5rem;">Production-Ready Voice AI Pricing Tiers</h2>
         <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Transparent one-time setup sprints with zero monthly platform lock-in. Settle locally in PKR or globally via Wise/Stripe.</p>
       </div>
 
@@ -621,10 +638,11 @@
 
     <!-- SECTION: ARCHITECTURAL DECISION MATRIX -->
     <section class="decision-matrix-card">
-      <div class="matrix-eyebrow">ARCHITECTURAL SELECTION MATRIX</div>
+      <div class="matrix-eyebrow" aria-label="ARCHITECTURAL SELECTION MATRIX">Architectural Selection Matrix</div>
       <h2>Voice AI Architecture Decision Matrix: Vapi vs Retell vs Twilio IVR</h2>
       <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Standardized evaluation criteria based on production reliability, compliance, and total cost of ownership.</p>
       
+      <div class="table-scroll-hint" aria-hidden="true"><span>← Swipe to compare features →</span></div>
       <div class="table-container">
         <table class="decision-table">
           <thead>
@@ -670,7 +688,7 @@
     <!-- SECTION: FEATURES & SCOPE OF WORK -->
     <section class="details-grid">
       <div class="details-box">
-        <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
+        <h2 style="font-size:1.3rem; font-weight:700; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
         <ul style="list-style:none; padding:0; margin:0;">
           <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Custom conversational prompt engineering with strict brand guardrails
@@ -691,7 +709,7 @@
       </div>
 
       <div class="details-box">
-        <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Execution &amp; Handover Process</h2>
+        <h2 style="font-size:1.3rem; font-weight:700; color:var(--color-text-title); margin:0 0 1rem;">Execution &amp; Handover Process</h2>
         <ol style="padding-left:1.25rem; margin:0; line-height:1.7; font-size:0.9rem; color:var(--color-text-body);">
           <li><strong>Step 1 (Intake):</strong> Send project specifications and sample call scripts to our WhatsApp desk (+92 332 6861112).</li>
           <li><strong>Step 2 (Settlement):</strong> Settle the transparent PKR or USD quote locally via EasyPaisa, JazzCash, SadaPay, or Stripe/Wise.</li>
@@ -703,9 +721,10 @@
 
     <!-- SECTION: BENCHMARK COMPARISON MATRIX -->
     <section style="margin:2.5rem 0;">
-      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.4rem;">Autonomous Voice Agents vs Traditional IVR Menus</h2>
+      <h2 style="font-size:1.45rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Autonomous Voice Agents vs Traditional IVR Menus</h2>
       <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0 0 1.25rem;">Side-by-side comparison illustrating why verified engineering standards outperform unmanaged alternatives.</p>
       
+      <div class="table-scroll-hint" aria-hidden="true"><span>← Swipe to compare features →</span></div>
       <div class="table-container">
         <table class="decision-table">
           <thead>
@@ -743,45 +762,114 @@
 
     <!-- SECTION: 8 COMPREHENSIVE FAQS -->
     <section style="margin:2.5rem 0;">
-      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
+      <h2 style="font-size:1.45rem; font-weight:700; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
       
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How much do custom AI voice phone agents cost in Pakistan and what are ongoing fees?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Custom AI Voice Phone Agents from AIDigiTools start from Rs. 35,000 PKR for an Inbound Receptionist, Rs. 55,000 PKR for an Outbound Qualifier & Appointment Booker, and Rs. 75,000 PKR for Enterprise Multi-Agent suites. Ongoing telephony costs are billed directly to your own Twilio, Vapi, or Retell account at wholesale cost (typically $0.05 to $0.11 per minute) with zero agency markup.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How fast does the voice agent respond and does it sound robotic?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Our voice agents operate with ultra-low latency between 500ms and 750ms—matching natural human conversation speed. Powered by Deepgram Nova-2 speech-to-text, high-throughput LLM reasoning (GPT-4o-mini / Groq Llama 3), and Cartesia/ElevenLabs neural voice synthesis, our agents support dynamic interruption, breathing pauses, and natural turn-taking without robotic delays.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can the voice agent book appointments directly into Google Calendar or our CRM?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes. Using bi-directional function calling and webhooks, the AI agent checks real-time slot availability on Google Calendar or Cal.com mid-conversation, locks in the slot chosen by the caller, creates the calendar invitation, updates your CRM (GoHighLevel, HubSpot, or Google Sheets), and triggers a WhatsApp or SMS confirmation.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What happens if a caller asks a complex question or asks for a human?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Every production voice agent includes smart human handoff protocols. If a caller requests a representative, expresses frustration, or presents an edge case outside the agent's knowledge base, the system initiates a seamless SIP or PSTN warm transfer to your phone line or support desk while logging the full call transcript.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can the AI voice agent understand Pakistani English or Urdu dialects?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes. We configure specialized acoustic models and customized vocabulary prompts that accurately recognize Pakistani English accents, regional names, Pakistani city references, and conversational Roman Urdu phrases, drastically minimizing transcription errors compared to default US-trained bots.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Who pays for the phone numbers and minute usage?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">You retain 100% direct ownership of your telephony and model provider accounts (Twilio, Retell, Vapi, ElevenLabs). All per-minute calling charges and phone number rentals are billed directly by the providers to your card at exact wholesale rates with zero hidden markups from AIDigiTools.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can AI voice agents be used for outbound cold outreach or follow-ups?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes. Our Outbound Calling Agents automate lead qualification, abandoned cart follow-ups, appointment reminders, and event RSVP confirmations. We implement automated dialing queues, voicemail detection, and time-zone compliance guardrails to maximize pickup and conversion rates.</p>
-      </div>
-      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What telephony infrastructure and SIP trunking do you support?</h3>
-        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We configure native virtual numbers across Pakistan, the US, UK, UAE, and 100+ countries via Twilio, Vonage, and Telnyx. For businesses with existing PBX systems (Asterisk, FreePBX, 3CX), we set up SIP trunking to connect AI voice pipelines directly to your existing office phone infrastructure.</p>
-      </div>
+      <details class="faq-accordion-item" open>
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">How much do custom AI voice phone agents cost in Pakistan and what are ongoing fees?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">Custom AI Voice Phone Agents from AIDigiTools start from Rs. 35,000 PKR for an Inbound Receptionist, Rs. 55,000 PKR for an Outbound Qualifier & Appointment Booker, and Rs. 75,000 PKR for Enterprise Multi-Agent suites. Ongoing telephony costs are billed directly to your own Twilio, Vapi, or Retell account at wholesale cost (typically $0.05 to $0.11 per minute) with zero agency markup.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item" open>
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">How fast does the voice agent respond and does it sound robotic?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">Our voice agents operate with ultra-low latency between 500ms and 750ms—matching natural human conversation speed. Powered by Deepgram Nova-2 speech-to-text, high-throughput LLM reasoning (GPT-4o-mini / Groq Llama 3), and Cartesia/ElevenLabs neural voice synthesis, our agents support dynamic interruption, breathing pauses, and natural turn-taking without robotic delays.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">Can the voice agent book appointments directly into Google Calendar or our CRM?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">Yes. Using bi-directional function calling and webhooks, the AI agent checks real-time slot availability on Google Calendar or Cal.com mid-conversation, locks in the slot chosen by the caller, creates the calendar invitation, updates your CRM (GoHighLevel, HubSpot, or Google Sheets), and triggers a WhatsApp or SMS confirmation.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">What happens if a caller asks a complex question or asks for a human?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">Every production voice agent includes smart human handoff protocols. If a caller requests a representative, expresses frustration, or presents an edge case outside the agent's knowledge base, the system initiates a seamless SIP or PSTN warm transfer to your phone line or support desk while logging the full call transcript.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">Can the AI voice agent understand Pakistani English or Urdu dialects?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">Yes. We configure specialized acoustic models and customized vocabulary prompts that accurately recognize Pakistani English accents, regional names, Pakistani city references, and conversational Roman Urdu phrases, drastically minimizing transcription errors compared to default US-trained bots.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">Who pays for the phone numbers and minute usage?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">You retain 100% direct ownership of your telephony and model provider accounts (Twilio, Retell, Vapi, ElevenLabs). All per-minute calling charges and phone number rentals are billed directly by the providers to your card at exact wholesale rates with zero hidden markups from AIDigiTools.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">Can AI voice agents be used for outbound cold outreach or follow-ups?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">Yes. Our Outbound Calling Agents automate lead qualification, abandoned cart follow-ups, appointment reminders, and event RSVP confirmations. We implement automated dialing queues, voicemail detection, and time-zone compliance guardrails to maximize pickup and conversion rates.</p>
+        </div>
+      </details>
+      <details class="faq-accordion-item">
+        <summary class="faq-accordion-summary">
+          <span class="faq-question-text">What telephony infrastructure and SIP trunking do you support?</span>
+          <span class="faq-toggle-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </summary>
+        <div class="faq-accordion-content">
+          <p style="margin:0; line-height:1.6; color:var(--color-text-body);">We configure native virtual numbers across Pakistan, the US, UK, UAE, and 100+ countries via Twilio, Vonage, and Telnyx. For businesses with existing PBX systems (Asterisk, FreePBX, 3CX), we set up SIP trunking to connect AI voice pipelines directly to your existing office phone infrastructure.</p>
+        </div>
+      </details>
     </section>
+
+    
+    <!-- Verified Local Pakistani Payment Channels Strip -->
+    <div class="verified-payment-strip" role="region" aria-label="Accepted Payment Channels">
+      <strong>Direct Payment Channels (Pakistan &amp; Global):</strong>
+      <span class="payment-method-tag">Raast Instant (0% Fee)</span>
+      <span class="payment-method-tag">Bank Alfalah / Meezan IBFT</span>
+      <span class="payment-method-tag">SadaPay &amp; NayaPay</span>
+      <span class="payment-method-tag">JazzCash &amp; EasyPaisa</span>
+      <span class="payment-method-tag">Wise / Payoneer</span>
+      <span class="payment-method-tag">USDT (TRC-20)</span>
+    </div>
+
 
     <!-- SECTION: RETURN TO HUB -->
     <section style="background:var(--bg-surface); border:1.5px solid var(--color-border); border-radius:12px; padding:2rem; text-align:center; margin:3rem 0;">
-      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Need a Custom Voice Scope or Bundled Package?</h3>
+      <h3 style="font-size:1.3rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.5rem;">Need a Custom Voice Scope or Bundled Package?</h3>
       <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Combine your AI Voice Agent with WhatsApp Automation and n8n Workflow Integration for a fully autonomous customer acquisition pipeline.</p>
       <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
         <a href="whatsapp-automation.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600;">
@@ -800,7 +888,7 @@
   <footer style="background:var(--color-surface); border-top:1px solid var(--color-border); padding:3rem 0 2rem; margin-top:3rem;">
     <div class="container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; margin-bottom:2rem;">
       <div>
-        <h4 style="font-size:1.05rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
+        <h4 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
         <p style="font-size:0.85rem; color:var(--color-text-muted); line-height:1.5;">Full-stack digital, AI and automation partner in Pakistan. One partner instead of ten freelancers.</p>
       </div>
       <div>
