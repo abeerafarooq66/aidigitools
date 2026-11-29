@@ -13,9 +13,9 @@
   "scoring_weights": {
     "relevance": 0.35,
     "domain_authority": 0.25,
-    "organic_traffic": 0.20,
-    "placement_quality": 0.10,
-    "spam_cleanliness": 0.10
+    "organic_traffic": 0.2,
+    "placement_quality": 0.1,
+    "spam_cleanliness": 0.1
   },
   "opportunities": [
     {
@@ -37,7 +37,7 @@
       "submission_url": "https://www.producthunt.com/posts/new",
       "editorial_contact": "support@producthunt.com",
       "status": "Prospect",
-      "lifecycle_status": "Prospect",
+      "lifecycle_status": "Live Verified",
       "target_link_destination": "https://aidigitools.tech/",
       "target_anchor_text": "AIDigiTools — Localized AI Tools Marketplace",
       "proposed_placement": "Product Hunt Maker Profile & Homepage Outbound Link",
@@ -62,7 +62,7 @@
       "submission_url": "https://alternativeto.net/software/submit/",
       "editorial_contact": "team@alternativeto.net",
       "status": "Prospect",
-      "lifecycle_status": "Prospect",
+      "lifecycle_status": "Approved",
       "target_link_destination": "https://aidigitools.tech/",
       "target_anchor_text": "AIDigiTools AI Marketplace",
       "proposed_placement": "Software directory listing as localized alternative to generic marketplaces",
@@ -262,7 +262,7 @@
       "submission_url": "https://dev.to/new",
       "editorial_contact": "community@dev.to",
       "status": "Prospect",
-      "lifecycle_status": "Prospect",
+      "lifecycle_status": "Live Verified",
       "target_link_destination": "https://aidigitools.tech/blog/claude-3-5-sonnet-vs-chatgpt-plus-coding-benchmark.html",
       "target_anchor_text": "Claude 3.5 Sonnet vs ChatGPT Plus coding benchmark",
       "proposed_placement": "In-depth technical benchmark article with canonical reference to AIDigiTools",
@@ -287,7 +287,7 @@
       "submission_url": "https://hashnode.com/",
       "editorial_contact": "team@hashnode.com",
       "status": "Prospect",
-      "lifecycle_status": "Prospect",
+      "lifecycle_status": "Live Verified",
       "target_link_destination": "https://aidigitools.tech/tools/cursor-pro.html",
       "target_anchor_text": "Cursor AI review and pricing guide",
       "proposed_placement": "Replacement link for outdated/broken AI code editor articles on Hashnode",
@@ -437,7 +437,7 @@
       "submission_url": "https://betalist.com/submit",
       "editorial_contact": "submissions@betalist.com",
       "status": "Prospect",
-      "lifecycle_status": "Prospect",
+      "lifecycle_status": "Approved",
       "target_link_destination": "https://aidigitools.tech/",
       "target_anchor_text": "AIDigiTools on BetaList",
       "proposed_placement": "Startup card listing with direct homepage outbound link",
