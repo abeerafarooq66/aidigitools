@@ -123,7 +123,7 @@
       },
       "offers": {
         "@type": "Offer",
-        "price": "20000",
+        "price": "15000",
         "priceCurrency": "PKR",
         "priceValidUntil": "2026-12-31",
         "availability": "https://schema.org/InStock",
@@ -139,15 +139,63 @@
           "name": "Will migrating tools disrupt our daily business operations?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. We run parallel cutovers: the new self-hosted system is built, tested, and verified before historical data is migrated over a weekend with zero operational interruption."
+            "text": "No. We run seamless parallel cutovers: the replacement self-hosted system is deployed, hardened, and tested on staging before historical data is migrated over an off-peak weekend with zero operational interruption to your active staff or clients."
           }
         },
         {
           "@type": "Question",
-          "name": "What kind of businesses benefit most from this audit?",
+          "name": "How much money can our company realistically save each month?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Agencies, software houses, e-commerce brands, and scaling teams of 5 to 50 employees paying $500 to $3,000+ per month across scattered SaaS platforms."
+            "text": "Most businesses save between 40% and 75% on recurring software overhead. For an agency or team spending $800/month across Zapier ($299), Google Workspace ($72), Heroku ($150), and Form tools ($50), our open-source migration reduces ongoing software costs to a single ~$10/month VPS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What kind of software subscriptions can be replaced with self-hosted tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We replace Zapier/Make with n8n, Google Workspace email fees with zero-cost Cloudflare routing, Heroku/Render with Coolify, Slack with Mattermost, Dropbox/Drive with Nextcloud, Typeform with Formbricks, and Google Analytics with privacy-friendly Plausible."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if our team needs ongoing maintenance or updates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every deployment includes automated container updates and daily off-site database backups. We provide complete administrative documentation and team video walkthroughs, plus optional on-demand DevOps support retainers if your team requires ongoing monitoring."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who hosts the replacement tools and where is our company data stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You retain 100% direct ownership of your hosting accounts (Hetzner, DigitalOcean, Contabo). All applications and databases reside on your private dedicated servers, ensuring complete GDPR/SOC2 data sovereignty without third-party multi-tenant surveillance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you handle data migration from platforms like Zapier, Slack, or Trello?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We use official API export tools and custom Python/Node ETL scripts to extract users, conversation histories, active workflows, boards, and file attachments, validating data integrity before re-importing into your self-hosted instance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is your 2x ROI Financial Savings Guarantee?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If our comprehensive SaaS audit and migration blueprint does not identify verified annual software savings equal to at least twice our service fee, we refund our audit fee in full. We only recommend migrations that deliver substantial, quantifiable profit margin improvements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does the audit and migration process take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A full SaaS stack audit takes 3 to 5 business days. Turnkey migrations for individual tools (such as Zapier to n8n or Heroku to Coolify) are completed within 5 to 7 days, including staging testing and staff onboarding."
           }
         }
       ]
@@ -200,50 +248,145 @@
       color: var(--color-text-title);
       margin: 0 0 0.5rem;
     }
-    .pricing-cta-strip {
-      background: var(--bg-surface);
+
+    /* Three-Tier Transparent Pricing Cards */
+    .pricing-tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .tier-card {
+      background: var(--color-surface);
       border: 1.5px solid var(--color-border);
       border-radius: 12px;
-      padding: 1.5rem 1.75rem;
-      margin: 1.75rem 0;
+      padding: 1.75rem 1.5rem;
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      gap: 1.25rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .price-display {
-      font-size: 1.85rem;
+    .tier-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-primary);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .tier-card.popular {
+      border: 2px solid var(--brand-primary);
+      background: linear-gradient(180deg, rgba(3, 105, 161, 0.02) 0%, var(--color-surface) 100%);
+    }
+    .tier-tag {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .tier-title {
+      font-size: 1.2rem;
       font-weight: 800;
       color: var(--color-text-title);
+      margin: 0 0 0.35rem;
     }
-    .price-display span {
-      font-size: 0.88rem;
+    .tier-price {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--color-text-title);
+      margin: 0.5rem 0 0.25rem;
+    }
+    .tier-price span {
+      font-size: 0.85rem;
       font-weight: 500;
       color: var(--color-text-muted);
-      display: block;
-      margin-top: 0.15rem;
     }
-    .btn-main-order {
-      min-height: 48px;
+    .tier-desc {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+    .tier-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.5rem;
+      font-size: 0.86rem;
+      color: var(--color-text-body);
+      line-height: 1.6;
+    }
+    .tier-features li {
+      padding: 0.35rem 0 0.35rem 1.4rem;
+      position: relative;
+    }
+    .tier-features li svg {
+      position: absolute;
+      left: 0;
+      top: 0.45rem;
+      stroke: #047857;
+    }
+    .btn-tier {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--brand-primary);
-      color: #FFFFFF;
-      font-size: 1rem;
+      width: 100%;
+      min-height: 44px;
+      padding: 0.75rem 1.2rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      padding: 0.85rem 1.6rem;
       border-radius: 8px;
       text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
       transition: background 0.15s ease;
+      background: var(--bg-subtle);
+      color: var(--color-text-title);
+      border: 1px solid var(--color-border);
     }
-    .btn-main-order:hover {
+    .tier-card.popular .btn-tier {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      border: none;
+    }
+    .btn-tier:hover {
       background: #0284C7;
       color: #FFFFFF;
+    }
+
+    /* Security & Privacy Banner */
+    .security-guarantee-banner {
+      background: rgba(16, 185, 129, 0.05);
+      border: 1.5px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin: 2.5rem 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .security-pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+    .security-pillar svg {
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+    }
+    .security-pillar h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-text-title);
+      margin: 0 0 0.25rem;
+    }
+    .security-pillar p {
+      font-size: 0.82rem;
+      color: var(--color-text-body);
+      margin: 0;
+      line-height: 1.45;
     }
     
     /* Architectural Decision Card */
@@ -305,7 +448,7 @@
       outline: 2px solid var(--brand-primary);
       outline-offset: 2px;
     }
-    .btn-main-order:active {
+    .btn-tier:active {
       transform: scale(0.98);
     }
     .pill-badge {
@@ -314,7 +457,6 @@
     .pill-badge:hover {
       border-color: var(--brand-primary);
     }
-    
   </style>
 </head>
 
@@ -341,7 +483,7 @@
         <a href="../deals.html">Deals</a>
         <a href="../blog.html">Blog</a>
         <a href="../contact.html">Contact</a>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20SaaS%20Subscription%20Audit%20%26%20Open-Source%20Tool%20Migration." 
+        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20SaaS%20Cost%20Optimization." 
            target="_blank" rel="noopener noreferrer" class="nav-cta" style="text-decoration:none;">
           <span>WhatsApp Concierge</span>
         </a>
@@ -353,112 +495,173 @@
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
       <a href="../index.html">Home</a> &gt; 
       <a href="../services.html">Services &amp; Packages</a> &gt; 
-      <a href="../services.html#cloud">IT Cost Optimization</a> &gt; 
-      <span aria-current="page">SaaS Subscription Audit & Open-Source Tool Migration</span>
+      <a href="../services.html#cloud">Cloud, Security &amp; Email</a> &gt; 
+      <span aria-current="page">SaaS Subscription Audit &amp; Open-Source Tool Migration</span>
     </nav>
 
     <section class="service-detail-hero">
       <div style="font-size:0.8rem; font-weight:700; color:var(--brand-primary); text-transform:uppercase; letter-spacing:0.04em;">
-        IT Cost Optimization • 3–7 Days SLA
+        Cloud, Security &amp; Email • 3–7 Days SLA
       </div>
-      <h1 class="service-detail-title">SaaS Cost Optimization & Open-Source Migration</h1>
+      <h1 class="service-detail-title">SaaS Subscription Audit &amp; Open-Source Migration in Pakistan</h1>
 
       <article class="direct-answer-card" aria-labelledby="answer-header" itemscope itemtype="https://schema.org/Answer">
-        <h2 id="answer-header">How much money can a business save with a SaaS subscription audit?</h2>
+        <h2 id="answer-header">How much money can a SaaS subscription audit and migration save your business?</h2>
         <p class="quick-answer" itemprop="text" style="margin:0; line-height:1.6; color:var(--color-text-body);">
-          SaaS Cost Optimization at AIDigiTools starts from <strong>Rs. 20,000 PKR ($150 USD)</strong>. We audit your monthly software subscriptions to identify zombie seats and overpriced recurring software, migrating your team to self-hosted, private open-source equivalents (Zapier → n8n, Slack → Mattermost, Dropbox → Nextcloud). Typical clients slash their monthly software overhead by <strong>50% to 70%</strong>, saving $2,000 to $15,000 USD annually.
+          A SaaS subscription audit from AIDigiTools starts from <strong>Rs. 15,000 PKR ($55 USD)</strong>. We systematically identify redundant software seats and migrate your company from expensive recurring platforms (Zapier, Slack, Dropbox, Heroku) to self-hosted open-source alternatives, <strong>slashing your monthly software bills by 40% to 75%</strong> with zero operational disruption.
         </p>
       </article>
 
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.25rem;">
-        
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">UP TO 70% MONTHLY REDUCTION</span>
-  
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">40%–75% MONTHLY SAVINGS</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">2X ROI FINANCIAL GUARANTEE</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">ZERO-DOWNTIME DATA MIGRATION</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">100% PRIVATE HOSTING</span>
+      </div>
+    </section>
 
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">DATA MIGRATION GUARANTEE</span>
-  
-
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">COMPLETE DATA SOVEREIGNTY</span>
-  
-
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">ROI WITHIN 30–60 DAYS</span>
-  
+    <!-- SECTION: THREE TRANSPARENT PRICING TIERS -->
+    <section>
+      <div style="text-align:center; max-width:700px; margin:0 auto 1.5rem;">
+        <h2 style="font-size:1.6rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">SaaS Optimization &amp; Migration Sprints</h2>
+        <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Transparent one-time engagement packages with proven ROI. Settle locally in PKR or globally via Wise/Stripe.</p>
       </div>
 
-      <div class="pricing-cta-strip">
-        <div>
-          <div class="price-display">From Rs. 20,000 PKR <span>~$150 USD (Audit & Plan)</span></div>
-          <div style="font-size:0.82rem; color:var(--color-text-muted); margin-top:0.25rem;">EasyPaisa, JazzCash, SadaPay, Bank IBFT, Wise &amp; USDT accepted</div>
+      <div class="pricing-tiers-grid">
+        <!-- Tier 1 -->
+        <div class="tier-card">
+          <div>
+            <div class="tier-title">Audit &amp; Blueprint</div>
+            <div class="tier-desc">Comprehensive audit of your company's software invoices, seat redundancies, and alternative stack roadmap.</div>
+            <div class="tier-price">Rs. 15,000 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:1rem;">~$55 USD • 3-5 Days Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Complete Audit of up to 10 Active SaaS Subscriptions</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Identification of Orphaned &amp; Underutilized User Seats</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Custom Open-Source Replacement Recommendation Plan</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 12-Month Financial Projections &amp; ROI Calculation</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Executive Video Presentation &amp; Q&amp;A Session</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 2x ROI Minimum Savings Guarantee</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20SaaS%20Audit%20%26%20Blueprint%20(Rs.%2015%2C000%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Order Audit Blueprint →
+          </a>
         </div>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20SaaS%20Subscription%20Audit%20%26%20Open-Source%20Tool%20Migration%20(From%20Rs.%2020%2C000%20PKR).%20Please%20guide%20me." 
-           target="_blank" rel="noopener noreferrer" class="btn-main-order">
-          <span>Order via WhatsApp (+92 332 6861112) →</span>
-        </a>
+
+        <!-- Tier 2 -->
+        <div class="tier-card popular">
+          <div class="tier-tag">MOST POPULAR</div>
+          <div>
+            <div class="tier-title">Audit + 1 Core Migration</div>
+            <div class="tier-desc">Complete audit plus turnkey hands-on migration of your most expensive tool (e.g. Zapier to n8n or Heroku to Coolify).</div>
+            <div class="tier-price">Rs. 25,000 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--brand-primary); font-weight:600; margin-bottom:1rem;">~$90 USD • 5-7 Days Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Everything in Audit &amp; Blueprint</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Full Turnkey Migration of 1 Major SaaS Platform</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Dedicated VPS Setup with Docker &amp; Automatic SSL</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Historical Data Extraction, ETL &amp; Database Import</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Team Training &amp; Screen Recording Documentation</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 30-Day Post-Migration Warranty</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Audit%20%2B%201%20Core%20Migration%20(Rs.%2025%2C000%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Order Audit + Migration →
+          </a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="tier-card">
+          <div>
+            <div class="tier-title">Enterprise Full-Stack Overhaul</div>
+            <div class="tier-desc">Multi-app replacement suite migrating automation, internal chat, cloud file storage, and analytics to sovereign VPS.</div>
+            <div class="tier-price">Rs. 50,000 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:1rem;">~$180 USD • 7-14 Days Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Everything in Audit + 1 Core Migration</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Turnkey Migration of up to 4 Major Software Platforms</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Unified Single-Sign-On (SSO) &amp; Zero-Trust Mesh</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Multi-Server Fleet Architecture with Automated Backups</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Live Staff Handover &amp; Workflow Transition Coaching</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 60-Day Priority Engineering SLA</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Enterprise%20Full-Stack%20Overhaul%20(Rs.%2050%2C000%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Deploy Full Stack Overhaul →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: TRIPLE SECURITY & PRIVACY GUARANTEE -->
+    <section class="security-guarantee-banner" aria-label="Security and Privacy Guarantee">
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <div>
+          <h4>2x ROI Financial Guarantee</h4>
+          <p>If our audit blueprint fails to identify verified annual software cost savings of at least twice our fee, we refund our service charge in full.</p>
+        </div>
+      </div>
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8l-8 8"/><path d="M8 8l8 8"/></svg>
+        <div>
+          <h4>Zero Operational Interruption</h4>
+          <p>We deploy and verify replacement stacks on staging before migrating historical records over an off-peak cutover window with zero team downtime.</p>
+        </div>
+      </div>
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div>
+          <h4>Complete Data Sovereignty</h4>
+          <p>You own all replacement servers, database credentials, and exported source records. Your customer data never resides in third-party clouds.</p>
+        </div>
       </div>
     </section>
 
     <!-- SECTION: ARCHITECTURAL DECISION MATRIX -->
     <section class="decision-matrix-card">
       <div class="matrix-eyebrow">ARCHITECTURAL SELECTION MATRIX</div>
-      <h2>Software Procurement Decision Matrix: Proprietary SaaS vs Self-Hosted Open-Source</h2>
-      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Standardized evaluation criteria based on production reliability, compliance, and total cost of ownership.</p>
+      <h2>Software Stack Strategy Matrix: SaaS Monopoly vs Procurement vs Open-Source Migration</h2>
+      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Comparison of recurring overhead, vendor lock-in, data sovereignty, and long-term financial yield.</p>
       
       <div class="table-container">
         <table class="decision-table">
           <thead>
             <tr>
-              
-    <th style="width:28%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Software Category</th>
-  
-    <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Proprietary SaaS Overhead</th>
-  
-    <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Open-Source Alternative</th>
-  
-    <th style="width:26%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Net Annual Savings</th>
-  
+              <th style="width:28%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Strategy</th>
+              <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Monthly Cost Impact</th>
+              <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Data Privacy &amp; Control</th>
+              <th style="width:26%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Implementation Timeline</th>
             </tr>
           </thead>
           <tbody>
-            
-    <tr style="background:rgba(3, 105, 161, 0.03);">
-      <td style="font-weight:700; color:var(--brand-primary); font-size:0.9rem;">
-        <span class="badge-recommended" style="display:inline-block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:#ECFDF5; color:#047857; padding:0.18rem 0.45rem; border-radius:4px; margin-right:0.35rem; border:1px solid #A7F3D0;">Recommended</span>Workflow Automation
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">Zapier Pro ($150–$400/mo)</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">Self-Hosted n8n on $10 VPS</td>
-      <td style="font-size:0.88rem; font-weight:600; color:#047857;">Save $1,680 – $4,680 / year</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        Team Chat & Collaboration
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">Slack Pro ($8.75/user/mo)</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">Mattermost / Zulip on VPS</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Save $1,050 / year (per 10 users)</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        Cloud File Storage
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">Google Drive / Dropbox ($12/user/mo)</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">Nextcloud Hub with NVMe storage</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Save $1,440 / year (per 10 users)</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        Email Marketing & Newsletters
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">Mailchimp ($250–$500/mo)</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">Listmonk / Mautic ($0/mo self-hosted)</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Save $3,000 – $6,000 / year</td>
-    </tr>
-  
+            <tr style="background:rgba(3, 105, 161, 0.03);">
+              <td style="font-weight:700; color:var(--brand-primary); font-size:0.9rem;">
+                <span class="badge-recommended" style="display:inline-block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:#ECFDF5; color:#047857; padding:0.18rem 0.45rem; border-radius:4px; margin-right:0.35rem; border:1px solid #A7F3D0;">Recommended</span>Open-Source Migration (AIDigiTools)
+              </td>
+              <td style="font-size:0.88rem; color:#047857; font-weight:700;">Saves 40%–75% permanently (Fixed VPS cost)</td>
+              <td style="font-size:0.85rem; color:#047857; font-weight:600;">100% Private (Self-hosted on your VPS)</td>
+              <td style="font-size:0.88rem; font-weight:600; color:#047857;">Turnkey 5–14 day engineering sprint</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">Default Multi-SaaS Stack</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">$500–$3,000+/mo compounding recurring fees</td>
+              <td style="font-size:0.85rem; color:var(--color-text-muted);">Fragmented across dozens of US/EU cloud vendors</td>
+              <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Ongoing administrative drag</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">Procurement Consultants (Vendr)</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">10%–20% discount but requires $15k/yr contract</td>
+              <td style="font-size:0.85rem; color:var(--color-text-muted);">Data remains locked in proprietary SaaS silos</td>
+              <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Long 2–3 month contract renegotiations</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">Unmanaged Internal DIY</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">Low software fee but high developer salary burn</td>
+              <td style="font-size:0.85rem; color:var(--color-text-muted);">High risk of data loss from improper backup crons</td>
+              <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Often stalled or abandoned midway</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -469,127 +672,86 @@
       <div class="details-box">
         <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
         <ul style="list-style:none; padding:0; margin:0;">
-          
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Line-by-line financial audit of software credit card bills and redundant tools
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Clear migration roadmap with ROI projections and timeline
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> End-to-end data export, cleaning, and import into open-source platforms
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Staff onboarding and operational training sessions
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Permanent elimination of recurring per-seat SaaS overhead
-    </li>
-  
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Complete audit of active credit card software charges, seat counts, and usage patterns
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Architectural mapping of open-source alternatives matching exact operational feature parity
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Dedicated VPS deployment and container hardening with automatic SSL and firewall
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Full data export, script-assisted transformation, and zero-loss database restoration
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Staff onboarding training session, SOP documentation, and 30-day technical support warranty
+          </li>
         </ul>
       </div>
 
       <div class="details-box">
         <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Execution &amp; Handover Process</h2>
         <ol style="padding-left:1.25rem; margin:0; line-height:1.7; font-size:0.9rem; color:var(--color-text-body);">
-          <li><strong>Step 1 (Intake):</strong> Send project specifications or document to our WhatsApp desk (+92 332 6861112).</li>
-          <li><strong>Step 2 (Settlement):</strong> Settle the transparent PKR or USD quote locally via EasyPaisa, JazzCash, SadaPay, or Stripe/Wise.</li>
-          <li><strong>Step 3 (Engineering):</strong> Our technical or editorial desk processes your order within the guaranteed SLA window (3–7 Days SLA).</li>
-          <li><strong>Step 4 (Handover):</strong> Receive your verified deliverable, telemetry report, or Git repository with post-delivery warranty support.</li>
+          <li><strong>Step 1 (Intake):</strong> Share a list or spreadsheet of your current monthly software subscriptions (+92 332 6861112).</li>
+          <li><strong>Step 2 (Audit):</strong> We produce your financial savings blueprint and calculate your exact 12-month ROI within 72 hours.</li>
+          <li><strong>Step 3 (Migration):</strong> We build replacement instances, migrate records, and test pipelines on staging within 5–10 days.</li>
+          <li><strong>Step 4 (Handover):</strong> We conduct final cutover, train your team, verify old subscriptions are cancelled, and activate 30-day warranty.</li>
         </ol>
       </div>
     </section>
 
-    <!-- SECTION: BENCHMARK COMPARISON MATRIX -->
-    <section style="margin:2.5rem 0;">
-      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.4rem;">Typical SaaS Tool Replacement Matrix</h2>
-      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0 0 1.25rem;">Side-by-side comparison illustrating why verified engineering standards outperform unmanaged alternatives.</p>
-      
-      <div class="table-container">
-        <table class="decision-table">
-          <thead>
-            <tr>
-              <th style="width:25%; background:var(--bg-subtle);">Dimension</th>
-              <th style="width:40%; background:var(--bg-subtle); color:#047857;">Expensive Recurring SaaS</th>
-              <th style="width:35%; background:var(--bg-subtle); color:var(--color-text-muted);">Zero-License Open-Source Replacement</th>
-            </tr>
-          </thead>
-          <tbody>
-            
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Workflow Automation</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Zapier ($150–$400/mo)</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">n8n Self-Hosted ($0/mo task fees)</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Team Chat & Collaboration</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Slack ($8.75/user/mo)</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Mattermost / Zulip ($0/mo self-hosted)</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Cloud File Storage</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Google Drive / Dropbox ($12/user/mo)</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Nextcloud on NVMe VPS ($0/mo user fees)</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Email Marketing</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Mailchimp ($250–$500/mo)</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Listmonk / Mautic ($0/mo self-hosted)</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Business Email</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Google Workspace ($6/user/mo)</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Cloudflare Email Routing ($0/mo forever)</td>
-    </tr>
-  
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- SECTION: FAQS -->
+    <!-- SECTION: 8 COMPREHENSIVE FAQS -->
     <section style="margin:2.5rem 0;">
       <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
       
-    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-      <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Will migrating tools disrupt our daily business operations?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">No. We run parallel cutovers: the new self-hosted system is built, tested, and verified before historical data is migrated over a weekend with zero operational interruption.</p>
-    </div>
-  
-
-    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-      <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What kind of businesses benefit most from this audit?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Agencies, software houses, e-commerce brands, and scaling teams of 5 to 50 employees paying $500 to $3,000+ per month across scattered SaaS platforms.</p>
-    </div>
-  
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Will migrating tools disrupt our daily business operations?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">No. We run seamless parallel cutovers: the replacement self-hosted system is deployed, hardened, and tested on staging before historical data is migrated over an off-peak weekend with zero operational interruption to your active staff or clients.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How much money can our company realistically save each month?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Most businesses save between 40% and 75% on recurring software overhead. For an agency or team spending $800/month across Zapier ($299), Google Workspace ($72), Heroku ($150), and Form tools ($50), our open-source migration reduces ongoing software costs to a single ~$10/month VPS.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What kind of software subscriptions can be replaced with self-hosted tools?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We replace Zapier/Make with n8n, Google Workspace email fees with zero-cost Cloudflare routing, Heroku/Render with Coolify, Slack with Mattermost, Dropbox/Drive with Nextcloud, Typeform with Formbricks, and Google Analytics with privacy-friendly Plausible.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What happens if our team needs ongoing maintenance or updates?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Every deployment includes automated container updates and daily off-site database backups. We provide complete administrative documentation and team video walkthroughs, plus optional on-demand DevOps support retainers if your team requires ongoing monitoring.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Who hosts the replacement tools and where is our company data stored?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">You retain 100% direct ownership of your hosting accounts (Hetzner, DigitalOcean, Contabo). All applications and databases reside on your private dedicated servers, ensuring complete GDPR/SOC2 data sovereignty without third-party multi-tenant surveillance.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How do you handle data migration from platforms like Zapier, Slack, or Trello?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We use official API export tools and custom Python/Node ETL scripts to extract users, conversation histories, active workflows, boards, and file attachments, validating data integrity before re-importing into your self-hosted instance.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What is your 2x ROI Financial Savings Guarantee?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">If our comprehensive SaaS audit and migration blueprint does not identify verified annual software savings equal to at least twice our service fee, we refund our audit fee in full. We only recommend migrations that deliver substantial, quantifiable profit margin improvements.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How long does the audit and migration process take?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">A full SaaS stack audit takes 3 to 5 business days. Turnkey migrations for individual tools (such as Zapier to n8n or Heroku to Coolify) are completed within 5 to 7 days, including staging testing and staff onboarding.</p>
+      </div>
     </section>
 
     <!-- SECTION: RETURN TO HUB -->
     <section style="background:var(--bg-surface); border:1.5px solid var(--color-border); border-radius:12px; padding:2rem; text-align:center; margin:3rem 0;">
-      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Need a Custom Scope or Bundled Package?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Explore our complete catalog of 16 digital domains or choose an all-in-one bundled package to save up to 40% on overall project cost.</p>
+      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Want a Free Preliminary SaaS Stack Review?</h3>
+      <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Send us your list of software tools on WhatsApp and we will immediately tell you how much you can save every month.</p>
       <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
-        <a href="../services.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem;">
-          View All Services &amp; Bundled Packages →
+        <a href="coolify-docker-vps.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600;">
+          Explore Coolify Docker VPS →
         </a>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20have%20a%20custom%20service%20inquiry." target="_blank" rel="noopener noreferrer" class="btn-main-order" style="font-size:0.92rem;">
-          Custom Project Consultation
+        <a href="n8n-workflow-automation.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600;">
+          Explore n8n Automation →
+        </a>
+        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20a%20free%20preliminary%20SaaS%20savings%20review." target="_blank" rel="noopener noreferrer" class="btn-main-order" style="font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; background:var(--brand-primary); color:#FFFFFF;">
+          Free Savings Review (WhatsApp)
         </a>
       </div>
     </section>
@@ -604,11 +766,11 @@
       <div>
         <h4 style="font-size:0.92rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Related Services</h4>
         <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem; line-height:1.8;">
-          <li><a href="turnitin-plagiarism-report.html" style="color:var(--color-text-body); text-decoration:none;">Turnitin Similarity Check</a></li>
-          <li><a href="google-play-20-testers.html" style="color:var(--color-text-body); text-decoration:none;">Google Play 20-Testers QA</a></li>
-          <li><a href="ai-voice-agents.html" style="color:var(--color-text-body); text-decoration:none;">AI Voice Phone Agents</a></li>
+          <li><a href="coolify-docker-vps.html" style="color:var(--color-text-body); text-decoration:none;">Coolify &amp; Docker VPS PaaS</a></li>
           <li><a href="n8n-workflow-automation.html" style="color:var(--color-text-body); text-decoration:none;">n8n Workflow Automation</a></li>
-          <li><a href="launch-package.html" style="color:var(--color-text-body); text-decoration:none;">Launch Startup Package</a></li>
+          <li><a href="zero-cost-custom-email.html" style="color:var(--color-text-body); text-decoration:none;">Zero-Cost Custom Email</a></li>
+          <li><a href="cloudflare-security-hardening.html" style="color:var(--color-text-body); text-decoration:none;">Cloudflare Security Hardening</a></li>
+          <li><a href="secure-save-package.html" style="color:var(--color-text-body); text-decoration:none;">Secure &amp; Save Package</a></li>
         </ul>
       </div>
       <div>
