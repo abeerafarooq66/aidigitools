@@ -136,18 +136,66 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Which VPS provider should I purchase?",
+          "name": "What is Coolify and how does it replace Heroku and Vercel?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We recommend Hetzner (Germany/US) or Contabo for maximum RAM and CPU value (e.g. 8GB RAM, 4 vCPUs for ~$6–$10/month)."
+            "text": "Coolify is an open-source, self-hosted Platform-as-a-Service (PaaS) that transforms any Linux VPS into an all-in-one cloud platform. It provides the smooth developer experience of Heroku or Vercel—including automatic Git deployments, instant databases, and SSL certificates—running directly on your own hardware for a flat ~$5 to $10/month VPS fee."
           }
         },
         {
           "@type": "Question",
-          "name": "Is Coolify difficult for a non-technical owner to operate?",
+          "name": "Which VPS provider should I purchase and how much does it cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not at all! Coolify provides an intuitive graphical web interface where deploying an app or database is as simple as clicking a button."
+            "text": "We recommend Hetzner Cloud (Germany or US) or Contabo for exceptional cost-to-performance value. An 8GB RAM, 4 vCPU server typically costs around $6 to $10/month, allowing you to run a dozen production apps and databases simultaneously with zero platform surcharges."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I deploy Node.js, Python, PHP, Go, and Next.js applications on Coolify?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Coolify supports any tech stack using Docker, Nixpacks, or Docker Compose. Whether you are running Next.js SSR apps, Python FastAPI/Django, Node.js Express, Laravel, Go binaries, or WordPress, Coolify builds and runs them seamlessly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do automated push-to-deploy Git builds work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We connect Coolify directly to your GitHub or GitLab repository via webhooks. Whenever you push code to your `main` branch, Coolify automatically pulls the update, rebuilds the container, executes health checks, and shifts traffic with zero downtime."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I run databases like PostgreSQL, MySQL, and Redis on the same VPS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Coolify allows 1-click deployments of isolated database containers including PostgreSQL, MySQL, MariaDB, Redis, MongoDB, and ClickHouse, equipped with internal private networking so your databases are never exposed to the public internet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Coolify handle SSL certificates and domain mapping?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Coolify integrates Traefik reverse proxy out-of-the-box. When you assign a custom domain to an application, Traefik automatically requests, verifies, and renews free Let's Encrypt wildcard SSL certificates with zero manual intervention."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Coolify difficult for a non-technical founder or client to operate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not at all. Coolify features a clean, intuitive web dashboard. You can start, stop, restart, view real-time terminal logs, and check CPU/RAM metrics with simple point-and-click controls without needing to use terminal SSH commands."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are database backups managed to prevent data loss?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We configure automated daily or hourly database dump crons directly inside Coolify, streaming compressed backups to external S3-compatible cloud storage (such as Cloudflare R2 or AWS S3), ensuring your data remains 100% safe even if the server crashes."
           }
         }
       ]
@@ -200,50 +248,145 @@
       color: var(--color-text-title);
       margin: 0 0 0.5rem;
     }
-    .pricing-cta-strip {
-      background: var(--bg-surface);
+
+    /* Three-Tier Transparent Pricing Cards */
+    .pricing-tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .tier-card {
+      background: var(--color-surface);
       border: 1.5px solid var(--color-border);
       border-radius: 12px;
-      padding: 1.5rem 1.75rem;
-      margin: 1.75rem 0;
+      padding: 1.75rem 1.5rem;
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      gap: 1.25rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .price-display {
-      font-size: 1.85rem;
+    .tier-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-primary);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .tier-card.popular {
+      border: 2px solid var(--brand-primary);
+      background: linear-gradient(180deg, rgba(3, 105, 161, 0.02) 0%, var(--color-surface) 100%);
+    }
+    .tier-tag {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .tier-title {
+      font-size: 1.2rem;
       font-weight: 800;
       color: var(--color-text-title);
+      margin: 0 0 0.35rem;
     }
-    .price-display span {
-      font-size: 0.88rem;
+    .tier-price {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--color-text-title);
+      margin: 0.5rem 0 0.25rem;
+    }
+    .tier-price span {
+      font-size: 0.85rem;
       font-weight: 500;
       color: var(--color-text-muted);
-      display: block;
-      margin-top: 0.15rem;
     }
-    .btn-main-order {
-      min-height: 48px;
+    .tier-desc {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+    .tier-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.5rem;
+      font-size: 0.86rem;
+      color: var(--color-text-body);
+      line-height: 1.6;
+    }
+    .tier-features li {
+      padding: 0.35rem 0 0.35rem 1.4rem;
+      position: relative;
+    }
+    .tier-features li svg {
+      position: absolute;
+      left: 0;
+      top: 0.45rem;
+      stroke: #047857;
+    }
+    .btn-tier {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--brand-primary);
-      color: #FFFFFF;
-      font-size: 1rem;
+      width: 100%;
+      min-height: 44px;
+      padding: 0.75rem 1.2rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      padding: 0.85rem 1.6rem;
       border-radius: 8px;
       text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
       transition: background 0.15s ease;
+      background: var(--bg-subtle);
+      color: var(--color-text-title);
+      border: 1px solid var(--color-border);
     }
-    .btn-main-order:hover {
+    .tier-card.popular .btn-tier {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      border: none;
+    }
+    .btn-tier:hover {
       background: #0284C7;
       color: #FFFFFF;
+    }
+
+    /* Security & Privacy Banner */
+    .security-guarantee-banner {
+      background: rgba(16, 185, 129, 0.05);
+      border: 1.5px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin: 2.5rem 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .security-pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+    .security-pillar svg {
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+    }
+    .security-pillar h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-text-title);
+      margin: 0 0 0.25rem;
+    }
+    .security-pillar p {
+      font-size: 0.82rem;
+      color: var(--color-text-body);
+      margin: 0;
+      line-height: 1.45;
     }
     
     /* Architectural Decision Card */
@@ -305,7 +448,7 @@
       outline: 2px solid var(--brand-primary);
       outline-offset: 2px;
     }
-    .btn-main-order:active {
+    .btn-tier:active {
       transform: scale(0.98);
     }
     .pill-badge {
@@ -314,7 +457,6 @@
     .pill-badge:hover {
       border-color: var(--brand-primary);
     }
-    
   </style>
 </head>
 
@@ -341,7 +483,7 @@
         <a href="../deals.html">Deals</a>
         <a href="../blog.html">Blog</a>
         <a href="../contact.html">Contact</a>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20Coolify%20%26%20Docker%20Self-Hosted%20VPS%20Deployment." 
+        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20Coolify%20Docker%20VPS." 
            target="_blank" rel="noopener noreferrer" class="nav-cta" style="text-decoration:none;">
           <span>WhatsApp Concierge</span>
         </a>
@@ -353,112 +495,173 @@
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
       <a href="../index.html">Home</a> &gt; 
       <a href="../services.html">Services &amp; Packages</a> &gt; 
-      <a href="../services.html#cloud">Cloud Infrastructure & Hosting</a> &gt; 
-      <span aria-current="page">Coolify & Docker Self-Hosted VPS Deployment</span>
+      <a href="../services.html#cloud">Cloud, Security &amp; Email</a> &gt; 
+      <span aria-current="page">Coolify &amp; Docker Self-Hosted VPS Deployment</span>
     </nav>
 
     <section class="service-detail-hero">
       <div style="font-size:0.8rem; font-weight:700; color:var(--brand-primary); text-transform:uppercase; letter-spacing:0.04em;">
-        Cloud Infrastructure & Hosting • 24–48 Hours SLA
+        Cloud, Security &amp; Email • 24–48 Hours SLA
       </div>
-      <h1 class="service-detail-title">Coolify & Docker Self-Hosted Cloud Deployment</h1>
+      <h1 class="service-detail-title">Coolify &amp; Docker Self-Hosted VPS Deployment in Pakistan</h1>
 
       <article class="direct-answer-card" aria-labelledby="answer-header" itemscope itemtype="https://schema.org/Answer">
-        <h2 id="answer-header">What is Coolify and how does it save cloud infrastructure costs?</h2>
+        <h2 id="answer-header">How does Coolify replace expensive Heroku, Vercel, and Render bills?</h2>
         <p class="quick-answer" itemprop="text" style="margin:0; line-height:1.6; color:var(--color-text-body);">
-          Coolify deployment from AIDigiTools costs <strong>Rs. 5,000 PKR ($39 USD) one-time</strong>. Coolify is an open-source, self-hosted alternative to Heroku, Vercel, and AWS. We install and secure Coolify on your VPS (Contabo, Hetzner, AWS), enabling you to host unlimited Next.js apps, Node servers, PostgreSQL, and Redis databases on your own private cloud with zero per-project fees.
+          Coolify VPS deployment from AIDigiTools starts from a flat <strong>Rs. 5,000 PKR ($18 USD)</strong> one-time setup. Deployed on your own $5 to $10/month VPS (Hetzner, Contabo, or DigitalOcean), Coolify gives you a private PaaS with <strong>1-click app deployments, automated SSL, push-to-deploy Git CI/CD</strong>, and instant PostgreSQL/Redis databases with <strong>zero per-dyno or per-seat fees</strong>.
         </p>
       </article>
 
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.25rem;">
-        
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">1-CLICK GIT PUSH DEPLOY</span>
-  
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">PUSH-TO-DEPLOY GIT CI/CD</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">1-CLICK POSTGRES / REDIS / MYSQL</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">AUTOMATIC WILDCARD SSL (TRAEFIK)</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">ZERO VENDOR LOCK-IN</span>
+      </div>
+    </section>
 
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">UNLIMITED DATABASES</span>
-  
-
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">LINUX UFW HARDENED</span>
-  
-
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">ZERO PER-SEAT CHARGES</span>
-  
+    <!-- SECTION: THREE TRANSPARENT PRICING TIERS -->
+    <section>
+      <div style="text-align:center; max-width:700px; margin:0 auto 1.5rem;">
+        <h2 style="font-size:1.6rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Transparent Coolify Deployment Tiers</h2>
+        <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">One-time engineering implementation with zero monthly platform lock-in. Settle locally in PKR or globally via Wise/Stripe.</p>
       </div>
 
-      <div class="pricing-cta-strip">
-        <div>
-          <div class="price-display">Rs. 5,000 PKR <span>~$39.00 USD (One-Time)</span></div>
-          <div style="font-size:0.82rem; color:var(--color-text-muted); margin-top:0.25rem;">EasyPaisa, JazzCash, SadaPay, Bank IBFT, Wise &amp; USDT accepted</div>
+      <div class="pricing-tiers-grid">
+        <!-- Tier 1 -->
+        <div class="tier-card">
+          <div>
+            <div class="tier-title">Standard Coolify Setup</div>
+            <div class="tier-desc">Ideal for developers wanting a clean self-hosted PaaS dashboard on a single VPS to deploy personal projects.</div>
+            <div class="tier-price">Rs. 5,000 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:1rem;">~$18 USD • 24 Hours Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Hardened Linux VPS Provisioning (Hetzner / Contabo)</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Coolify v4 Installation &amp; Traefik Reverse Proxy</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Automated Let's Encrypt Wildcard SSL Setup</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> GitHub / GitLab Account Webhook Linking</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> UFW Firewall &amp; Docker Security Baseline</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 14-Day Post-Delivery Warranty</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Standard%20Coolify%20Setup%20(Rs.%205%2C000%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Order Standard Setup →
+          </a>
         </div>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20Coolify%20%26%20Docker%20Self-Hosted%20VPS%20Deployment%20(Rs.%205%2C000%20PKR).%20Please%20guide%20me." 
-           target="_blank" rel="noopener noreferrer" class="btn-main-order">
-          <span>Order via WhatsApp (+92 332 6861112) →</span>
-        </a>
+
+        <!-- Tier 2 -->
+        <div class="tier-card popular">
+          <div class="tier-tag">MOST POPULAR</div>
+          <div>
+            <div class="tier-title">Production App &amp; DB Migration</div>
+            <div class="tier-desc">Complete migration of production Node/Python/PHP apps and live PostgreSQL/MySQL databases to your new VPS.</div>
+            <div class="tier-price">Rs. 10,000 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--brand-primary); font-weight:600; margin-bottom:1rem;">~$36 USD • 24–48 Hours Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Everything in Standard Coolify Setup</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Live Heroku / Vercel / Render App Migration</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> PostgreSQL / MySQL Database Zero-Data-Loss Import</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Automated Daily S3 / Cloudflare R2 Backups</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Custom Domain &amp; Subdomain Routing</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 30-Day Migration &amp; Uptime Support</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Production%20App%20%26%20DB%20Migration%20(Rs.%2010%2C000%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Order Production Migration →
+          </a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="tier-card">
+          <div>
+            <div class="tier-title">Enterprise Multi-Server Fleet</div>
+            <div class="tier-desc">Multi-server orchestration, automated monitoring with Grafana/Prometheus, and high-availability database replication.</div>
+            <div class="tier-price">Rs. 20,000 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:1rem;">~$72 USD • 2-4 Days Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Everything in Production App Migration</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Multi-Server Fleet Connected to 1 Coolify Master</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Redis Worker Queues &amp; Microservices Routing</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Prometheus &amp; Grafana System Telemetry Dashboard</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Telegram / Discord Incident Alerting Bot</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 60-Day Priority DevOps SLA</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Enterprise%20Multi-Server%20Fleet%20(Rs.%2020%2C000%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Deploy Enterprise Fleet →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: TRIPLE SECURITY & PRIVACY GUARANTEE -->
+    <section class="security-guarantee-banner" aria-label="Security and Privacy Guarantee">
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div>
+          <h4>100% Root Access Ownership</h4>
+          <p>We deploy directly on your personal Hetzner, Contabo, or DigitalOcean account. You retain root SSH access and complete ownership of your infrastructure.</p>
+        </div>
+      </div>
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8l-8 8"/><path d="M8 8l8 8"/></svg>
+        <div>
+          <h4>Zero Monthly Platform Markup</h4>
+          <p>Say goodbye to $20/user Vercel fees and $50/mo Heroku dynos. You only pay your actual VPS server cost (~$5 to $10/mo) directly to the hosting provider.</p>
+        </div>
+      </div>
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <div>
+          <h4>Automated Off-Site Backups</h4>
+          <p>We configure automated daily or hourly database backup streams to encrypted S3 or Cloudflare R2 storage, ensuring bulletproof disaster recovery.</p>
+        </div>
       </div>
     </section>
 
     <!-- SECTION: ARCHITECTURAL DECISION MATRIX -->
     <section class="decision-matrix-card">
       <div class="matrix-eyebrow">ARCHITECTURAL SELECTION MATRIX</div>
-      <h2>Cloud Deployment Platform Decision Matrix: Coolify vs Vercel vs AWS</h2>
-      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Standardized evaluation criteria based on production reliability, compliance, and total cost of ownership.</p>
+      <h2>Deployment Platform Comparison: Coolify VPS vs Heroku vs Vercel</h2>
+      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Technical comparison of cost scaling, runtime restrictions, database pricing, and deployment control.</p>
       
       <div class="table-container">
         <table class="decision-table">
           <thead>
             <tr>
-              
-    <th style="width:28%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Deployment Platform</th>
-  
-    <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Monthly Base Cost</th>
-  
-    <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Database Inclusions</th>
-  
-    <th style="width:26%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Developer Lock-In</th>
-  
+              <th style="width:28%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Platform</th>
+              <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Monthly Cost</th>
+              <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Runtime Limitations</th>
+              <th style="width:26%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Database Provisioning</th>
             </tr>
           </thead>
           <tbody>
-            
-    <tr style="background:rgba(3, 105, 161, 0.03);">
-      <td style="font-weight:700; color:var(--brand-primary); font-size:0.9rem;">
-        <span class="badge-recommended" style="display:inline-block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:#ECFDF5; color:#047857; padding:0.18rem 0.45rem; border-radius:4px; margin-right:0.35rem; border:1px solid #A7F3D0;">Recommended</span>Coolify on $10/mo VPS
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">$5–$10/mo flat VPS server cost</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">Unlimited PostgreSQL, Redis, MySQL, MongoDB instances</td>
-      <td style="font-size:0.88rem; font-weight:600; color:#047857;">Zero lock-in: Standard Docker containers with full root access</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        Vercel Pro
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">$20/user/month + bandwidth fees</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">Separate costly database add-ons ($15–$50/mo)</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Vendor-locked to Vercel proprietary edge runtime</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        AWS Elastic Container (ECS)
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">High: Complex billable compute, NAT gateways, ALB</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">Amazon RDS ($25–$150/mo per instance)</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Extreme complexity requiring dedicated cloud architect</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        Shared cPanel Web Hosting
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">$3–$10/mo</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">Limited MySQL databases only</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Cannot run modern Node.js, Docker, or Redis instances effectively</td>
-    </tr>
-  
+            <tr style="background:rgba(3, 105, 161, 0.03);">
+              <td style="font-weight:700; color:var(--brand-primary); font-size:0.9rem;">
+                <span class="badge-recommended" style="display:inline-block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:#ECFDF5; color:#047857; padding:0.18rem 0.45rem; border-radius:4px; margin-right:0.35rem; border:1px solid #A7F3D0;">Recommended</span>Self-Hosted Coolify (AIDigiTools)
+              </td>
+              <td style="font-size:0.88rem; color:#047857; font-weight:700;">Flat ~$6–$10/mo VPS (Unlimited apps)</td>
+              <td style="font-size:0.85rem; color:#047857; font-weight:600;">Zero limits (Any Docker container or worker)</td>
+              <td style="font-size:0.88rem; font-weight:600; color:#047857;">Free 1-click Postgres, MySQL, Redis, Mongo</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">Heroku</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">$7–$250+/month per dyno</td>
+              <td style="font-size:0.85rem; color:var(--color-text-muted);">Ephemeral filesystem; 30s request timeouts</td>
+              <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Expensive ($50–$200/mo add-ons)</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">Vercel Pro</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">$20/user/mo + bandwidth charges</td>
+              <td style="font-size:0.85rem; color:var(--color-text-muted);">Serverless timeouts; no persistent WebSockets</td>
+              <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Proprietary Neon/Upstash partnerships</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">Render.com</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">$7–$85/month per service</td>
+              <td style="font-size:0.85rem; color:var(--color-text-muted);">Fixed resource plans; scaling costs spike</td>
+              <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">$7–$35/mo per managed database</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -469,120 +672,86 @@
       <div class="details-box">
         <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
         <ul style="list-style:none; padding:0; margin:0;">
-          
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Linux server provisioning (Ubuntu 22.04/24.04), SSH hardening, and UFW firewall
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Docker engine & Coolify control panel installation with automated SSL generation
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> GitHub / GitLab webhook integration for automatic git push-to-deploy builds
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Automated off-site database backup schedule to S3 / Cloudflare R2
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Complete admin handover and step-by-step operating documentation
-    </li>
-  
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Linux VPS security hardening (SSH keys, UFW firewall, fail2ban, Docker daemon)
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Installation of latest Coolify v4 with Traefik automatic SSL reverse proxy
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Automated GitHub / GitLab push-to-deploy CI/CD webhook pipeline calibration
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> One-click database provisioning (PostgreSQL / Redis / MySQL) with automated S3 backups
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> End-to-end deployment verification, root credential handover, and client video walkthrough
+          </li>
         </ul>
       </div>
 
       <div class="details-box">
         <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Execution &amp; Handover Process</h2>
         <ol style="padding-left:1.25rem; margin:0; line-height:1.7; font-size:0.9rem; color:var(--color-text-body);">
-          <li><strong>Step 1 (Intake):</strong> Send project specifications or document to our WhatsApp desk (+92 332 6861112).</li>
-          <li><strong>Step 2 (Settlement):</strong> Settle the transparent PKR or USD quote locally via EasyPaisa, JazzCash, SadaPay, or Stripe/Wise.</li>
-          <li><strong>Step 3 (Engineering):</strong> Our technical or editorial desk processes your order within the guaranteed SLA window (24–48 Hours SLA).</li>
-          <li><strong>Step 4 (Handover):</strong> Receive your verified deliverable, telemetry report, or Git repository with post-delivery warranty support.</li>
+          <li><strong>Step 1 (Intake):</strong> Provide your VPS IP address or request our server purchasing recommendation (+92 332 6861112).</li>
+          <li><strong>Step 2 (Settlement):</strong> Confirm project tier and settle locally in PKR via EasyPaisa, JazzCash, SadaPay, or IBFT.</li>
+          <li><strong>Step 3 (Deployment):</strong> We harden your server, install Coolify, configure Traefik, and test sample deployments within 24–48 hours.</li>
+          <li><strong>Step 4 (Handover):</strong> We hand over master root credentials, demonstrate 1-click deploys, and activate 30-day warranty.</li>
         </ol>
       </div>
     </section>
 
-    <!-- SECTION: BENCHMARK COMPARISON MATRIX -->
-    <section style="margin:2.5rem 0;">
-      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.4rem;">Coolify on $10/mo VPS vs Managed Cloud PaaS (Vercel/Heroku)</h2>
-      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0 0 1.25rem;">Side-by-side comparison illustrating why verified engineering standards outperform unmanaged alternatives.</p>
-      
-      <div class="table-container">
-        <table class="decision-table">
-          <thead>
-            <tr>
-              <th style="width:25%; background:var(--bg-subtle);">Dimension</th>
-              <th style="width:40%; background:var(--bg-subtle); color:#047857;">Coolify on $10/mo VPS</th>
-              <th style="width:35%; background:var(--bg-subtle); color:var(--color-text-muted);">Vercel Pro / Heroku / AWS</th>
-            </tr>
-          </thead>
-          <tbody>
-            
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Monthly Cost</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">$5–$10/mo flat VPS server cost</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">$20/seat/mo + unpredictable bandwidth surcharges</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Database Limits</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Unlimited PostgreSQL, MySQL, Redis, MongoDB instances</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Charges $15–$50/mo per single database tier</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Application Limits</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Host 10+ web apps and microservices on one server</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Charges per application and per build execution minute</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Data Control</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">100% On-premise control with automated backup snapshots</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Vendor lock-in with proprietary PaaS configurations</td>
-    </tr>
-  
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- SECTION: FAQS -->
+    <!-- SECTION: 8 COMPREHENSIVE FAQS -->
     <section style="margin:2.5rem 0;">
       <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
       
-    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-      <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Which VPS provider should I purchase?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We recommend Hetzner (Germany/US) or Contabo for maximum RAM and CPU value (e.g. 8GB RAM, 4 vCPUs for ~$6–$10/month).</p>
-    </div>
-  
-
-    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-      <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Is Coolify difficult for a non-technical owner to operate?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Not at all! Coolify provides an intuitive graphical web interface where deploying an app or database is as simple as clicking a button.</p>
-    </div>
-  
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What is Coolify and how does it replace Heroku and Vercel?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Coolify is an open-source, self-hosted Platform-as-a-Service (PaaS) that transforms any Linux VPS into an all-in-one cloud platform. It provides the smooth developer experience of Heroku or Vercel—including automatic Git deployments, instant databases, and SSL certificates—running directly on your own hardware for a flat ~$5 to $10/month VPS fee.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Which VPS provider should I purchase and how much does it cost?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We recommend Hetzner Cloud (Germany or US) or Contabo for exceptional cost-to-performance value. An 8GB RAM, 4 vCPU server typically costs around $6 to $10/month, allowing you to run a dozen production apps and databases simultaneously with zero platform surcharges.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can I deploy Node.js, Python, PHP, Go, and Next.js applications on Coolify?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes. Coolify supports any tech stack using Docker, Nixpacks, or Docker Compose. Whether you are running Next.js SSR apps, Python FastAPI/Django, Node.js Express, Laravel, Go binaries, or WordPress, Coolify builds and runs them seamlessly.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How do automated push-to-deploy Git builds work?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We connect Coolify directly to your GitHub or GitLab repository via webhooks. Whenever you push code to your `main` branch, Coolify automatically pulls the update, rebuilds the container, executes health checks, and shifts traffic with zero downtime.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can I run databases like PostgreSQL, MySQL, and Redis on the same VPS?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes. Coolify allows 1-click deployments of isolated database containers including PostgreSQL, MySQL, MariaDB, Redis, MongoDB, and ClickHouse, equipped with internal private networking so your databases are never exposed to the public internet.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How does Coolify handle SSL certificates and domain mapping?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Coolify integrates Traefik reverse proxy out-of-the-box. When you assign a custom domain to an application, Traefik automatically requests, verifies, and renews free Let's Encrypt wildcard SSL certificates with zero manual intervention.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Is Coolify difficult for a non-technical founder or client to operate?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Not at all. Coolify features a clean, intuitive web dashboard. You can start, stop, restart, view real-time terminal logs, and check CPU/RAM metrics with simple point-and-click controls without needing to use terminal SSH commands.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How are database backups managed to prevent data loss?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We configure automated daily or hourly database dump crons directly inside Coolify, streaming compressed backups to external S3-compatible cloud storage (such as Cloudflare R2 or AWS S3), ensuring your data remains 100% safe even if the server crashes.</p>
+      </div>
     </section>
 
     <!-- SECTION: RETURN TO HUB -->
     <section style="background:var(--bg-surface); border:1.5px solid var(--color-border); border-radius:12px; padding:2rem; text-align:center; margin:3rem 0;">
-      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Need a Custom Scope or Bundled Package?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Explore our complete catalog of 16 digital domains or choose an all-in-one bundled package to save up to 40% on overall project cost.</p>
+      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Ready to Slash Your Cloud Hosting Bills by 80%?</h3>
+      <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Combine Coolify VPS hosting with SaaS Cost Optimization and Cloudflare Security Hardening for maximum profit margins.</p>
       <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
-        <a href="../services.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem;">
-          View All Services &amp; Bundled Packages →
+        <a href="saas-cost-optimization.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600;">
+          Explore SaaS Optimization →
         </a>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20have%20a%20custom%20service%20inquiry." target="_blank" rel="noopener noreferrer" class="btn-main-order" style="font-size:0.92rem;">
-          Custom Project Consultation
+        <a href="cloudflare-security-hardening.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600;">
+          Explore Cloudflare Hardening →
+        </a>
+        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20Coolify%20VPS%20Deployment." target="_blank" rel="noopener noreferrer" class="btn-main-order" style="font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; background:var(--brand-primary); color:#FFFFFF;">
+          Order on WhatsApp (Rs. 5,000)
         </a>
       </div>
     </section>
@@ -597,10 +766,10 @@
       <div>
         <h4 style="font-size:0.92rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Related Services</h4>
         <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem; line-height:1.8;">
-          <li><a href="turnitin-plagiarism-report.html" style="color:var(--color-text-body); text-decoration:none;">Turnitin Similarity Check</a></li>
-          <li><a href="google-play-20-testers.html" style="color:var(--color-text-body); text-decoration:none;">Google Play 20-Testers QA</a></li>
-          <li><a href="ai-voice-agents.html" style="color:var(--color-text-body); text-decoration:none;">AI Voice Phone Agents</a></li>
-          <li><a href="n8n-workflow-automation.html" style="color:var(--color-text-body); text-decoration:none;">n8n Workflow Automation</a></li>
+          <li><a href="saas-cost-optimization.html" style="color:var(--color-text-body); text-decoration:none;">SaaS Stack Cost Optimization</a></li>
+          <li><a href="cloudflare-security-hardening.html" style="color:var(--color-text-body); text-decoration:none;">Cloudflare Security Hardening</a></li>
+          <li><a href="zero-cost-custom-email.html" style="color:var(--color-text-body); text-decoration:none;">Zero-Cost Custom Email</a></li>
+          <li><a href="custom-web-development.html" style="color:var(--color-text-body); text-decoration:none;">Custom Web Development</a></li>
           <li><a href="launch-package.html" style="color:var(--color-text-body); text-decoration:none;">Launch Startup Package</a></li>
         </ul>
       </div>
