@@ -213,3 +213,21 @@ python scripts/submit_indexnow.py
 3. **Never deploy unverified ratings or fake reviews.**
 4. **Never publish pages missing a `.quick-answer` block or single `<h1>`.**
 5. **Always maintain total parity between HTML catalog, `merchant_feed.xml`, `sitemap.xml`, and `/llms.txt`.**
+
+---
+
+## 10. Verified Off-Page Authority & Entity Backlink Network
+
+To satisfy Google Knowledge Graph and Bing Webmaster Rule 110 authority signals, AIDigiTools maintains verified entity links across 12 tier-1 platforms:
+- **Kaggle (DA 93)**: Public Research Dataset (`kaggle.com/datasets/abeerafarooq66/pakistan-ai-tools-pricing-dataset-2026`) & AI Profile (`kaggle.com/abeerafarooq66`).
+- **GitHub (DA 96)**: Public Repository (`github.com/abeerafarooq66/aidigitools`) & Founder Profile (`github.com/abeerafarooq66`).
+- **GitLab (DA 92)**: Verified Organization Profile (`gitlab.com/abeerafarooq66`).
+- **Product Hunt (DA 91)**: Maker Profile (`producthunt.com/@aidigitools`) & Discussion Thread.
+- **Medium (DA 95)**: Comprehensive Guide (`medium.com/@abeerafarooq731`).
+- **Dev.to (DA 86)**: Technical Tutorial (`dev.to/abeera_farooq_916e03ac630`).
+- **Hashnode (DA 84)**: Dedicated Publication (`aidigitools.hashnode.dev`).
+- **SourceForge (DA 93)**: Business Software Directory Listing.
+- **AlternativeTo (DA 82)**: Software Directory Profile (`alternativeto.net/software/aidigitools/`).
+- **Indie Hackers (DA 78)**: Verified Storefront (`indiehackers.com/product/aidigitools`).
+- **F6S (DA 84)**: Global Startup Profile (`f6s.com/aidigitools`).
+- **BetaList (DA 72)**: Verified Startup Listing (#205976).

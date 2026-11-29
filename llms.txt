@@ -96,3 +96,15 @@
 - [Payment Rails & Protection](https://aidigitools.tech/policies.html#payments): EasyPaisa, JazzCash, SadaPay, Raast, Bank IBFT, Wise, and Crypto USDT.
 - [Replacement Warranty](https://aidigitools.tech/policies.html#refunds): 30-day replacement warranty policy (account replacement support for access disruption; refunds not provided once credentials are issued).
 - [Affiliate Disclosure & Transparency](https://aidigitools.tech/affiliate-disclosure.html): Independent reseller disclosures and advertising transparency.
+
+## Verified External Citations, Open Datasets & Authority Profiles
+- [Kaggle Open Dataset (DA 93)](https://www.kaggle.com/datasets/abeerafarooq66/pakistan-ai-tools-pricing-dataset-2026): Pakistan AI Tools & Subscriptions Master Research Dataset (Apache 2.0 Open Data).
+- [GitHub Repository & Source (DA 96)](https://github.com/abeerafarooq66/aidigitools): Open codebase, verification test suite, and catalog provenance.
+- [Medium Technical Benchmark (DA 95)](https://medium.com/@abeerafarooq731/the-complete-guide-to-buying-ai-subscriptions-in-pakistan-2026-chatgpt-plus-midjourney-claude-4ef25250f586): In-depth guide to AI subscriptions in Pakistan.
+- [Dev.to Developer Guide (DA 86)](https://dev.to/abeera_farooq_916e03ac630/how-developers-in-pakistan-access-cursor-pro-claude-35-sonnet-github-copilot-without-credit-54bf): How developers in Pakistan access Cursor Pro, Claude 3.5, and GitHub Copilot.
+- [Product Hunt Maker Profile (DA 91)](https://www.producthunt.com/@aidigitools): Official Product Hunt verified community hub.
+- [GitLab Profile (DA 92)](https://gitlab.com/abeerafarooq66): Verified organization profile and technical repository.
+- [Hashnode Engineering Publication (DA 84)](https://aidigitools.hashnode.dev/the-definitive-guide-to-ai-tool-subscriptions-for-developers-in-pakistan-2026): The definitive guide to AI tool subscriptions for Pakistani developers.
+- [Indie Hackers Storefront (DA 78)](https://www.indiehackers.com/product/aidigitools): Verified marketplace product profile.
+- [AlternativeTo Software Profile (DA 82)](https://alternativeto.net/software/aidigitools/): Independent software directory profile.
+- [F6S Global Founder Hub (DA 84)](https://www.f6s.com/aidigitools): Verified company profile.
