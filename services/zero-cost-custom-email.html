@@ -299,6 +299,22 @@
       border-radius: 10px;
       padding: 1.5rem;
     }
+  
+    /* UI/UX Pro Max: Keyboard Accessibility & Focus Outlines */
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--brand-primary);
+      outline-offset: 2px;
+    }
+    .btn-main-order:active {
+      transform: scale(0.98);
+    }
+    .pill-badge {
+      transition: border-color 0.15s ease;
+    }
+    .pill-badge:hover {
+      border-color: var(--brand-primary);
+    }
+    
   </style>
 </head>
 
@@ -406,7 +422,7 @@
             
     <tr style="background:rgba(3, 105, 161, 0.03);">
       <td style="font-weight:700; color:var(--brand-primary); font-size:0.9rem;">
-        ★ Cloudflare Email Routing to Gmail
+        <span class="badge-recommended" style="display:inline-block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:#ECFDF5; color:#047857; padding:0.18rem 0.45rem; border-radius:4px; margin-right:0.35rem; border:1px solid #A7F3D0;">Recommended</span>Cloudflare Email Routing to Gmail
       </td>
       <td style="font-size:0.88rem; color:var(--color-text-body);">$0.00 / month forever</td>
       <td style="font-size:0.85rem; color:var(--color-text-muted);">High: Cloudflare enterprise MX + Gmail anti-spam</td>
@@ -455,27 +471,27 @@
         <ul style="list-style:none; padding:0; margin:0;">
           
     <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <span style="position:absolute; left:0; color:#047857; font-weight:700;">✓</span> Configuration of custom business email addresses (`support@`, `contact@`, `ceo@`)
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Configuration of custom business email addresses (`support@`, `contact@`, `ceo@`)
     </li>
   
 
     <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <span style="position:absolute; left:0; color:#047857; font-weight:700;">✓</span> Automated forwarding to personal Gmail, Outlook, or Yahoo inboxes
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Automated forwarding to personal Gmail, Outlook, or Yahoo inboxes
     </li>
   
 
     <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <span style="position:absolute; left:0; color:#047857; font-weight:700;">✓</span> Complete DNS provisioning: MX, SPF TXT, DKIM, and anti-spoofing DMARC
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Complete DNS provisioning: MX, SPF TXT, DKIM, and anti-spoofing DMARC
     </li>
   
 
     <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <span style="position:absolute; left:0; color:#047857; font-weight:700;">✓</span> Guidance on setting up free "Send As" custom email aliases inside Gmail SMTP
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Guidance on setting up free "Send As" custom email aliases inside Gmail SMTP
     </li>
   
 
     <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <span style="position:absolute; left:0; color:#047857; font-weight:700;">✓</span> One-time setup with zero recurring platform subscription charges
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> One-time setup with zero recurring platform subscription charges
     </li>
   
         </ul>

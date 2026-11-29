@@ -724,6 +724,20 @@
       gap: 1rem;
       flex-wrap: wrap;
     }
+  
+    /* UI/UX Pro Max: Keyboard Accessibility & Focus Outlines */
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--brand-primary);
+      outline-offset: 2px;
+    }
+    .btn-main-order:active, .btn-order-package:active {
+      transform: scale(0.98);
+    }
+    .package-icon svg {
+      display: inline-block;
+      vertical-align: middle;
+    }
+  
   </style>
 </head>
 
@@ -780,11 +794,11 @@
       </article>
 
       <div class="trust-strip">
-        <span class="trust-pill emerald">🛡️ 100% No-Repository Privacy Guarantee</span>
-        <span class="trust-pill blue">📱 14-Day Google Play Real Device QA</span>
-        <span class="trust-pill emerald">⚡ 15-Min Fast-Track Digital SLA</span>
-        <span class="trust-pill blue">⚙️ 28-Day Bug-Fixing Warranty</span>
-        <span class="trust-pill">🌐 Zero Platform Markup on Direct APIs</span>
+        <span class="trust-pill emerald"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> 100% No-Repository Privacy Guarantee</span>
+        <span class="trust-pill blue"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> 14-Day Google Play Real Device QA</span>
+        <span class="trust-pill emerald"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> 15-Min Fast-Track Digital SLA</span>
+        <span class="trust-pill blue"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> 28-Day Bug-Fixing Warranty</span>
+        <span class="trust-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Zero Platform Markup on Direct APIs</span>
       </div>
     </section>
 
@@ -794,12 +808,12 @@
     <div class="filter-tabs-wrapper">
       <div class="filter-tabs" role="tablist" aria-label="Service Categories">
         <button type="button" class="filter-tab active" onclick="filterServices('all')" role="tab" aria-selected="true">All Services &amp; Bundles</button>
-        <button type="button" class="filter-tab" onclick="filterServices('packages')" role="tab" aria-selected="false">📦 5 All-in-One Bundles</button>
-        <button type="button" class="filter-tab" onclick="filterServices('academic')" role="tab" aria-selected="false">🎓 Turnitin &amp; Academic</button>
-        <button type="button" class="filter-tab" onclick="filterServices('dev')" role="tab" aria-selected="false">💻 Web, Apps &amp; 20-Testers</button>
-        <button type="button" class="filter-tab" onclick="filterServices('ai')" role="tab" aria-selected="false">🧠 AI Agents &amp; Voice</button>
-        <button type="button" class="filter-tab" onclick="filterServices('automation')" role="tab" aria-selected="false">⚡ n8n &amp; Workflows</button>
-        <button type="button" class="filter-tab" onclick="filterServices('cloud')" role="tab" aria-selected="false">🛡️ Cloud &amp; Security</button>
+        <button type="button" class="filter-tab" onclick="filterServices('packages')" role="tab" aria-selected="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> 5 All-in-One Bundles</button>
+        <button type="button" class="filter-tab" onclick="filterServices('academic')" role="tab" aria-selected="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Turnitin &amp; Academic</button>
+        <button type="button" class="filter-tab" onclick="filterServices('dev')" role="tab" aria-selected="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Web, Apps &amp; 20-Testers</button>
+        <button type="button" class="filter-tab" onclick="filterServices('ai')" role="tab" aria-selected="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg> AI Agents &amp; Voice</button>
+        <button type="button" class="filter-tab" onclick="filterServices('automation')" role="tab" aria-selected="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> n8n &amp; Workflows</button>
+        <button type="button" class="filter-tab" onclick="filterServices('cloud')" role="tab" aria-selected="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Cloud &amp; Security</button>
       </div>
     </div>
 
@@ -816,7 +830,7 @@
         <!-- Package 1: Launch -->
         <article class="package-card">
           <span class="package-badge">For New Ventures</span>
-          <div class="package-icon">🚀</div>
+          <div class="package-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-2.05 9-1 1.2-2.5 2-3.95 2l-3 3z"/></svg></div>
           <h3 class="package-name">Launch Package</h3>
           <p class="package-subtitle">Everything required to take your new brand from domain to revenue-ready online store or website.</p>
           <div class="package-price-wrap">
@@ -841,7 +855,7 @@
         <!-- Package 2: Grow -->
         <article class="package-card featured">
           <span class="package-badge" style="background:#ECFDF5; color:#047857; border-color:#A7F3D0;">Bestseller</span>
-          <div class="package-icon">📈</div>
+          <div class="package-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
           <h3 class="package-name">Grow Package</h3>
           <p class="package-subtitle">Full customer-acquisition engine designed to scale qualified leads and e-commerce orders fast.</p>
           <div class="package-price-wrap">
@@ -866,7 +880,7 @@
         <!-- Package 3: Automate -->
         <article class="package-card">
           <span class="package-badge">For Busy Owners</span>
-          <div class="package-icon">⚡</div>
+          <div class="package-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
           <h3 class="package-name">Automate Package</h3>
           <p class="package-subtitle">Eliminate repetitive operational work. AI answers your clients 24/7 and workflows run autonomously.</p>
           <div class="package-price-wrap">
@@ -891,7 +905,7 @@
         <!-- Package 4: Business Brain -->
         <article class="package-card">
           <span class="package-badge">Enterprise AI</span>
-          <div class="package-icon">🧠</div>
+          <div class="package-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></div>
           <h3 class="package-name">Business Brain</h3>
           <p class="package-subtitle">Turn company documents, Notion, and databases into one private RAG AI brain powering all team bots.</p>
           <div class="package-price-wrap">
@@ -916,7 +930,7 @@
         <!-- Package 5: Secure & Save -->
         <article class="package-card">
           <span class="package-badge">Cost Cutting</span>
-          <div class="package-icon">🛡️</div>
+          <div class="package-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
           <h3 class="package-name">Secure &amp; Save</h3>
           <p class="package-subtitle">Hardens your infrastructure against attacks while slashing your monthly SaaS subscription bills by up to 70%.</p>
           <div class="package-price-wrap">
@@ -945,7 +959,7 @@
          ======================================================== -->
     <section id="academic-section" class="service-group" data-category="academic">
       <div class="section-header">
-        <h2>🎓 Academic &amp; Student Integrity Suite</h2>
+        <h2><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Academic &amp; Student Integrity Suite</h2>
         <p>100% private Turnitin similarity scans, AI detection heatmaps, and humanization with zero repository storage.</p>
       </div>
 
@@ -954,7 +968,7 @@
         <article class="service-card">
           <div class="service-top">
             <span class="service-category-tag">Turnitin Partner</span>
-            <span class="service-sla-tag">⚡ 10–15 Mins</span>
+            <span class="service-sla-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 10–15 Mins</span>
           </div>
           <h3>Turnitin Similarity Report (No Repository)</h3>
           <p class="service-desc">Official Turnitin plagiarism scan with color-coded side-by-side matches. Strictly processed with our <strong>No-Repository Guarantee</strong>, ensuring your thesis or paper is never saved to the database.</p>
@@ -975,7 +989,7 @@
         <article class="service-card">
           <div class="service-top">
             <span class="service-category-tag">AI Verification</span>
-            <span class="service-sla-tag">⚡ 10–15 Mins</span>
+            <span class="service-sla-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 10–15 Mins</span>
           </div>
           <h3>Turnitin AI Writing Percentage Indicator</h3>
           <p class="service-desc">Dedicated sentence-by-sentence AI detection scan showing exact probability of ChatGPT, Claude, or synthetic text generation before university submission.</p>
@@ -996,7 +1010,7 @@
         <article class="service-card">
           <div class="service-top">
             <span class="service-category-tag">Humanization</span>
-            <span class="service-sla-tag">🕒 1–4 Hours</span>
+            <span class="service-sla-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 1–4 Hours</span>
           </div>
           <h3>AI Detection Removal &amp; Humanization</h3>
           <p class="service-desc">Expert academic rewriting of AI-drafted content to achieve guaranteed <strong>0% AI Detection</strong> across Turnitin, GPTZero, Winston AI, and Copyleaks without altering factual meaning.</p>
@@ -1017,7 +1031,7 @@
         <article class="service-card">
           <div class="service-top">
             <span class="service-category-tag">Academic Editing</span>
-            <span class="service-sla-tag">🕒 12–24 Hours</span>
+            <span class="service-sla-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 12–24 Hours</span>
           </div>
           <h3>Thesis Proofreading &amp; APA/MLA Formatting</h3>
           <p class="service-desc">Comprehensive academic editing covering advanced grammatical correction, vocabulary elevation, paragraph coherence, and strict reference alignment (APA 7th, Harvard, IEEE, MLA).</p>
@@ -1041,7 +1055,7 @@
          ======================================================== -->
     <section id="dev-section" class="service-group" data-category="dev">
       <div class="section-header">
-        <h2>💻 Developer Compliance, QA &amp; Full-Stack Development</h2>
+        <h2><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Developer Compliance, QA &amp; Full-Stack Development</h2>
         <p>Google Play closed testing, custom web development, mobile apps, and vibe-coding rescue.</p>
       </div>
 
@@ -1050,7 +1064,7 @@
         <article class="service-card">
           <div class="service-top">
             <span class="service-category-tag">Play Store QA</span>
-            <span class="service-sla-tag">📱 14 Days Continuous</span>
+            <span class="service-sla-tag"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> 14 Days Continuous</span>
           </div>
           <h3>Google Play 20-Testers Closed Testing Service</h3>
           <p class="service-desc">Satisfy Google's mandatory 2024–2026 Android developer policy. We deploy your app to 20 real physical devices for 14 continuous days to unlock production access.</p>
@@ -1071,7 +1085,7 @@
         <article class="service-card">
           <div class="service-top">
             <span class="service-category-tag">Engineering</span>
-            <span class="service-sla-tag">⚙️ 28-Day Warranty</span>
+            <span class="service-sla-tag"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> 28-Day Warranty</span>
           </div>
           <h3>Custom Web &amp; SaaS Front-End Development</h3>
           <p class="service-desc">High-performance responsive web applications built with React, Next.js, and modern APIs. Designed for sub-second load speeds and 100/100 Core Web Vitals.</p>
@@ -1092,7 +1106,7 @@
         <article class="service-card">
           <div class="service-top">
             <span class="service-category-tag">Code Hardening</span>
-            <span class="service-sla-tag">🕒 2–5 Days</span>
+            <span class="service-sla-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 2–5 Days</span>
           </div>
           <h3>Vibe-Coding Rescue &amp; Bug Fixing</h3>
           <p class="service-desc">Built a prototype with Cursor, Claude Code, Lovable, or v0 that broke? Senior engineers debug, refactor, and production-harden AI-generated codebases.</p>
@@ -1113,7 +1127,7 @@
         <article class="service-card">
           <div class="service-top">
             <span class="service-category-tag">Mobile</span>
-            <span class="service-sla-tag">🕒 2–4 Weeks</span>
+            <span class="service-sla-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 2–4 Weeks</span>
           </div>
           <h3>Flutter &amp; React Native Mobile Apps</h3>
           <p class="service-desc">Native-feeling iOS and Android applications from a single clean codebase. Includes state management, offline support, push notifications, and App Store publishing.</p>
@@ -1137,7 +1151,7 @@
          ======================================================== -->
     <section id="ai-section" class="service-group" data-category="ai">
       <div class="section-header">
-        <h2>🧠 AI Solutions, Conversational Agents &amp; Automation</h2>
+        <h2><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg> AI Solutions, Conversational Agents &amp; Automation</h2>
         <p>Inbound/outbound voice callers, WhatsApp AI concierges, multi-agent systems, and n8n workflows.</p>
       </div>
 
@@ -1146,7 +1160,7 @@
         <article class="service-card">
           <div class="service-top">
             <span class="service-category-tag">Voice AI</span>
-            <span class="service-sla-tag">🕒 7–14 Days</span>
+            <span class="service-sla-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 7–14 Days</span>
           </div>
           <h3>AI Voice Phone Agents (Vapi / Retell)</h3>
           <p class="service-desc">Autonomous voice agents that answer inbound phone calls, qualify customer inquiries, check availability, book appointments, and transfer hot leads to humans.</p>
@@ -1167,7 +1181,7 @@
         <article class="service-card">
           <div class="service-top">
             <span class="service-category-tag">Conversational AI</span>
-            <span class="service-sla-tag">🕒 5–7 Days</span>
+            <span class="service-sla-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5–7 Days</span>
           </div>
           <h3>WhatsApp Business AI Auto-Reply &amp; Concierge</h3>
           <p class="service-desc">Official WhatsApp Cloud API bot that understands Urdu &amp; English, answers product queries, takes orders, sends invoices, and broadcasts updates seamlessly.</p>
@@ -1188,7 +1202,7 @@
         <article class="service-card">
           <div class="service-top">
             <span class="service-category-tag">n8n Automation</span>
-            <span class="service-sla-tag">🕒 3–7 Days</span>
+            <span class="service-sla-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 3–7 Days</span>
           </div>
           <h3>n8n &amp; Make Autonomous Workflow Pipelines</h3>
           <p class="service-desc">Automate complex multi-app operations. Connect emails, forms, payments, databases, and AI models into self-running pipelines that run without human intervention.</p>
@@ -1209,7 +1223,7 @@
         <article class="service-card">
           <div class="service-top">
             <span class="service-category-tag">Enterprise RAG</span>
-            <span class="service-sla-tag">🕒 2–3 Weeks</span>
+            <span class="service-sla-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 2–3 Weeks</span>
           </div>
           <h3>Custom RAG &amp; Private Knowledge Systems</h3>
           <p class="service-desc">Connect company PDFs, manuals, and internal chats to an intelligent RAG knowledge base. Employees and customers query company data with zero hallucinations.</p>
@@ -1233,7 +1247,7 @@
          ======================================================== -->
     <section id="cloud-section" class="service-group" data-category="cloud">
       <div class="section-header">
-        <h2>🛡️ Cloud Infrastructure, Email &amp; Security</h2>
+        <h2><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Cloud Infrastructure, Email &amp; Security</h2>
         <p>Zero-cost business emails, hardened VPS servers, Cloudflare WAF, and SaaS cost elimination.</p>
       </div>
 
@@ -1242,7 +1256,7 @@
         <article class="service-card">
           <div class="service-top">
             <span class="service-category-tag">Zero Cost</span>
-            <span class="service-sla-tag">⚡ 2–4 Hours</span>
+            <span class="service-sla-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 2–4 Hours</span>
           </div>
           <h3>Zero-Cost Custom Domain Business Email</h3>
           <p class="service-desc">Never pay $6/month per user for Google Workspace. We configure Cloudflare Email Routing to forward unlimited addresses (`support@yourdomain.com`) directly to your Gmail.</p>
@@ -1263,7 +1277,7 @@
         <article class="service-card">
           <div class="service-top">
             <span class="service-category-tag">Cybersecurity</span>
-            <span class="service-sla-tag">⚡ 24 Hours</span>
+            <span class="service-sla-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 24 Hours</span>
           </div>
           <h3>Cloudflare WAF, DDoS &amp; Speed Hardening</h3>
           <p class="service-desc">Lock down your website against scrapers, bot attacks, and DDoS spikes while cutting server bandwidth costs and accelerating page load speeds worldwide.</p>
@@ -1284,7 +1298,7 @@
         <article class="service-card">
           <div class="service-top">
             <span class="service-category-tag">Self-Hosted Cloud</span>
-            <span class="service-sla-tag">🕒 24–48 Hours</span>
+            <span class="service-sla-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 24–48 Hours</span>
           </div>
           <h3>Coolify &amp; Docker VPS Deployment</h3>
           <p class="service-desc">Ditch expensive Heroku or AWS bills. We deploy Coolify (self-hosted Heroku/Vercel alternative) on Contabo, Hetzner, or DigitalOcean for 1-click database &amp; app deployments.</p>
@@ -1305,7 +1319,7 @@
         <article class="service-card">
           <div class="service-top">
             <span class="service-category-tag">Cost Elimination</span>
-            <span class="service-sla-tag">🕒 3–7 Days</span>
+            <span class="service-sla-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 3–7 Days</span>
           </div>
           <h3>SaaS Audit &amp; Open-Source Tool Migration</h3>
           <p class="service-desc">Audit your monthly software stack and migrate expensive subscriptions to self-hosted, private open-source equivalents (Slack → Mattermost, Zapier → n8n, Drive → Nextcloud).</p>
@@ -1508,10 +1522,10 @@
       <div class="banner-actions">
         <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20would%20like%20to%20discuss%20a%20project%20and%20get%20a%20quote." 
            target="_blank" rel="noopener noreferrer" class="nav-cta" style="background:#047857; color:#FFFFFF; text-decoration:none; padding:0.85rem 1.75rem; border-radius:8px; font-weight:700;">
-          <span>💬 Chat on WhatsApp (+92 332 6861112)</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Chat on WhatsApp (+92 332 6861112)</span>
         </a>
         <a href="contact.html" class="nav-cta" style="background:var(--color-surface); color:var(--color-text-title); border:1.5px solid var(--color-border); text-decoration:none; padding:0.85rem 1.75rem; border-radius:8px; font-weight:700;">
-          <span>📧 Send Detailed Project RFP</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Send Detailed Project RFP</span>
         </a>
       </div>
     </section>
