@@ -136,18 +136,66 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Where does n8n run?",
+          "name": "How much money can self-hosted n8n save compared to Zapier?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We deploy n8n onto your own lightweight Virtual Private Server (e.g. Hetzner, Contabo, or DigitalOcean) costing only $5–$10/month for unlimited workflow executions."
+            "text": "Businesses typically save 70% to 90% on monthly automation bills. While Zapier charges $299 to $1,000+ per month for 50,000 to 200,000 tasks, a self-hosted n8n instance on a $5 to $10/month VPS executes unlimited tasks and webhooks with zero marginal per-execution fees."
           }
         },
         {
           "@type": "Question",
-          "name": "What happens if a workflow errors out?",
+          "name": "Where does n8n run and who pays for the server?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We build automated error-trigger branches in every workflow that instantly dispatch notification alerts with execution IDs to your WhatsApp or Telegram channel."
+            "text": "We deploy n8n onto your own private Virtual Private Server (VPS) via Hetzner, Contabo, or DigitalOcean costing approximately $5 to $10/month. You retain 100% direct ownership of the hosting account and billing, guaranteeing that your proprietary customer data never passes through third-party multi-tenant clouds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can n8n connect to our existing apps like Shopify, HubSpot, and Google Sheets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. n8n features over 400 native community and enterprise integrations, including Shopify, WooCommerce, Stripe, HubSpot, Salesforce, Google Workspace, Airtable, PostgreSQL, and custom REST/GraphQL APIs via HTTP Request nodes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do AI Agent nodes work inside n8n workflows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "n8n natively supports LangChain AI agent nodes. We connect your choice of model (Claude 3.5 Sonnet, OpenAI GPT-4o, or local Ollama LLMs) to summarize incoming emails, extract tabular data from PDF invoices, route customer tickets by sentiment, or generate automated WhatsApp replies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if a workflow errors out or an API goes down?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every production workflow we architect includes an automated Error Trigger node. If any external endpoint fails or times out, the system automatically routes to a fallback branch and dispatches an instant diagnostic alert with the exact execution ID to your private Telegram or WhatsApp channel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you migrate our existing complex Zaps from Zapier to n8n?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We reverse engineer your existing multi-step Zaps and Make.com scenarios, replicate the trigger-action logic into optimized n8n workflow JSON pipelines, perform staging dry runs, and execute a zero-downtime cutover without dropping incoming webhooks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do we manage updates and server security for n8n?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We harden your n8n Docker deployment with automatic SSL certificate renewal (Let's Encrypt / Cloudflare), database encryption keys for stored credentials, UFW firewall configuration, and automated daily PostgreSQL database backups to external cloud storage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we own the workflow code and can we export it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, you own 100% of the workflow definitions. All n8n workflows are stored as portable JSON files that you can export, duplicate, version-control via Git, or migrate to any other Docker host at any time with zero vendor lock-in."
           }
         }
       ]
@@ -200,50 +248,145 @@
       color: var(--color-text-title);
       margin: 0 0 0.5rem;
     }
-    .pricing-cta-strip {
-      background: var(--bg-surface);
+
+    /* Three-Tier Transparent Pricing Cards */
+    .pricing-tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .tier-card {
+      background: var(--color-surface);
       border: 1.5px solid var(--color-border);
       border-radius: 12px;
-      padding: 1.5rem 1.75rem;
-      margin: 1.75rem 0;
+      padding: 1.75rem 1.5rem;
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      gap: 1.25rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .price-display {
-      font-size: 1.85rem;
+    .tier-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-primary);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .tier-card.popular {
+      border: 2px solid var(--brand-primary);
+      background: linear-gradient(180deg, rgba(3, 105, 161, 0.02) 0%, var(--color-surface) 100%);
+    }
+    .tier-tag {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .tier-title {
+      font-size: 1.2rem;
       font-weight: 800;
       color: var(--color-text-title);
+      margin: 0 0 0.35rem;
     }
-    .price-display span {
-      font-size: 0.88rem;
+    .tier-price {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--color-text-title);
+      margin: 0.5rem 0 0.25rem;
+    }
+    .tier-price span {
+      font-size: 0.85rem;
       font-weight: 500;
       color: var(--color-text-muted);
-      display: block;
-      margin-top: 0.15rem;
     }
-    .btn-main-order {
-      min-height: 48px;
+    .tier-desc {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+    .tier-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.5rem;
+      font-size: 0.86rem;
+      color: var(--color-text-body);
+      line-height: 1.6;
+    }
+    .tier-features li {
+      padding: 0.35rem 0 0.35rem 1.4rem;
+      position: relative;
+    }
+    .tier-features li svg {
+      position: absolute;
+      left: 0;
+      top: 0.45rem;
+      stroke: #047857;
+    }
+    .btn-tier {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--brand-primary);
-      color: #FFFFFF;
-      font-size: 1rem;
+      width: 100%;
+      min-height: 44px;
+      padding: 0.75rem 1.2rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      padding: 0.85rem 1.6rem;
       border-radius: 8px;
       text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
       transition: background 0.15s ease;
+      background: var(--bg-subtle);
+      color: var(--color-text-title);
+      border: 1px solid var(--color-border);
     }
-    .btn-main-order:hover {
+    .tier-card.popular .btn-tier {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      border: none;
+    }
+    .btn-tier:hover {
       background: #0284C7;
       color: #FFFFFF;
+    }
+
+    /* Security & Privacy Banner */
+    .security-guarantee-banner {
+      background: rgba(16, 185, 129, 0.05);
+      border: 1.5px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin: 2.5rem 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .security-pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+    .security-pillar svg {
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+    }
+    .security-pillar h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-text-title);
+      margin: 0 0 0.25rem;
+    }
+    .security-pillar p {
+      font-size: 0.82rem;
+      color: var(--color-text-body);
+      margin: 0;
+      line-height: 1.45;
     }
     
     /* Architectural Decision Card */
@@ -305,7 +448,7 @@
       outline: 2px solid var(--brand-primary);
       outline-offset: 2px;
     }
-    .btn-main-order:active {
+    .btn-tier:active {
       transform: scale(0.98);
     }
     .pill-badge {
@@ -314,7 +457,6 @@
     .pill-badge:hover {
       border-color: var(--brand-primary);
     }
-    
   </style>
 </head>
 
@@ -341,7 +483,7 @@
         <a href="../deals.html">Deals</a>
         <a href="../blog.html">Blog</a>
         <a href="../contact.html">Contact</a>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20n8n%20Autonomous%20Business%20Workflow%20Pipelines%20(Zapier%20Killer)." 
+        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20n8n%20Workflow%20Automation." 
            target="_blank" rel="noopener noreferrer" class="nav-cta" style="text-decoration:none;">
           <span>WhatsApp Concierge</span>
         </a>
@@ -353,112 +495,173 @@
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
       <a href="../index.html">Home</a> &gt; 
       <a href="../services.html">Services &amp; Packages</a> &gt; 
-      <a href="../services.html#automation">Business Process Automation</a> &gt; 
+      <a href="../services.html#ai">AI Solutions &amp; Automation</a> &gt; 
       <span aria-current="page">n8n Autonomous Business Workflow Pipelines (Zapier Killer)</span>
     </nav>
 
     <section class="service-detail-hero">
       <div style="font-size:0.8rem; font-weight:700; color:var(--brand-primary); text-transform:uppercase; letter-spacing:0.04em;">
-        Business Process Automation • 3–7 Days SLA
+        AI Solutions &amp; Automation • 5–10 Days SLA
       </div>
-      <h1 class="service-detail-title">n8n Autonomous Workflow Pipelines & Automation</h1>
+      <h1 class="service-detail-title">Self-Hosted n8n Workflow Automation Services in Pakistan (Zapier Migration)</h1>
 
       <article class="direct-answer-card" aria-labelledby="answer-header" itemscope itemtype="https://schema.org/Answer">
-        <h2 id="answer-header">How much do custom n8n automations cost and how much can a business save?</h2>
+        <h2 id="answer-header">How much do custom n8n automation setups cost and how do they replace Zapier?</h2>
         <p class="quick-answer" itemprop="text" style="margin:0; line-height:1.6; color:var(--color-text-body);">
-          Custom n8n workflow automation at AIDigiTools starts from <strong>Rs. 20,000 PKR ($120 USD)</strong> per pipeline. By migrating from Zapier to self-hosted n8n, businesses eliminate monthly task quotas and save between <strong>$1,500 and $6,000 USD per year</strong>. We build end-to-end autonomous workflows connecting webhooks, databases, CRMs, and AI reasoning nodes with full .json file ownership.
+          Custom n8n workflow automation from AIDigiTools starts from <strong>Rs. 20,000 PKR ($70 USD)</strong> setup. Deployed on your private VPS ($5/mo), self-hosted n8n gives you unlimited workflow runs, eliminates $300 to $1,000+ monthly Zapier bills, enables multi-agent LLM reasoning nodes, and protects customer privacy by keeping all data within your private infrastructure.
         </p>
       </article>
 
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.25rem;">
-        
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">ZERO ZAPIER TASK FEES</span>
-  
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">UNLIMITED WORKFLOW TASKS</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">ZERO ZAPIER BILLING TAX</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">LANGCHAIN AI AGENT NODES</span>
+        <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">DEAD-LETTER FAILOVER ALERTS</span>
+      </div>
+    </section>
 
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">100% EXPORTABLE .JSON</span>
-  
-
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">NATIVE AI AGENT NODES</span>
-  
-
-    <span class="pill-badge" style="display:inline-flex; align-items:center; background:var(--bg-surface); border:1px solid var(--color-border); border-radius:6px; padding:0.35rem 0.75rem; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-text-body);">PRIVATE ON-PREMISE DATA</span>
-  
+    <!-- SECTION: THREE TRANSPARENT PRICING TIERS -->
+    <section>
+      <div style="text-align:center; max-width:700px; margin:0 auto 1.5rem;">
+        <h2 style="font-size:1.6rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Transparent n8n Automation Pricing Tiers</h2>
+        <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">One-time engineering implementation with zero monthly platform lock-in. Settle locally in PKR or globally via Wise/Stripe.</p>
       </div>
 
-      <div class="pricing-cta-strip">
-        <div>
-          <div class="price-display">From Rs. 20,000 PKR <span>~$120 USD / Pipeline</span></div>
-          <div style="font-size:0.82rem; color:var(--color-text-muted); margin-top:0.25rem;">EasyPaisa, JazzCash, SadaPay, Bank IBFT, Wise &amp; USDT accepted</div>
+      <div class="pricing-tiers-grid">
+        <!-- Tier 1 -->
+        <div class="tier-card">
+          <div>
+            <div class="tier-title">Starter Pipeline</div>
+            <div class="tier-desc">Perfect for small teams seeking self-hosted VPS deployment and 1–3 core automation workflows.</div>
+            <div class="tier-price">Rs. 20,000 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:1rem;">~$70 USD • 3-5 Days Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Dedicated Docker n8n VPS Installation</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Automated SSL Certificate via Cloudflare</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Up to 3 Complete Business Workflows</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Google Sheets, CRM &amp; Webhook Linking</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Telegram / Email Error Catch Notification</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 14-Day Post-Delivery Warranty</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Starter%20n8n%20Pipeline%20(Rs.%2020%2C000%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Order Starter Pipeline →
+          </a>
         </div>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20n8n%20Autonomous%20Business%20Workflow%20Pipelines%20(Zapier%20Killer)%20(From%20Rs.%2020%2C000%20PKR).%20Please%20guide%20me." 
-           target="_blank" rel="noopener noreferrer" class="btn-main-order">
-          <span>Order via WhatsApp (+92 332 6861112) →</span>
-        </a>
+
+        <!-- Tier 2 -->
+        <div class="tier-card popular">
+          <div class="tier-tag">MOST POPULAR</div>
+          <div>
+            <div class="tier-title">Growth Automation Suite</div>
+            <div class="tier-desc">Complete Zapier replacement with AI agent nodes, complex routing, and multi-app orchestration.</div>
+            <div class="tier-price">Rs. 40,000 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--brand-primary); font-weight:600; margin-bottom:1rem;">~$145 USD • 5-7 Days Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Everything in Starter Pipeline</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Up to 8 Complex Multi-Step Pipelines</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> AI Agent Nodes (GPT-4o / Claude 3.5 Sonnet)</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Full Zapier / Make.com Migration Service</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Automated Daily Postgres Database Backups</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 30-Day Prompt Tuning &amp; SLA Support</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Growth%20n8n%20Automation%20Suite%20(Rs.%2040%2C000%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Order Growth Suite →
+          </a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="tier-card">
+          <div>
+            <div class="tier-title">Enterprise Auto-Scaling</div>
+            <div class="tier-desc">High-throughput queue architecture with Redis workers, custom JS nodes, and ERP/database synchronization.</div>
+            <div class="tier-price">Rs. 65,000 <span>PKR / one-time</span></div>
+            <div style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:1rem;">~$235 USD • 7-10 Days Delivery</div>
+            <ul class="tier-features">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Everything in Growth Automation Suite</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Unlimited Workflows &amp; Redis Queue Workers</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Custom Node Development &amp; Custom Webhooks</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Direct SQL/Postgres/Mongo Sync Pipelines</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Zero-Downtime High-Availability Setup</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> 60-Day Priority Engineering SLA</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20to%20order%20the%20Enterprise%20n8n%20Auto-Scaling%20(Rs.%2065%2C000%20PKR)." target="_blank" rel="noopener noreferrer" class="btn-tier">
+            Deploy Enterprise Cluster →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: TRIPLE SECURITY & PRIVACY GUARANTEE -->
+    <section class="security-guarantee-banner" aria-label="Security and Privacy Guarantee">
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div>
+          <h4>100% Client Server Ownership</h4>
+          <p>We deploy n8n onto your own cloud infrastructure (Hetzner, DigitalOcean, AWS). You own root access, encryption keys, and all workflow JSON code.</p>
+        </div>
+      </div>
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8l-8 8"/><path d="M8 8l8 8"/></svg>
+        <div>
+          <h4>Zero Per-Task Execution Fees</h4>
+          <p>Execute millions of webhooks, scheduled crons, and API calls without ever receiving a surcharge invoice. Only your standard ~$5/mo VPS cost applies.</p>
+        </div>
+      </div>
+      <div class="security-pillar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <div>
+          <h4>Encrypted Secret Storage</h4>
+          <p>Credentials and OAuth tokens are stored inside encrypted PostgreSQL tables using server-level encryption keys, ensuring enterprise-grade data security.</p>
+        </div>
       </div>
     </section>
 
     <!-- SECTION: ARCHITECTURAL DECISION MATRIX -->
     <section class="decision-matrix-card">
       <div class="matrix-eyebrow">ARCHITECTURAL SELECTION MATRIX</div>
-      <h2>Workflow Automation Framework Decision Matrix: n8n vs Make vs Zapier</h2>
-      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Standardized evaluation criteria based on production reliability, compliance, and total cost of ownership.</p>
+      <h2>Workflow Automation Matrix: Self-Hosted n8n vs Zapier vs Make.com</h2>
+      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0;">Technical comparison of data privacy, scaling costs, execution limits, and AI extensibility.</p>
       
       <div class="table-container">
         <table class="decision-table">
           <thead>
             <tr>
-              
-    <th style="width:28%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Automation Engine</th>
-  
-    <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Task / Execution Cost</th>
-  
-    <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Data Sovereignty</th>
-  
-    <th style="width:26%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Custom AI Capabilities</th>
-  
+              <th style="width:28%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Platform</th>
+              <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Execution Limits</th>
+              <th style="width:23%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Data Privacy</th>
+              <th style="width:26%; background:var(--bg-subtle); color:var(--color-text-title); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em;">Cost Structure</th>
             </tr>
           </thead>
           <tbody>
-            
-    <tr style="background:rgba(3, 105, 161, 0.03);">
-      <td style="font-weight:700; color:var(--brand-primary); font-size:0.9rem;">
-        <span class="badge-recommended" style="display:inline-block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:#ECFDF5; color:#047857; padding:0.18rem 0.45rem; border-radius:4px; margin-right:0.35rem; border:1px solid #A7F3D0;">Recommended</span>Self-Hosted n8n (Docker/VPS)
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">UNLIMITED executions ($0 task fees forever)</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">100% Private (Runs on your own Virtual Private Server)</td>
-      <td style="font-size:0.88rem; font-weight:600; color:#047857;">Native LangChain, vector store & LLM tool nodes</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        Make.com (Integromat)
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">Moderate ($9–$29/mo for 10k–40k operations)</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">Cloud-hosted on Make European/US servers</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Good visual builder; basic AI connector modules</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        Zapier Cloud
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">High ($20–$500/mo for restrictive task tiers)</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">All sensitive customer payloads pass through Zapier US servers</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">AI actions require separate proprietary credit tiers</td>
-    </tr>
-  
-
-    <tr style="">
-      <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">
-        Custom Python Scripts (Cron)
-      </td>
-      <td style="font-size:0.88rem; color:var(--color-text-body);">Zero license cost</td>
-      <td style="font-size:0.85rem; color:var(--color-text-muted);">100% Private on server</td>
-      <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">High maintenance: lacks visual error monitoring & retry queues</td>
-    </tr>
-  
+            <tr style="background:rgba(3, 105, 161, 0.03);">
+              <td style="font-weight:700; color:var(--brand-primary); font-size:0.9rem;">
+                <span class="badge-recommended" style="display:inline-block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:#ECFDF5; color:#047857; padding:0.18rem 0.45rem; border-radius:4px; margin-right:0.35rem; border:1px solid #A7F3D0;">Recommended</span>Self-Hosted n8n (AIDigiTools)
+              </td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">Unlimited executions (tied only to VPS hardware)</td>
+              <td style="font-size:0.85rem; color:#047857; font-weight:600;">100% Private (Runs on your dedicated server)</td>
+              <td style="font-size:0.88rem; font-weight:600; color:#047857;">One-time setup + ~$5–$10/mo VPS</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">Zapier</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">Strict task tiers (extra runs cost steep overage)</td>
+              <td style="font-size:0.85rem; color:var(--color-text-muted);">Third-party multi-tenant US cloud servers</td>
+              <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">$299–$1,000+/mo recurring cost</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">Make.com (Integromat)</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">Operations credits (loops consume multiple ops)</td>
+              <td style="font-size:0.85rem; color:var(--color-text-muted);">Third-party multi-tenant cloud servers</td>
+              <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">$29–$299+/mo based on volume</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--color-text-title); font-size:0.9rem;">Manual VA Data Entry</td>
+              <td style="font-size:0.88rem; color:var(--color-text-body);">Slow, human-paced, prone to typo errors</td>
+              <td style="font-size:0.85rem; color:var(--color-text-muted);">Internal staff access to customer data</td>
+              <td style="font-size:0.88rem; font-weight:600; color:var(--color-text-body);">Rs. 40,000–80,000/mo per human staff</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -469,120 +672,86 @@
       <div class="details-box">
         <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Scope of Work &amp; Deliverables</h2>
         <ul style="list-style:none; padding:0; margin:0;">
-          
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Architecture design and deployment of self-hosted n8n on Docker/VPS
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Multi-step workflow orchestration: Form intake → AI parsing → CRM sync → Invoicing
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Webhook handling, error catching, and instant Telegram/Slack alerts
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Zapier / Make.com migration with zero downtime during cutover
-    </li>
-  
-
-    <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Full documentation and video walkthrough of workflow logic
-    </li>
-  
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Hardened Docker VPS deployment with automatic HTTPS/SSL and reverse proxy
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> End-to-end migration of existing Zaps or Make.com scenarios into clean n8n workflows
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> LangChain AI Agent nodes integration for parsing invoices, documents, and emails
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Automated error-handling branches with Telegram/WhatsApp diagnostic alerts
+          </li>
+          <li style="padding:0.45rem 0 0.45rem 1.4rem; position:relative; font-size:0.9rem; color:var(--color-text-body); line-height:1.5;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:0; top:0.55rem;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Complete JSON workflow export and full root server credential handover
+          </li>
         </ul>
       </div>
 
       <div class="details-box">
         <h2 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Execution &amp; Handover Process</h2>
         <ol style="padding-left:1.25rem; margin:0; line-height:1.7; font-size:0.9rem; color:var(--color-text-body);">
-          <li><strong>Step 1 (Intake):</strong> Send project specifications or document to our WhatsApp desk (+92 332 6861112).</li>
-          <li><strong>Step 2 (Settlement):</strong> Settle the transparent PKR or USD quote locally via EasyPaisa, JazzCash, SadaPay, or Stripe/Wise.</li>
-          <li><strong>Step 3 (Engineering):</strong> Our technical or editorial desk processes your order within the guaranteed SLA window (3–7 Days SLA).</li>
-          <li><strong>Step 4 (Handover):</strong> Receive your verified deliverable, telemetry report, or Git repository with post-delivery warranty support.</li>
+          <li><strong>Step 1 (Audit):</strong> Send list of existing Zaps or desired automation flows to our WhatsApp desk (+92 332 6861112).</li>
+          <li><strong>Step 2 (Settlement):</strong> Confirm project tier and settle locally in PKR via EasyPaisa, JazzCash, SadaPay, or IBFT.</li>
+          <li><strong>Step 3 (Deployment):</strong> We provision your VPS, deploy n8n with SSL, and build tested workflows within 5–10 days.</li>
+          <li><strong>Step 4 (Handover):</strong> We conduct live payload validation, hand over server root credentials, and activate 30-day warranty.</li>
         </ol>
       </div>
     </section>
 
-    <!-- SECTION: BENCHMARK COMPARISON MATRIX -->
-    <section style="margin:2.5rem 0;">
-      <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.4rem;">Self-Hosted n8n vs Recurring Zapier Subscription</h2>
-      <p style="font-size:0.92rem; color:var(--color-text-muted); margin:0 0 1.25rem;">Side-by-side comparison illustrating why verified engineering standards outperform unmanaged alternatives.</p>
-      
-      <div class="table-container">
-        <table class="decision-table">
-          <thead>
-            <tr>
-              <th style="width:25%; background:var(--bg-subtle);">Dimension</th>
-              <th style="width:40%; background:var(--bg-subtle); color:#047857;">Self-Hosted n8n via AIDigiTools</th>
-              <th style="width:35%; background:var(--bg-subtle); color:var(--color-text-muted);">Cloud Zapier Subscriptions</th>
-            </tr>
-          </thead>
-          <tbody>
-            
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Task / Execution Cost</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">UNLIMITED executions ($0 task fees forever)</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Charges $100–$500/mo for 20k–50k tasks</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Data Privacy</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Runs on your private VPS; client data never leaves server</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Data passes through third-party US cloud servers</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">AI Capabilities</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">Native LangChain, vector store, and LLM nodes built-in</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Limited AI actions requiring separate paid credits</td>
-    </tr>
-  
-
-    <tr>
-      <td style="font-weight:600; color:var(--color-text-title); font-size:0.9rem;">Ownership</td>
-      <td style="color:#047857; font-weight:600; background:var(--accent-emerald-light); font-size:0.9rem;">You own the full .json workflow configuration</td>
-      <td style="color:var(--color-text-muted); font-size:0.88rem;">Locked inside Zapier platform</td>
-    </tr>
-  
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- SECTION: FAQS -->
+    <!-- SECTION: 8 COMPREHENSIVE FAQS -->
     <section style="margin:2.5rem 0;">
       <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-text-title); margin:0 0 1rem;">Frequently Asked Questions</h2>
       
-    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-      <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Where does n8n run?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We deploy n8n onto your own lightweight Virtual Private Server (e.g. Hetzner, Contabo, or DigitalOcean) costing only $5–$10/month for unlimited workflow executions.</p>
-    </div>
-  
-
-    <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
-      <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What happens if a workflow errors out?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We build automated error-trigger branches in every workflow that instantly dispatch notification alerts with execution IDs to your WhatsApp or Telegram channel.</p>
-    </div>
-  
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How much money can self-hosted n8n save compared to Zapier?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Businesses typically save 70% to 90% on monthly automation bills. While Zapier charges $299 to $1,000+ per month for 50,000 to 200,000 tasks, a self-hosted n8n instance on a $5 to $10/month VPS executes unlimited tasks and webhooks with zero marginal per-execution fees.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Where does n8n run and who pays for the server?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We deploy n8n onto your own private Virtual Private Server (VPS) via Hetzner, Contabo, or DigitalOcean costing approximately $5 to $10/month. You retain 100% direct ownership of the hosting account and billing, guaranteeing that your proprietary customer data never passes through third-party multi-tenant clouds.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can n8n connect to our existing apps like Shopify, HubSpot, and Google Sheets?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes. n8n features over 400 native community and enterprise integrations, including Shopify, WooCommerce, Stripe, HubSpot, Salesforce, Google Workspace, Airtable, PostgreSQL, and custom REST/GraphQL APIs via HTTP Request nodes.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How do AI Agent nodes work inside n8n workflows?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">n8n natively supports LangChain AI agent nodes. We connect your choice of model (Claude 3.5 Sonnet, OpenAI GPT-4o, or local Ollama LLMs) to summarize incoming emails, extract tabular data from PDF invoices, route customer tickets by sentiment, or generate automated WhatsApp replies.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">What happens if a workflow errors out or an API goes down?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Every production workflow we architect includes an automated Error Trigger node. If any external endpoint fails or times out, the system automatically routes to a fallback branch and dispatches an instant diagnostic alert with the exact execution ID to your private Telegram or WhatsApp channel.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Can you migrate our existing complex Zaps from Zapier to n8n?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes. We reverse engineer your existing multi-step Zaps and Make.com scenarios, replicate the trigger-action logic into optimized n8n workflow JSON pipelines, perform staging dry runs, and execute a zero-downtime cutover without dropping incoming webhooks.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">How do we manage updates and server security for n8n?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">We harden your n8n Docker deployment with automatic SSL certificate renewal (Let's Encrypt / Cloudflare), database encryption keys for stored credentials, UFW firewall configuration, and automated daily PostgreSQL database backups to external cloud storage.</p>
+      </div>
+      <div class="faq-item" style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:10px; margin-bottom:0.75rem; padding:1.25rem 1.5rem;">
+        <h3 style="font-size:1.05rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.4rem;">Do we own the workflow code and can we export it?</h3>
+        <p style="font-size:0.92rem; color:var(--color-text-body); line-height:1.6; margin:0;">Yes, you own 100% of the workflow definitions. All n8n workflows are stored as portable JSON files that you can export, duplicate, version-control via Git, or migrate to any other Docker host at any time with zero vendor lock-in.</p>
+      </div>
     </section>
 
     <!-- SECTION: RETURN TO HUB -->
     <section style="background:var(--bg-surface); border:1.5px solid var(--color-border); border-radius:12px; padding:2rem; text-align:center; margin:3rem 0;">
-      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Need a Custom Scope or Bundled Package?</h3>
-      <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Explore our complete catalog of 16 digital domains or choose an all-in-one bundled package to save up to 40% on overall project cost.</p>
+      <h3 style="font-size:1.3rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.5rem;">Ready to Eliminate Your Monthly Zapier Bill?</h3>
+      <p style="font-size:0.92rem; color:var(--color-text-body); max-width:600px; margin:0 auto 1.25rem;">Combine n8n automation with WhatsApp Business and AI Voice Phone Agents for a completely self-running business engine.</p>
       <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
-        <a href="../services.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem;">
-          View All Services &amp; Bundled Packages →
+        <a href="whatsapp-automation.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600;">
+          Explore WhatsApp Automation →
         </a>
-        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20have%20a%20custom%20service%20inquiry." target="_blank" rel="noopener noreferrer" class="btn-main-order" style="font-size:0.92rem;">
-          Custom Project Consultation
+        <a href="ai-voice-agents.html" class="btn-main-order" style="background:var(--bg-subtle); color:var(--color-text-title); border:1px solid var(--color-border); font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600;">
+          Explore AI Voice Agents →
+        </a>
+        <a href="https://wa.me/923326861112?text=Hi%20AIDigiTools%2C%20I%20want%20a%20free%20Zapier%20migration%20consultation." target="_blank" rel="noopener noreferrer" class="btn-main-order" style="font-size:0.92rem; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600; background:var(--brand-primary); color:#FFFFFF;">
+          Free Migration Consultation
         </a>
       </div>
     </section>
@@ -597,11 +766,11 @@
       <div>
         <h4 style="font-size:0.92rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Related Services</h4>
         <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem; line-height:1.8;">
-          <li><a href="turnitin-plagiarism-report.html" style="color:var(--color-text-body); text-decoration:none;">Turnitin Similarity Check</a></li>
-          <li><a href="google-play-20-testers.html" style="color:var(--color-text-body); text-decoration:none;">Google Play 20-Testers QA</a></li>
+          <li><a href="whatsapp-automation.html" style="color:var(--color-text-body); text-decoration:none;">WhatsApp Business AI Agent</a></li>
           <li><a href="ai-voice-agents.html" style="color:var(--color-text-body); text-decoration:none;">AI Voice Phone Agents</a></li>
-          <li><a href="n8n-workflow-automation.html" style="color:var(--color-text-body); text-decoration:none;">n8n Workflow Automation</a></li>
-          <li><a href="launch-package.html" style="color:var(--color-text-body); text-decoration:none;">Launch Startup Package</a></li>
+          <li><a href="ai-business-brain.html" style="color:var(--color-text-body); text-decoration:none;">AI Business Brain (Private RAG)</a></li>
+          <li><a href="coolify-docker-vps.html" style="color:var(--color-text-body); text-decoration:none;">Coolify &amp; Docker VPS PaaS</a></li>
+          <li><a href="saas-cost-optimization.html" style="color:var(--color-text-body); text-decoration:none;">SaaS Stack Cost Optimization</a></li>
         </ul>
       </div>
       <div>
