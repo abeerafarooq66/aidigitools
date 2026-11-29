@@ -320,6 +320,23 @@ Whenever you update code, templates, or pricing:
 2. Commit and push to Git.
 3. Run `node scripts/submit_indexnow.js`. Bing, Yandex, and IndexNow partners re-crawl within hours.
 
+### 4. Microsoft Clarity Behavioral Telemetry (Heatmaps & Session Recording)
+Microsoft Clarity provides free, enterprise-grade behavioral analytics (click tracking, scroll heatmaps, rage-clicks, and full session replays). Because Clarity is natively connected with Bing Webmaster Tools, it provides direct behavioral engagement signals to search algorithms:
+1. Navigate to `https://clarity.microsoft.com/projects` and create project (Name, URL, Category).
+2. Obtain the Clarity Project ID (e.g. `zl2t5by8jn`).
+3. Inject the tracking tag into the `<head>` of all HTML files:
+```html
+<link rel="preconnect" href="https://www.clarity.ms">
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "zl2t5by8jn");
+</script>
+```
+4. Clarity automatically syncs user engagement data to your Bing Webmaster dashboard.
+
 ---
 
 ## 9. AUTOMATED CI/CD QUALITY GATES & VERIFICATION SCRIPTS
