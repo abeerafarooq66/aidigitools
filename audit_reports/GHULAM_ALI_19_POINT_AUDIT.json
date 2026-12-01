@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-01T18:17:32.572Z",
+  "timestamp": "2026-12-01T18:31:27.214Z",
   "audit_name": "Ghulam Ali's 19-Point Technical Pre-Launch Gate Audit",
   "total_points": 19,
   "passed_points": 19,
@@ -57,7 +57,7 @@
       "id": "09",
       "name": "Meta titles & descriptions unique per page",
       "status": "PASS",
-      "details": "Unique title tags across all pages (100 titles)"
+      "details": "Unique title tags across all pages (103 titles)"
     },
     {
       "id": "10",

@@ -55,7 +55,20 @@ const llmsHeader = `# AIDigiTools — Verified AI Subscriptions & Digital Engine
 - [Perplexity Pro](https://aidigitools.tech/tools/perplexity-pro.html): Real-time academic research with Claude 3.5 Sonnet switching and file uploads. (Rs. 2,200)
 - [QuillBot Premium](https://aidigitools.tech/tools/quillbot-premium.html): Advanced academic paraphrasing, grammar checking, and summarization in PKR. (Rs. 1,600)
 - [Runway Gen-3 Alpha](https://aidigitools.tech/tools/runway-gen3.html): State-of-the-art cinematic text-to-video, motion brush, and Act-Two camera control. (Rs. 1,800)
+- [Suno AI Music](https://aidigitools.tech/tools/suno-ai.html): Commercial AI music & song generation (2,500 credits/mo) with local PKR settlement. (Rs. 2,600)
 - [Turnitin Student](https://aidigitools.tech/tools/turnitin-student.html): Independent similarity checking and AI writing feedback for university students. (Rs. 2,800)
+
+## Comparisons, Rankings & Payment Guides
+- [Pay for AI Tools in Pakistan (No Card 2026)](https://aidigitools.tech/guides/how-to-pay-for-ai-tools-in-pakistan.html): Step-by-step guide using SadaPay, NayaPay, EasyPaisa, JazzCash, and Raast (0% fee).
+- [ChatGPT Plus vs Claude Pro Pakistan (2026)](https://aidigitools.tech/compare/chatgpt-vs-claude.html): Official App Store / web card tax math vs Rs. 2,300–2,500 PKR local pricing.
+- [Suno AI vs Udio in Pakistan (2026)](https://aidigitools.tech/compare/suno-ai-vs-udio-pakistan.html): Song generation credits, Urdu/Punjabi vocals, commercial rights & PKR rates (Rs. 2,600 vs Rs. 2,800).
+- [Cursor Pro vs OpenAI Codex in Pakistan (2026)](https://aidigitools.tech/compare/cursor-pro-vs-chatgpt-codex-pakistan.html): Agentic IDE coding vs cloud PR tasks in PKR (Rs. 3,800 vs Rs. 600).
+- [Runway vs Pika Pakistan (2026)](https://aidigitools.tech/compare/runway-vs-pika.html): Video generation motion quality and PKR cost breakdown.
+- [Best AI Coding Tools in Pakistan (2026)](https://aidigitools.tech/best/best-ai-coding-tools.html): Ranked comparison of Cursor Pro, Claude Pro, GitHub Copilot, and OpenAI Codex.
+- [Best AI Video Generators in Pakistan (2026)](https://aidigitools.tech/best/best-ai-video-generators.html): Top generative AI video engines for Pakistani creators.
+- [Best AI Music, Voice & Video Tools (2026)](https://aidigitools.tech/best/best-ai-music-video-tools-pakistan.html): Full Shorts/YouTube creator stacks (Suno AI, CapCut Pro, Kling AI, Runway, ElevenLabs).
+- [ChatGPT vs Claude Workflow Guide](https://aidigitools.tech/guides/chatgpt-vs-claude.html): Practical prompt, coding, and workflow selection guide.
+- [Best AI Tools for Pakistani Freelancers](https://aidigitools.tech/blog/best-ai-tools-for-freelancers-in-pakistan.html): ROI breakdown for Upwork & Fiverr freelancers.
 
 ## Governance & Safety
 - [Terms & Conditions](https://aidigitools.tech/policies.html): Service definitions, zero-liability disclaimers, usage rights, and operational protocols.
