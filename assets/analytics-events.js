@@ -63,7 +63,7 @@
   function trackQuickOrderOpen(btnEl) {
     if (!btnEl) return;
     var onclickAttr = btnEl.getAttribute('onclick') || '';
-    var match = onclickAttr.match(/openQuickOrderModal\('([^']+)'\)/);
+    var match = onclickAttr.match(/openQuickOrderModal\(['"]([^'"]+)['"]/);
     var toolSlug = match ? match[1] : (btnEl.getAttribute('data-tool') || 'general');
 
     if (typeof gtag === 'function') {
@@ -99,15 +99,15 @@
 
   // Document-level event delegation (captures dynamically created elements from cart.js / simulator)
   document.addEventListener('click', function (e) {
-    var waLink = e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
-    if (waLink) {
-      trackWaCheckout(waLink);
+    var qoBtn = e.target.closest('[onclick*="openQuickOrderModal"], .btn-quick-order');
+    if (qoBtn) {
+      trackQuickOrderOpen(qoBtn);
       return;
     }
 
-    var qoBtn = e.target.closest('button[onclick*="openQuickOrderModal"], .btn-quick-order, .nav-cta[onclick*="openQuickOrderModal"]');
-    if (qoBtn) {
-      trackQuickOrderOpen(qoBtn);
+    var waLink = e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+    if (waLink) {
+      trackWaCheckout(waLink);
       return;
     }
   }, true);

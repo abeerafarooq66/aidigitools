@@ -98,7 +98,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   <a href="#main" class="skip-link">Skip to main content</a>
   <header>
     <div class="container nav-wrapper">
-      <a href="index.html" class="logo" aria-label="AIDigiTools Home">
+      <a href="/" class="logo" aria-label="AIDigiTools Home">
         <svg class="logo-brand-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect x="2" y="2" width="36" height="36" rx="10" fill="#0F172A"/>
           <path d="M11 28L17.5 11H21L27.5 28H24.2L22.6 23.6H15.9L14.3 28H11ZM16.8 21H21.7L19.25 14.2L16.8 21Z" fill="#FFFFFF"/>
@@ -111,7 +111,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         </span>
       </a>
       <nav>
-        <a href="index.html#products">Products</a>
+        <a href="/#products">Products</a>
         <a href="services.html" style="font-weight:600; color:var(--brand-primary);">Services &amp; Packages</a>
         <a href="deals.html">Deals</a>
         <a href="shipping-policy.html">Delivery</a>
@@ -158,7 +158,7 @@ const privacyHtml = getHead(
 ) + `
     <nav class="breadcrumbs" aria-label="Breadcrumb" style="margin-bottom:1.5rem;">
       <ol style="display:flex; gap:0.5rem; list-style:none; padding:0; font-size:0.82rem; color:var(--color-text-muted);">
-        <li><a href="index.html" style="color:var(--color-text-body);">Home</a> /</li>
+        <li><a href="/" style="color:var(--color-text-body);">Home</a> /</li>
         <li><span aria-current="page">Privacy Policy</span></li>
       </ol>
     </nav>
@@ -214,7 +214,7 @@ const termsHtml = getHead(
 ) + `
     <nav class="breadcrumbs" aria-label="Breadcrumb" style="margin-bottom:1.5rem;">
       <ol style="display:flex; gap:0.5rem; list-style:none; padding:0; font-size:0.82rem; color:var(--color-text-muted);">
-        <li><a href="index.html" style="color:var(--color-text-body);">Home</a> /</li>
+        <li><a href="/" style="color:var(--color-text-body);">Home</a> /</li>
         <li><span aria-current="page">Terms of Service</span></li>
       </ol>
     </nav>
@@ -267,7 +267,7 @@ const warrantyHtml = getHead(
 ) + `
     <nav class="breadcrumbs" aria-label="Breadcrumb" style="margin-bottom:1.5rem;">
       <ol style="display:flex; gap:0.5rem; list-style:none; padding:0; font-size:0.82rem; color:var(--color-text-muted);">
-        <li><a href="index.html" style="color:var(--color-text-body);">Home</a> /</li>
+        <li><a href="/" style="color:var(--color-text-body);">Home</a> /</li>
         <li><span aria-current="page">Warranty &amp; Refunds</span></li>
       </ol>
     </nav>

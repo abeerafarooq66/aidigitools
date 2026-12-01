@@ -685,7 +685,7 @@ const newServicesHtml = `<!DOCTYPE html>
   <!-- HEADER -->
   <header>
     <div class="container nav-wrapper">
-      <a href="index.html" class="logo" aria-label="AIDigiTools Home">
+      <a href="/" class="logo" aria-label="AIDigiTools Home">
         <svg class="logo-brand-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect x="2" y="2" width="36" height="36" rx="10" fill="#0F172A" />
           <path d="M11 28L17.5 11H21L27.5 28H24.2L22.6 23.6H15.9L14.3 28H11ZM16.8 21H21.7L19.25 14.2L16.8 21Z" fill="#FFFFFF" />
@@ -698,7 +698,7 @@ const newServicesHtml = `<!DOCTYPE html>
         </span>
       </a>
       <nav>
-        <a href="index.html#products">AI Tools Directory</a>
+        <a href="/#products">AI Tools Directory</a>
         <a href="services.html" class="active" style="color:var(--brand-primary); font-weight:700;">Services &amp; Packages</a>
         <a href="deals.html">Deals</a>
         <a href="blog.html">Blog</a>

@@ -7,13 +7,15 @@ count = 0
 for hf in html_files:
     txt = hf.read_text(encoding="utf-8")
     new_txt = txt
-    new_txt = new_txt.replace('href="../index.html"', 'href="../"')
     new_txt = new_txt.replace('href="../index.html#', 'href="../#')
-    
-    # In root pages, replace href="index.html" with href="/" or href="./"
-    if hf.parent == ROOT and hf.name != "index.html":
-        new_txt = new_txt.replace('href="index.html"', 'href="./"')
-        new_txt = new_txt.replace('href="index.html#', 'href="./#')
+    new_txt = new_txt.replace('href="../index.html"', 'href="../"')
+    new_txt = new_txt.replace('href="/index.html#', 'href="/#')
+    new_txt = new_txt.replace('href="/index.html"', 'href="/"')
+
+    # In root pages (including index.html and 404.html), replace href="index.html" with canonical "/"
+    if hf.parent == ROOT:
+        new_txt = new_txt.replace('href="index.html#', 'href="/#')
+        new_txt = new_txt.replace('href="index.html"', 'href="/"')
 
     if new_txt != txt:
         hf.write_text(new_txt, encoding="utf-8")
