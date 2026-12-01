@@ -2168,6 +2168,29 @@ if (typeof gtag === 'function') {
   gtag('event', 'select_payment_rail', railParams);
 }
 };
+function getAttributionSource() {
+  var src = '';
+  try {
+    var sp = new URLSearchParams(window.location.search || '');
+    var utm = sp.get('utm_source');
+    if (utm) {
+      src = utm.replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 32);
+    } else if (document.referrer) {
+      var refHost = new URL(document.referrer).hostname.replace(/^www\./, '');
+      if (refHost && refHost.indexOf('aidigitools.tech') === -1) {
+        src = refHost.slice(0, 32);
+      }
+    }
+    if (src) {
+      sessionStorage.setItem('aidigitools_src', src);
+    } else {
+      src = sessionStorage.getItem('aidigitools_src') || 'direct';
+    }
+  } catch (e) {
+    src = src || 'direct';
+  }
+  return src || 'direct';
+}
 function updateCartSummary() {
 if (!currentTool) return;
 var unitPkr = currentPlan ? currentPlan.price_pkr : currentTool.starting_price_pkr;
@@ -2194,14 +2217,15 @@ if (discountEl) discountEl.textContent = "- Rs. " + discountPkr.toLocaleString()
 if (totalPkrEl) totalPkrEl.textContent = "Rs. " + pricePkr.toLocaleString() + " PKR";
 if (totalUsdEl) totalUsdEl.textContent = "(~$" + priceUsd.toFixed(2) + " USD)";
 var isHeld = HELD_PRODUCTS.indexOf(currentTool.slug || '') !== -1;
+var refTag = "[REF: " + (currentTool.slug || 'tool') + " | " + getAttributionSource() + "]";
 var waMsg;
 if (isHeld) {
-waMsg = "Hi AIDigiTools, I am inquiring about current availability and compliance terms for " + currentTool.name + " (" + planTitle + " - " + duration + "). (Inquiry only; not an order confirmation).";
+waMsg = "Hi AIDigiTools, I am inquiring about current availability and compliance terms for " + currentTool.name + " (" + planTitle + " - " + duration + "). (Inquiry only; not an order confirmation). " + refTag;
 if (checkoutBtn) {
 checkoutBtn.textContent = "Inquire on WhatsApp";
 }
 } else {
-waMsg = "Hi AIDigiTools, I want to order " + currentTool.name + " (" + planTitle + " - " + duration + ") for Rs. " + pricePkr.toLocaleString() + " PKR (~$" + priceUsd.toFixed(2) + " USD). I prefer paying via " + currentPaymentRail + ". Please confirm availability and share payment details.";
+waMsg = "Hi AIDigiTools, I want to order " + currentTool.name + " (" + planTitle + " - " + duration + ") for Rs. " + pricePkr.toLocaleString() + " PKR (~$" + priceUsd.toFixed(2) + " USD). I prefer paying via " + currentPaymentRail + ". Please confirm availability and share payment details. " + refTag;
 if (checkoutBtn) {
 checkoutBtn.textContent = "Continue to WhatsApp Order →";
 }
