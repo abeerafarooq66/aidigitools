@@ -9,7 +9,7 @@ const liveDeskBarHtml = `
     <div class="agency-live-desk-bar" role="region" aria-label="Agency Desk Status">
       <div class="desk-status-indicator">
         <span class="live-pulse-dot" aria-hidden="true"></span>
-        <span class="desk-status-text">Technical &amp; Editorial Desk Active • Islamabad (PKT)</span>
+        <span class="desk-status-text">Technical &amp; Editorial Desk Active • Muzaffargarh (PKT)</span>
       </div>
       <div class="desk-sla-badge">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>

@@ -95,7 +95,7 @@ class LLMsSync:
             "",
             "## Operational Rails & Corporate Identity",
             "- [About Company](https://aidigitools.tech/about.html): Founding mission, digital concierge model, and customer support standards.",
-            "- [Customer Help Desk](https://aidigitools.tech/contact.html): Real human assistance in Islamabad via WhatsApp (+92 332 6861112) and email (support@aidigitools.tech).",
+            "- [Customer Help Desk](https://aidigitools.tech/contact.html): Real human assistance from Muzaffargarh via WhatsApp (+92 332 6861112) and email (support@aidigitools.tech).",
             "- [Digital Delivery Policy & SLA](https://aidigitools.tech/shipping-policy.html): Free electronic delivery (Rs. 0) with a 15-minute target fulfillment.",
             "- [Payment Rails & Protection](https://aidigitools.tech/policies.html#payments): EasyPaisa, JazzCash, SadaPay, Raast, Bank IBFT, Wise, and Crypto USDT.",
             "- [Replacement Warranty](https://aidigitools.tech/policies.html#refunds): 30-day replacement warranty policy (account replacement support for access disruption; refunds not provided once credentials are issued).",

@@ -11,17 +11,20 @@ contact_content = contact_path.read_text(encoding="utf-8")
 old_schema_addr = '''      "address": {
         "@type": "PostalAddress",
         "streetAddress": "Suite 402, Level 4, Tech Innovation Hub, Sector F-7",
-        "addressLocality": "Islamabad",
+        "addressLocality": "Muzaffargarh",
         "addressRegion": "ICT",
         "postalCode": "44000",
         "addressCountry": "PK"
       },'''
 
 new_schema_addr = '''      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Islamabad",
-        "addressCountry": "PK"
-      },'''
+          "@type": "PostalAddress",
+          "streetAddress": "Fazalabad, Post Office Khas Shah Jamal",
+          "addressLocality": "Muzaffargarh",
+          "addressRegion": "Punjab",
+          "postalCode": "34200",
+          "addressCountry": "PK"
+        },'''
 
 contact_content = contact_content.replace(old_schema_addr, new_schema_addr)
 
@@ -39,7 +42,7 @@ new_card = '''      <div class="card">
         <h2>Digital Operations Help Desk</h2>
         <p>100% online software subscription desk serving Pakistan and worldwide customers:</p>
         <p style="color:var(--accent-gold); font-weight:600; margin-top:0.5rem;">
-          Online Marketplace Operations, Islamabad, Pakistan
+          Fazalabad, Post Office Khas Shah Jamal, Muzaffargarh, Punjab 34200, Pakistan
         </p>
         <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.5rem;">Customer Support Hours: Monday – Sunday, 09:00 AM – 11:00 PM PKT (Digital Delivery within 15 minutes)</p>
       </div>'''
@@ -53,7 +56,7 @@ aff_path = ROOT / "affiliate-disclosure.html"
 aff_content = aff_path.read_text(encoding="utf-8")
 aff_content = aff_content.replace(
     "<p><strong>Office:</strong> Floor 3, Blue Area, Sector F-7, Islamabad, Pakistan</p>",
-    "<p><strong>Operations:</strong> Online Digital Software Marketplace, Islamabad, Pakistan</p>"
+    "<p><strong>Operations:</strong> Muzaffargarh, Punjab 34200, Pakistan</p>"
 )
 aff_path.write_text(aff_content, encoding="utf-8")
 print("[OK] affiliate-disclosure.html updated: fictional floor/blue area removed!")
@@ -64,7 +67,7 @@ tool_count = 0
 for tf in tools_dir.glob("*.html"):
     txt = tf.read_text(encoding="utf-8")
     new_txt = txt.replace(
-        "Registered software license aggregator based in Islamabad, Pakistan.",
+        "Registered software license aggregator based in Muzaffargarh, Punjab, Pakistan.",
         "Online AI software marketplace serving Pakistan and worldwide."
     )
     if new_txt != txt:
@@ -78,7 +81,7 @@ gen_path = ROOT / "scripts" / "generate_30_tools.py"
 if gen_path.exists():
     gen_txt = gen_path.read_text(encoding="utf-8")
     gen_txt = gen_txt.replace(
-        "Registered software license aggregator based in Islamabad, Pakistan.",
+        "Registered software license aggregator based in Muzaffargarh, Punjab, Pakistan.",
         "Online AI software marketplace serving Pakistan and worldwide."
     )
     gen_path.write_text(gen_txt, encoding="utf-8")

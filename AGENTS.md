@@ -11,7 +11,7 @@
 
 - **Domain**: `aidigitools.tech`
 - **Business**: Premier localized AI software marketplace, AI video tools, creative suites, and intelligence hub serving Pakistan and worldwide.
-- **Operations Model**: 100% genuine online digital marketplace desk based in Islamabad, Pakistan, serving domestic and international customers with instant WhatsApp order routing (`03326861112` / `+92 332 6861112`).
+- **Operations Model**: 100% genuine online digital marketplace desk based in Muzaffargarh, Punjab, Pakistan, serving domestic and international customers with instant WhatsApp order routing (`03326861112` / `+92 332 6861112`).
 - **Core Value Proposition**: Transparent PKR & USD pricing, verified domestic payment rails (EasyPaisa, JazzCash, SadaPay, NayaPay, Raast, Bank IBFT), global settlement (Wise, Binance Pay / Crypto USDT, Payoneer), 15-minute delivery SLA, and 30-day replacement warranty.
 - **Dual Engine Architecture**: Engine A (49+ Self-Service AI Subscriptions) + Engine B (Full-Stack Digital, AI & Automation Services Hub at `/services.html` offering Turnitin No-Repository reports, Google Play 20-testers QA, custom web/app dev, AI voice agents, n8n automations, and 5 turnkey bundled packages).
 - **Primary Goal**: Top-tier Google Search rankings + Google AI Overviews & AI Mode citations + Bing/Perplexity/ChatGPT retrieval + high-converting authentic user experience.
@@ -180,7 +180,7 @@ Every tool page must address the 5 essential branches of user intent:
 - **Above-The-Fold Reseller Notice**: Every tool page must feature a prominent informational badge stating:
   > *"Independent Reseller & Service Desk: AIDigiTools is an independent subscription concierge and digital marketplace. All product names, logos, and trademarks belong to their respective owners. We are not directly affiliated with or endorsed by upstream tool providers."*
 - **Prohibited Account-Sharing Terminology**: Zero usage of terms such as "shared slot", "profile PIN", "cracked account", or "edu pack". All items are strictly characterized as "Subscription Activation Service", "Workspace Seat", or "Verified Account Concierge".
-- **Genuine Business Operations**: Never state fictional physical addresses. Represent the business honestly as an *"Online Digital Operations Desk, Islamabad & Nationwide Digital Service, Pakistan"*.
+- **Genuine Business Operations**: Never state fictional physical addresses. Represent the business honestly as an *"Online Digital Operations Desk, Muzaffargarh, Punjab & Nationwide Digital Service, Pakistan"*.
 
 ---
 

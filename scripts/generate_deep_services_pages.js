@@ -1450,7 +1450,7 @@ ${jsonLd}
       </div>
     </div>
     <div class="container" style="border-top:1px solid var(--color-border-subtle); padding-top:1.5rem; text-align:center; font-size:0.8rem; color:var(--color-text-muted);">
-      © 2026 AIDigiTools. All rights reserved. Professional digital agency &amp; AI transformation concierge in Islamabad, Pakistan.
+      © 2026 AIDigiTools. All rights reserved. Professional digital agency &amp; AI transformation concierge in Muzaffargarh, Punjab, Pakistan.
     </div>
   </footer>
 </body>

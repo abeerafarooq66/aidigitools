@@ -67,7 +67,7 @@ To prevent search engine confusion, ranking cannibalization, and duplicate conte
 #### `about.html` — https://aidigitools.tech/about.html
 - **Primary Target Keyword:** `AIDigiTools Operations Desk & Company Mission`
 - **Search Intent Classification:** Navigational / Trust & Verification (Branded, Local)
-- **Secondary & Semantic Queries:** `AIDigiTools Islamabad desk`, `AI DigiTools legitimate reseller`, `Pakistani digital concierge service`, `independent software broker`
+- **Secondary & Semantic Queries:** `AIDigiTools Muzaffargarh desk`, `AI DigiTools legitimate reseller`, `Pakistani digital concierge service`, `independent software broker`
 - **People Also Ask (PAA) Questions:** "Who owns AIDigiTools?", "Where is AIDigiTools located in Islamabad?", "Is AIDigiTools an official software partner?"
 - **Evidence Source & Research Grounding:** Brand entity reconciliation; knowledge graph grounding requirements.
 - **Demand & Difficulty Metrics:** Search Volume: [BRANDED TARGET] • Competition: Zero (Exact Brand Match) • Difficulty: Very Low

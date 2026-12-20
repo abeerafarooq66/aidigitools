@@ -19,7 +19,7 @@
    - Use compliant software industry phrasing: "Subscription Activation Service", "Workspace Seat", "Verified Account Concierge".
 2. **Fake Physical Storefronts**:
    - Never fabricate physical suite or commercial office numbers in shopping feeds or contact pages.
-   - Accurately describe the business as an *"Online Digital Operations Desk, Islamabad & Nationwide Digital Service, Pakistan"*.
+   - Accurately describe the business as an *"Online Digital Operations Desk, Muzaffargarh, Punjab & Nationwide Digital Service, Pakistan"*.
 3. **Transparent Payment & Refund Disclosure**:
    - Provide clear refund, return, and warranty policies on every product card and dedicated policy document.
 

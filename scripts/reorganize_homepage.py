@@ -430,7 +430,7 @@ new_index_html = f"""<!DOCTYPE html>
       <div style="text-align:center; max-width:780px; margin:0 auto 2rem;">
         <span class="badge" style="background:#ECFDF5; color:#047857; border:1px solid #A7F3D0; font-weight:700;">🛡️ Verified Operations</span>
         <h2 class="section-title" style="margin:0.45rem 0 0.35rem;">Trust, Operations &amp; Consumer Support</h2>
-        <p class="section-subtitle" style="margin:0;">Independent digital concierge desk based in Islamabad, Pakistan, serving domestic and international users.</p>
+        <p class="section-subtitle" style="margin:0;">Independent digital concierge desk based in Muzaffargarh, Punjab, Pakistan, serving domestic and international users.</p>
       </div>
       <div class="grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:1.25rem;">
         <div class="card">

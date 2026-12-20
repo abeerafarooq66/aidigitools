@@ -1440,7 +1440,7 @@ const newServicesHtml = `<!DOCTYPE html>
       <div>
         <h4 style="font-size:1.1rem; font-weight:800; color:var(--color-text-title); margin:0 0 0.75rem;">AI DigiTools</h4>
         <p style="font-size:0.85rem; color:var(--color-text-muted); line-height:1.5;">Your full-stack digital, AI and automation partner in Pakistan. Transparent pricing, fast delivery, and real human support.</p>
-        <p style="font-size:0.85rem; color:var(--color-text-body); font-weight:600; margin-top:0.5rem;">Islamabad, Pakistan · Serving Worldwide</p>
+        <p style="font-size:0.85rem; color:var(--color-text-body); font-weight:600; margin-top:0.5rem;">Muzaffargarh, Punjab, Pakistan · Serving Worldwide</p>
       </div>
       <div>
         <h4 style="font-size:0.95rem; font-weight:700; color:var(--color-text-title); margin:0 0 0.75rem;">Quick Services</h4>

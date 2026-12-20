@@ -613,7 +613,7 @@ VERIFIED FACTS & CONSTRAINTS (STRICTLY REQUIRED):
 {facts_block}
 6. Payment Rails: Domestic (EasyPaisa, JazzCash, SadaPay, NayaPay, Raast, Bank IBFT) and Global (Wise, Crypto USDT)
 7. Delivery SLA: 15-minute digital workspace delivery via WhatsApp ({OFFICIAL_WHATSAPP})
-8. Warranty: 30-day replacement warranty managed by our Islamabad operations desk
+8. Warranty: 30-day replacement warranty managed by our Muzaffargarh operations desk
 9. Independent Reseller Disclosure: AIDigiTools is an independent subscription concierge and digital marketplace. We are not directly affiliated with or endorsed by upstream tool providers.
 
 MANDATORY HTML STRUCTURE:
@@ -785,7 +785,7 @@ Output ONLY clean HTML starting with <!DOCTYPE html> and ending with </html>. Do
           <td>{p_pkr}</td>
           <td>{p_usd}</td>
           <td>15-minute digital workspace delivery via WhatsApp ({OFFICIAL_WHATSAPP})</td>
-          <td>30-day replacement warranty managed by Islamabad operations desk</td>
+          <td>30-day replacement warranty managed by Muzaffargarh operations desk</td>
         </tr>
       </tbody>
     </table>
@@ -1201,7 +1201,7 @@ Output ONLY clean HTML starting with <!DOCTYPE html> and ending with </html>. Do
       </details>
       <details>
         <summary>What is the replacement warranty policy?</summary>
-        <p>All active accounts include our genuine 30-day replacement warranty managed by our Islamabad operations desk.</p>
+        <p>All active accounts include our genuine 30-day replacement warranty managed by our Muzaffargarh operations desk.</p>
       </details>
       <details>
         <summary>How fast is delivery?</summary>

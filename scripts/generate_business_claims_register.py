@@ -58,7 +58,7 @@ CLAIMS_REGISTER = [
         "scope": "Global Footer, Headers, Tool Pages, Policies",
         "exact_wording": "Every purchase includes a 30-day replacement warranty. If account access is disrupted during the 30-day term, a replacement account is provided via WhatsApp. Refunds are not provided once credentials have been issued.",
         "location": "policies.html#refunds, shipping-policy.html, index.html, all 49 tools/*.html FAQ & terms",
-        "evidence": "Operational WhatsApp support desk replacement logs (Islamabad desk).",
+        "evidence": "Operational WhatsApp support desk replacement logs (Muzaffargarh desk).",
         "verification_status": "Verified Operational Policy",
         "risk_level": "Medium (Warranty SLA must be honored promptly within 2-24 hours)",
         "remediation_applied": "Standardized exact wording across all 49 tool detail pages, FAQs, policies.html, and shipping-policy.html. Prohibited conflicting claims of 'unconditional' or 'lifetime' warranty."
@@ -113,7 +113,7 @@ CLAIMS_REGISTER = [
         "scope": "Contact Page, Footers, FAQs",
         "exact_wording": "Direct WhatsApp Support (+92 332 6861112) with variable availability throughout the day. Inquiries answered within minutes during standard business hours (Asia/Karachi UTC+5).",
         "location": "contact.html, index.html footer, tools/*.html",
-        "evidence": "Operating team availability schedule in Islamabad, Pakistan.",
+        "evidence": "Operating team availability schedule in Muzaffargarh, Punjab, Pakistan.",
         "verification_status": "Verified Truthful Claim",
         "risk_level": "Medium if advertised as '24/7 robotic'; Low when stated accurately as local business hours",
         "remediation_applied": "Purged unverified '24/7/365' claims. Accurately described availability as active daytime and evening support with standard queue response times."
@@ -199,7 +199,7 @@ CLAIMS_REGISTER = [
         "claim_id": "CLM-0017",
         "category": "Business Identity & Physical Operations",
         "scope": "About, Contact, Footer, Organization Schema",
-        "exact_wording": "AIDigiTools is an online digital software marketplace desk based in Islamabad, Pakistan, serving domestic and international customers via instant WhatsApp routing (+92 332 6861112).",
+        "exact_wording": "AIDigiTools is an online digital software marketplace desk based in Muzaffargarh, Punjab, Pakistan, serving domestic and international customers via instant WhatsApp routing (+92 332 6861112).",
         "location": "about.html, contact.html, index.html schema, AGENTS.md",
         "evidence": "Business operations model and verified contact touchpoints.",
         "verification_status": "Verified Truthful Representation",

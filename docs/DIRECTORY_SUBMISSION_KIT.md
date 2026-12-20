@@ -25,10 +25,10 @@ This submission kit provides pre-formatted metadata, taglines, company overviews
 - **Website URL:** `https://aidigitools.tech`
 - **Support Email:** `support@aidigitools.tech`
 - **Contact Phone:** `+92 332 6861112`
-- **Physical Desk:** Islamabad, Federal Capital Territory, Pakistan (PKT UTC+5)
+- **Physical Desk:** Fazalabad, Post Office Khas Shah Jamal, Muzaffargarh, Punjab 34200, Pakistan (PKT UTC+5)
 - **Categories:** Software Company, Digital Agency, Web Hosting & Cloud Services
 - **Company Bio:**
-  > AIDigiTools is an independent software license provider, academic verification desk (Turnitin Non-Repository checking), and cloud engineering consultancy based in Islamabad, Pakistan. Dedicated to 100% transparent manual payments, zero recurring card debits, and 15-minute average delivery targets.
+  > AIDigiTools is an independent software license provider, academic verification desk (Turnitin Non-Repository checking), and cloud engineering consultancy based in Muzaffargarh, Punjab, Pakistan. Dedicated to 100% transparent manual payments, zero recurring card debits, and 15-minute average delivery targets.
 
 ---
 

@@ -215,7 +215,7 @@ def build_whatsapp_suite():
         )
         f.write(desc_text + "\n")
         f.write("--------------------------------------------------\n")
-        f.write("• Business Address: Online Digital Desk, Islamabad, Pakistan, 44000\n")
+        f.write("• Business Address: Fazalabad, Post Office Khas Shah Jamal, Muzaffargarh, Punjab 34200, Pakistan\n")
         f.write("• Business Hours: Open 24 hours\n")
         f.write("• Email: abeerafarooq731@gmail.com (ya support@aidigitools.tech)\n")
         f.write("• Website: https://aidigitools.tech/\n\n")

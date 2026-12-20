@@ -5,7 +5,7 @@
 [![Warranty](https://img.shields.io/badge/Warranty-30--Day%20Replacement-6366F1?style=for-the-badge)](https://aidigitools.tech/policies.html)
 [![Domestic Settlement](https://img.shields.io/badge/Payments-EasyPaisa%20%7C%20JazzCash%20%7C%20Raast-F59E0B?style=for-the-badge)](https://aidigitools.tech/policies.html)
 
-**[AIDigiTools](https://aidigitools.tech/)** is Pakistan's premier independent digital software marketplace and subscription concierge desk based in Islamabad, Pakistan, serving domestic freelancers, digital agencies, and international remote developers.
+**[AIDigiTools](https://aidigitools.tech/)** is Pakistan's premier independent digital software marketplace and subscription concierge desk based in Muzaffargarh, Punjab, Pakistan, serving domestic freelancers, digital agencies, and international remote developers.
 
 We solve international payment friction by providing direct access to verified premium AI tools with transparent PKR & USD pricing, domestic mobile wallet settlement, and 15-minute delivery via WhatsApp concierge.
 
@@ -68,8 +68,8 @@ This repository hosts the autonomous SEO intelligence, technical auditing, and p
 
 ## ⚖️ Independent Reseller Disclosure
 
-**AIDigiTools** (`aidigitools.tech`) is an independent localized digital subscription concierge and software service desk based in Islamabad, Pakistan. All product names, logos, trademarks, and registered trademarks (including OpenAI, Anthropic, Midjourney, Adobe, GitHub, and Google) belong to their respective owners. AIDigiTools is not directly affiliated with, authorized, or endorsed by upstream software vendors.
+**AIDigiTools** (`aidigitools.tech`) is an independent localized digital subscription concierge and software service desk based in Muzaffargarh, Punjab, Pakistan. All product names, logos, trademarks, and registered trademarks (including OpenAI, Anthropic, Midjourney, Adobe, GitHub, and Google) belong to their respective owners. AIDigiTools is not directly affiliated with, authorized, or endorsed by upstream software vendors.
 
 ---
 
-© 2026 [AIDigiTools](https://aidigitools.tech). All rights reserved. Islamabad, Pakistan.
+© 2026 [AIDigiTools](https://aidigitools.tech). All rights reserved. Muzaffargarh, Punjab, Pakistan.
