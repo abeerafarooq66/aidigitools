@@ -108,20 +108,6 @@ if (fs.existsSync(servicesDir)) {
   });
 }
 
-for (const extraDir of ['categories', 'compare', 'best', 'guides', 'blog']) {
-  const dirPath = path.join(root, extraDir);
-  if (fs.existsSync(dirPath)) {
-    fs.readdirSync(dirPath).filter(f => f.endsWith('.html')).forEach(ef => {
-      const content = fs.readFileSync(path.join(dirPath, ef), 'utf8');
-      const titleMatch = content.match(/<title>([^<]+)<\/title>/i);
-      const descMatch = content.match(/<meta\s+name=["']description["']\s+content=["']([^"']+)["']/i);
-      const title = titleMatch ? titleMatch[1].replace(/ \| AIDigiTools/g, '').trim() : ef;
-      const desc = descMatch ? descMatch[1].trim() : '';
-      fullContent += `### ${title}\n- URL: https://aidigitools.tech/${extraDir}/${ef}\n- Description: ${desc}\n\n`;
-    });
-  }
-}
-
 fs.writeFileSync(path.join(root, 'llms-full.txt'), fullContent.trim() + '\n', 'utf8');
 fs.writeFileSync(path.join(root, 'static/llms-full.txt'), fullContent.trim() + '\n', 'utf8');
 

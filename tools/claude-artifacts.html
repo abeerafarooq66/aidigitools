@@ -136,16 +136,12 @@
                                       "seller":  {
                                                      "@id":  "https://aidigitools.tech/#organization"
                                                  },
-                                      "hasMerchantReturnPolicy":  {
-                                                                      "@type":  "MerchantReturnPolicy",
-                                                                      "applicableCountry":  "PK",
-                                                                      "returnPolicyCategory":  "https://schema.org/MerchantReturnFiniteReturnWindow",
-                                                                      "merchantReturnDays":  30,
-                                                                      "returnMethod":  "https://schema.org/ReturnOnline",
-                                                                      "returnFees":  "https://schema.org/FreeReturn",
-                                                                      "refundType":  "https://schema.org/ExchangeRefund",
-                                                                      "merchantReturnLink":  "https://aidigitools.tech/policies.html#refunds"
-                                                                  },
+                                      "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "PK",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://aidigitools.tech/policies.html#refunds"
+          },
                                       "description":  "Direct paid orders are currently paused pending supply authorization. WhatsApp desk is inquiry-only.",
                                       "@id":  "https://aidigitools.tech/tools/claude-artifacts.html#offer"
                                   },

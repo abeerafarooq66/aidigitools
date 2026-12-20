@@ -136,16 +136,12 @@
                                       "seller":  {
                                                      "@id":  "https://aidigitools.tech/#organization"
                                                  },
-                                      "hasMerchantReturnPolicy":  {
-                                                                      "@type":  "MerchantReturnPolicy",
-                                                                      "applicableCountry":  "PK",
-                                                                      "returnPolicyCategory":  "https://schema.org/MerchantReturnFiniteReturnWindow",
-                                                                      "merchantReturnDays":  30,
-                                                                      "returnMethod":  "https://schema.org/ReturnOnline",
-                                                                      "returnFees":  "https://schema.org/FreeReturn",
-                                                                      "refundType":  "https://schema.org/ExchangeRefund",
-                                                                      "merchantReturnLink":  "https://aidigitools.tech/policies.html#refunds"
-                                                                  },
+                                      "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "PK",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://aidigitools.tech/policies.html#refunds"
+          },
                                       "description": "Paid orders accepted via WhatsApp with manual payment verification via domestic transfer, local wallets, or Wise/USDT. Covered by 30-day replacement warranty.",
                                       "@id":  "https://aidigitools.tech/tools/midjourney.html#offer"
                                   },
