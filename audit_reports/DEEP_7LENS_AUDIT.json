@@ -1,0 +1,1557 @@
+{
+  "totalPages": 102,
+  "issueCounts": {
+    "AEO:no_faq": 9,
+    "AEO:no_speakable": 29,
+    "SXO:no_hero_cta": 46,
+    "GEO:no_table": 9,
+    "SEO:title_len": 2,
+    "SEO:desc_len": 1,
+    "AEO:no_quick_answer": 4,
+    "AIO:no_author": 36,
+    "LLMS:missing_from_llms": 4,
+    "SEO:low_inlinks": 1,
+    "AIO:stale_date": 2,
+    "AEO:qa_words": 3
+  },
+  "rows": [
+    {
+      "rel": "about.html",
+      "words": 1413,
+      "incoming": 109,
+      "titleLen": 51,
+      "descLen": 141,
+      "qaWords": 58,
+      "faqDetails": 0,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_faq",
+        "AEO:no_speakable",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "affiliate-disclosure.html",
+      "words": 813,
+      "incoming": 84,
+      "titleLen": 53,
+      "descLen": 142,
+      "qaWords": 58,
+      "faqDetails": 0,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_faq",
+        "AEO:no_speakable",
+        "GEO:no_table"
+      ]
+    },
+    {
+      "rel": "best/best-ai-coding-tools.html",
+      "words": 1436,
+      "incoming": 78,
+      "titleLen": 53,
+      "descLen": 148,
+      "qaWords": 64,
+      "faqDetails": 5,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "best/best-ai-music-video-tools-pakistan.html",
+      "words": 752,
+      "incoming": 3,
+      "titleLen": 68,
+      "descLen": 160,
+      "qaWords": 56,
+      "faqDetails": 2,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "SEO:title_len(68)",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "best/best-ai-video-generators.html",
+      "words": 1381,
+      "incoming": 72,
+      "titleLen": 54,
+      "descLen": 145,
+      "qaWords": 62,
+      "faqDetails": 5,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "blog/best-ai-tools-for-freelancers-in-pakistan.html",
+      "words": 1217,
+      "incoming": 5,
+      "titleLen": 59,
+      "descLen": 148,
+      "qaWords": 47,
+      "faqDetails": 5,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "blog/best-ai-video-generators-youtube-shorts-pakistan.html",
+      "words": 1183,
+      "incoming": 8,
+      "titleLen": 51,
+      "descLen": 148,
+      "qaWords": 51,
+      "faqDetails": 5,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": [
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "blog/claude-3-5-sonnet-vs-chatgpt-plus-coding-benchmark.html",
+      "words": 1200,
+      "incoming": 8,
+      "titleLen": 46,
+      "descLen": 156,
+      "qaWords": 55,
+      "faqDetails": 5,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": [
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "blog/claude-artifacts-practical-guide-freelancers.html",
+      "words": 1159,
+      "incoming": 3,
+      "titleLen": 45,
+      "descLen": 155,
+      "qaWords": 54,
+      "faqDetails": 5,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": [
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "blog/cursor-ai-vs-github-copilot-comparison.html",
+      "words": 1797,
+      "incoming": 10,
+      "titleLen": 54,
+      "descLen": 150,
+      "qaWords": 52,
+      "faqDetails": 5,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": [
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "blog/deepseek-r1-vs-chatgpt-plus-vs-claude-pro-comparison.html",
+      "words": 1952,
+      "incoming": 5,
+      "titleLen": 48,
+      "descLen": 153,
+      "qaWords": 54,
+      "faqDetails": 5,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": [
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "blog/how-to-pay-for-midjourney-in-pakistan-without-credit-card.html",
+      "words": 1678,
+      "incoming": 7,
+      "titleLen": 57,
+      "descLen": 160,
+      "qaWords": 46,
+      "faqDetails": 5,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": [
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "blog/runway-gen3-vs-capcut-pro-video-comparison.html",
+      "words": 1513,
+      "incoming": 7,
+      "titleLen": 42,
+      "descLen": 151,
+      "qaWords": 43,
+      "faqDetails": 5,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": [
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "blog.html",
+      "words": 1234,
+      "incoming": 66,
+      "titleLen": 60,
+      "descLen": 146,
+      "qaWords": 46,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "GEO:no_table",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "categories/coding.html",
+      "words": 806,
+      "incoming": 189,
+      "titleLen": 45,
+      "descLen": 165,
+      "qaWords": 56,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "categories/image.html",
+      "words": 730,
+      "incoming": 141,
+      "titleLen": 65,
+      "descLen": 168,
+      "qaWords": 52,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "SEO:desc_len(168)",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "categories/video.html",
+      "words": 785,
+      "incoming": 177,
+      "titleLen": 61,
+      "descLen": 165,
+      "qaWords": 52,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "categories/vpn.html",
+      "words": 583,
+      "incoming": 134,
+      "titleLen": 51,
+      "descLen": 164,
+      "qaWords": 52,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "compare/chatgpt-vs-claude.html",
+      "words": 1186,
+      "incoming": 82,
+      "titleLen": 56,
+      "descLen": 151,
+      "qaWords": 58,
+      "faqDetails": 5,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "compare/cursor-pro-vs-chatgpt-codex-pakistan.html",
+      "words": 742,
+      "incoming": 3,
+      "titleLen": 59,
+      "descLen": 150,
+      "qaWords": 53,
+      "faqDetails": 2,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "compare/runway-vs-pika.html",
+      "words": 1225,
+      "incoming": 70,
+      "titleLen": 48,
+      "descLen": 148,
+      "qaWords": 55,
+      "faqDetails": 5,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "compare/suno-ai-vs-udio-pakistan.html",
+      "words": 752,
+      "incoming": 3,
+      "titleLen": 72,
+      "descLen": 162,
+      "qaWords": 51,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "SEO:title_len(72)",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "contact.html",
+      "words": 576,
+      "incoming": 202,
+      "titleLen": 54,
+      "descLen": 134,
+      "qaWords": 59,
+      "faqDetails": 0,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_faq",
+        "AEO:no_speakable",
+        "GEO:no_table"
+      ]
+    },
+    {
+      "rel": "deals.html",
+      "words": 1251,
+      "incoming": 234,
+      "titleLen": 57,
+      "descLen": 153,
+      "qaWords": 54,
+      "faqDetails": 5,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "guides/chatgpt-vs-claude.html",
+      "words": 1268,
+      "incoming": 54,
+      "titleLen": 53,
+      "descLen": 153,
+      "qaWords": 54,
+      "faqDetails": 5,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "guides/how-to-pay-for-ai-tools-in-pakistan.html",
+      "words": 1504,
+      "incoming": 143,
+      "titleLen": 49,
+      "descLen": 156,
+      "qaWords": 58,
+      "faqDetails": 0,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "index.html",
+      "words": 6321,
+      "incoming": 51,
+      "titleLen": 54,
+      "descLen": 144,
+      "qaWords": 49,
+      "faqDetails": 0,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "policies.html",
+      "words": 1024,
+      "incoming": 515,
+      "titleLen": 52,
+      "descLen": 147,
+      "qaWords": 57,
+      "faqDetails": 0,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_faq",
+        "AEO:no_speakable",
+        "GEO:no_table"
+      ]
+    },
+    {
+      "rel": "privacy.html",
+      "words": 366,
+      "incoming": 3,
+      "titleLen": 64,
+      "descLen": 152,
+      "qaWords": 0,
+      "faqDetails": 0,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": false,
+      "issues": [
+        "AEO:no_quick_answer",
+        "AEO:no_faq",
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "GEO:no_table",
+        "LLMS:missing_from_llms"
+      ]
+    },
+    {
+      "rel": "refunds.html",
+      "words": 294,
+      "incoming": 1,
+      "titleLen": 41,
+      "descLen": 157,
+      "qaWords": 0,
+      "faqDetails": 0,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": false,
+      "issues": [
+        "SEO:low_inlinks(1)",
+        "AEO:no_quick_answer",
+        "AEO:no_faq",
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "AIO:stale_date",
+        "GEO:no_table",
+        "LLMS:missing_from_llms"
+      ]
+    },
+    {
+      "rel": "services/ai-business-brain.html",
+      "words": 1372,
+      "incoming": 4,
+      "titleLen": 54,
+      "descLen": 156,
+      "qaWords": 61,
+      "faqDetails": 8,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "services/ai-content-humanization.html",
+      "words": 1602,
+      "incoming": 6,
+      "titleLen": 51,
+      "descLen": 141,
+      "qaWords": 75,
+      "faqDetails": 0,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "services/ai-voice-agents.html",
+      "words": 1471,
+      "incoming": 7,
+      "titleLen": 52,
+      "descLen": 147,
+      "qaWords": 45,
+      "faqDetails": 8,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "services/automate-package.html",
+      "words": 1297,
+      "incoming": 7,
+      "titleLen": 44,
+      "descLen": 144,
+      "qaWords": 45,
+      "faqDetails": 8,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "services/business-brain-package.html",
+      "words": 1515,
+      "incoming": 5,
+      "titleLen": 44,
+      "descLen": 136,
+      "qaWords": 91,
+      "faqDetails": 8,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:qa_words(91)",
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "services/cloudflare-security-hardening.html",
+      "words": 1350,
+      "incoming": 7,
+      "titleLen": 47,
+      "descLen": 143,
+      "qaWords": 58,
+      "faqDetails": 8,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "services/coolify-docker-vps.html",
+      "words": 1293,
+      "incoming": 11,
+      "titleLen": 53,
+      "descLen": 147,
+      "qaWords": 55,
+      "faqDetails": 8,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "services/custom-web-development.html",
+      "words": 1446,
+      "incoming": 7,
+      "titleLen": 51,
+      "descLen": 147,
+      "qaWords": 67,
+      "faqDetails": 0,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "services/google-play-20-testers.html",
+      "words": 1605,
+      "incoming": 7,
+      "titleLen": 49,
+      "descLen": 147,
+      "qaWords": 77,
+      "faqDetails": 0,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "services/grow-package.html",
+      "words": 1316,
+      "incoming": 4,
+      "titleLen": 48,
+      "descLen": 152,
+      "qaWords": 51,
+      "faqDetails": 8,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "services/launch-package.html",
+      "words": 1352,
+      "incoming": 7,
+      "titleLen": 48,
+      "descLen": 154,
+      "qaWords": 53,
+      "faqDetails": 8,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "services/n8n-workflow-automation.html",
+      "words": 1275,
+      "incoming": 12,
+      "titleLen": 53,
+      "descLen": 154,
+      "qaWords": 51,
+      "faqDetails": 8,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "services/saas-cost-optimization.html",
+      "words": 1324,
+      "incoming": 7,
+      "titleLen": 53,
+      "descLen": 142,
+      "qaWords": 49,
+      "faqDetails": 8,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "services/secure-save-package.html",
+      "words": 1523,
+      "incoming": 7,
+      "titleLen": 51,
+      "descLen": 132,
+      "qaWords": 100,
+      "faqDetails": 8,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:qa_words(100)",
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "services/turnitin-ai-detection.html",
+      "words": 1424,
+      "incoming": 8,
+      "titleLen": 53,
+      "descLen": 161,
+      "qaWords": 43,
+      "faqDetails": 0,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "services/turnitin-plagiarism-report.html",
+      "words": 1418,
+      "incoming": 8,
+      "titleLen": 52,
+      "descLen": 160,
+      "qaWords": 54,
+      "faqDetails": 0,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "services/vibe-coding-rescue.html",
+      "words": 1545,
+      "incoming": 3,
+      "titleLen": 45,
+      "descLen": 138,
+      "qaWords": 81,
+      "faqDetails": 0,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:qa_words(81)",
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "services/whatsapp-automation.html",
+      "words": 1558,
+      "incoming": 11,
+      "titleLen": 54,
+      "descLen": 149,
+      "qaWords": 64,
+      "faqDetails": 0,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "services/zero-cost-custom-email.html",
+      "words": 1252,
+      "incoming": 8,
+      "titleLen": 50,
+      "descLen": 147,
+      "qaWords": 52,
+      "faqDetails": 8,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "services.html",
+      "words": 1819,
+      "incoming": 160,
+      "titleLen": 55,
+      "descLen": 148,
+      "qaWords": 62,
+      "faqDetails": 0,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_speakable",
+        "GEO:no_table",
+        "SXO:no_hero_cta"
+      ]
+    },
+    {
+      "rel": "shipping-policy.html",
+      "words": 526,
+      "incoming": 156,
+      "titleLen": 57,
+      "descLen": 149,
+      "qaWords": 58,
+      "faqDetails": 0,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AEO:no_faq",
+        "AEO:no_speakable"
+      ]
+    },
+    {
+      "rel": "terms.html",
+      "words": 329,
+      "incoming": 3,
+      "titleLen": 61,
+      "descLen": 152,
+      "qaWords": 0,
+      "faqDetails": 0,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": false,
+      "issues": [
+        "AEO:no_quick_answer",
+        "AEO:no_faq",
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "GEO:no_table",
+        "LLMS:missing_from_llms"
+      ]
+    },
+    {
+      "rel": "tools/adobe-creative-cloud.html",
+      "words": 1190,
+      "incoming": 10,
+      "titleLen": 54,
+      "descLen": 158,
+      "qaWords": 52,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/canva-pro.html",
+      "words": 978,
+      "incoming": 32,
+      "titleLen": 57,
+      "descLen": 153,
+      "qaWords": 48,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/capcut-pro.html",
+      "words": 1198,
+      "incoming": 25,
+      "titleLen": 53,
+      "descLen": 154,
+      "qaWords": 59,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/chatgpt-codex.html",
+      "words": 1185,
+      "incoming": 5,
+      "titleLen": 53,
+      "descLen": 153,
+      "qaWords": 60,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/chatgpt-plus.html",
+      "words": 1788,
+      "incoming": 59,
+      "titleLen": 55,
+      "descLen": 160,
+      "qaWords": 51,
+      "faqDetails": 6,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/claude-artifacts.html",
+      "words": 1170,
+      "incoming": 6,
+      "titleLen": 50,
+      "descLen": 147,
+      "qaWords": 60,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/claude-pro.html",
+      "words": 1634,
+      "incoming": 57,
+      "titleLen": 53,
+      "descLen": 158,
+      "qaWords": 56,
+      "faqDetails": 6,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/coursera-plus.html",
+      "words": 1205,
+      "incoming": 4,
+      "titleLen": 56,
+      "descLen": 143,
+      "qaWords": 60,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": [
+        "AIO:no_author"
+      ]
+    },
+    {
+      "rel": "tools/cursor-pro.html",
+      "words": 1625,
+      "incoming": 52,
+      "titleLen": 51,
+      "descLen": 158,
+      "qaWords": 59,
+      "faqDetails": 6,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/deepseek-pro.html",
+      "words": 1190,
+      "incoming": 4,
+      "titleLen": 51,
+      "descLen": 141,
+      "qaWords": 71,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/elevenlabs-creator.html",
+      "words": 1201,
+      "incoming": 15,
+      "titleLen": 52,
+      "descLen": 142,
+      "qaWords": 66,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/envato-elements.html",
+      "words": 1197,
+      "incoming": 3,
+      "titleLen": 58,
+      "descLen": 148,
+      "qaWords": 61,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/figma-pro.html",
+      "words": 1184,
+      "incoming": 7,
+      "titleLen": 52,
+      "descLen": 150,
+      "qaWords": 61,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/freepik-premium.html",
+      "words": 1196,
+      "incoming": 3,
+      "titleLen": 58,
+      "descLen": 153,
+      "qaWords": 65,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/gamma-app.html",
+      "words": 1360,
+      "incoming": 5,
+      "titleLen": 56,
+      "descLen": 142,
+      "qaWords": 63,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": [
+        "AIO:no_author"
+      ]
+    },
+    {
+      "rel": "tools/gemini-advanced.html",
+      "words": 1214,
+      "incoming": 4,
+      "titleLen": 56,
+      "descLen": 144,
+      "qaWords": 69,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/github-copilot.html",
+      "words": 1237,
+      "incoming": 9,
+      "titleLen": 57,
+      "descLen": 148,
+      "qaWords": 65,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/google-ai-ultra.html",
+      "words": 1158,
+      "incoming": 4,
+      "titleLen": 58,
+      "descLen": 156,
+      "qaWords": 64,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": [
+        "AIO:no_author"
+      ]
+    },
+    {
+      "rel": "tools/google-veo.html",
+      "words": 1199,
+      "incoming": 7,
+      "titleLen": 53,
+      "descLen": 149,
+      "qaWords": 61,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/grammarly-pro.html",
+      "words": 1188,
+      "incoming": 5,
+      "titleLen": 56,
+      "descLen": 157,
+      "qaWords": 64,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/grok-ai.html",
+      "words": 1196,
+      "incoming": 4,
+      "titleLen": 52,
+      "descLen": 147,
+      "qaWords": 66,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/heygen-ai.html",
+      "words": 1342,
+      "incoming": 5,
+      "titleLen": 57,
+      "descLen": 146,
+      "qaWords": 69,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": [
+        "AIO:no_author"
+      ]
+    },
+    {
+      "rel": "tools/jetbrains-all.html",
+      "words": 1246,
+      "incoming": 5,
+      "titleLen": 56,
+      "descLen": 155,
+      "qaWords": 66,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/kling-ai.html",
+      "words": 1214,
+      "incoming": 7,
+      "titleLen": 55,
+      "descLen": 143,
+      "qaWords": 70,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/leonardo-ai.html",
+      "words": 1193,
+      "incoming": 3,
+      "titleLen": 54,
+      "descLen": 147,
+      "qaWords": 67,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/linkedin-premium.html",
+      "words": 1241,
+      "incoming": 3,
+      "titleLen": 48,
+      "descLen": 149,
+      "qaWords": 72,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/lovable-ai.html",
+      "words": 1342,
+      "incoming": 4,
+      "titleLen": 54,
+      "descLen": 155,
+      "qaWords": 64,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": [
+        "AIO:no_author"
+      ]
+    },
+    {
+      "rel": "tools/microsoft-office-365.html",
+      "words": 1156,
+      "incoming": 5,
+      "titleLen": 47,
+      "descLen": 146,
+      "qaWords": 70,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": [
+        "AIO:no_author"
+      ]
+    },
+    {
+      "rel": "tools/midjourney.html",
+      "words": 1208,
+      "incoming": 13,
+      "titleLen": 53,
+      "descLen": 147,
+      "qaWords": 48,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/minimax-ai.html",
+      "words": 1193,
+      "incoming": 3,
+      "titleLen": 49,
+      "descLen": 144,
+      "qaWords": 64,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/n8n-automation.html",
+      "words": 1363,
+      "incoming": 4,
+      "titleLen": 52,
+      "descLen": 149,
+      "qaWords": 64,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": [
+        "AIO:no_author"
+      ]
+    },
+    {
+      "rel": "tools/netflix-premium.html",
+      "words": 1267,
+      "incoming": 7,
+      "titleLen": 49,
+      "descLen": 147,
+      "qaWords": 74,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/nordvpn.html",
+      "words": 1174,
+      "incoming": 7,
+      "titleLen": 50,
+      "descLen": 146,
+      "qaWords": 65,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/notion-business.html",
+      "words": 1223,
+      "incoming": 5,
+      "titleLen": 53,
+      "descLen": 145,
+      "qaWords": 69,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/perplexity-pro.html",
+      "words": 1200,
+      "incoming": 10,
+      "titleLen": 57,
+      "descLen": 152,
+      "qaWords": 68,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/prime-video.html",
+      "words": 1154,
+      "incoming": 4,
+      "titleLen": 52,
+      "descLen": 152,
+      "qaWords": 72,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": [
+        "AIO:no_author"
+      ]
+    },
+    {
+      "rel": "tools/quillbot-premium.html",
+      "words": 1185,
+      "incoming": 10,
+      "titleLen": 50,
+      "descLen": 150,
+      "qaWords": 66,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/replit-core.html",
+      "words": 1201,
+      "incoming": 6,
+      "titleLen": 54,
+      "descLen": 139,
+      "qaWords": 70,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/runway-gen3.html",
+      "words": 1238,
+      "incoming": 13,
+      "titleLen": 55,
+      "descLen": 148,
+      "qaWords": 72,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/semrush-guru.html",
+      "words": 1292,
+      "incoming": 4,
+      "titleLen": 55,
+      "descLen": 151,
+      "qaWords": 71,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/spotify-premium.html",
+      "words": 1164,
+      "incoming": 3,
+      "titleLen": 51,
+      "descLen": 141,
+      "qaWords": 80,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": [
+        "AIO:no_author"
+      ]
+    },
+    {
+      "rel": "tools/suno-ai.html",
+      "words": 1257,
+      "incoming": 8,
+      "titleLen": 56,
+      "descLen": 148,
+      "qaWords": 72,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/surfshark-vpn.html",
+      "words": 1201,
+      "incoming": 5,
+      "titleLen": 56,
+      "descLen": 148,
+      "qaWords": 64,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/tradingview-pro.html",
+      "words": 1129,
+      "incoming": 3,
+      "titleLen": 54,
+      "descLen": 151,
+      "qaWords": 63,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": [
+        "AIO:no_author"
+      ]
+    },
+    {
+      "rel": "tools/turnitin-student.html",
+      "words": 1204,
+      "incoming": 5,
+      "titleLen": 50,
+      "descLen": 137,
+      "qaWords": 66,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": true,
+      "inLlmsFull": true,
+      "issues": [
+        "AIO:no_author"
+      ]
+    },
+    {
+      "rel": "tools/udio-ai.html",
+      "words": 1204,
+      "incoming": 5,
+      "titleLen": 56,
+      "descLen": 146,
+      "qaWords": 68,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "tools/vidiq-boost.html",
+      "words": 1144,
+      "incoming": 3,
+      "titleLen": 54,
+      "descLen": 146,
+      "qaWords": 66,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": [
+        "AIO:no_author"
+      ]
+    },
+    {
+      "rel": "tools/windows-11-pro.html",
+      "words": 1174,
+      "incoming": 3,
+      "titleLen": 52,
+      "descLen": 145,
+      "qaWords": 65,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": [
+        "AIO:no_author"
+      ]
+    },
+    {
+      "rel": "tools/youtube-premium.html",
+      "words": 1282,
+      "incoming": 14,
+      "titleLen": 50,
+      "descLen": 150,
+      "qaWords": 74,
+      "faqDetails": 3,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": true,
+      "issues": []
+    },
+    {
+      "rel": "warranty.html",
+      "words": 293,
+      "incoming": 7,
+      "titleLen": 41,
+      "descLen": 157,
+      "qaWords": 0,
+      "faqDetails": 0,
+      "inSitemap": true,
+      "inLlms": false,
+      "inLlmsFull": false,
+      "issues": [
+        "AEO:no_quick_answer",
+        "AEO:no_faq",
+        "AEO:no_speakable",
+        "AIO:no_author",
+        "AIO:stale_date",
+        "GEO:no_table",
+        "SXO:no_hero_cta",
+        "LLMS:missing_from_llms"
+      ]
+    }
+  ]
+}
