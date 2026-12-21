@@ -1,42 +1,17 @@
-# 2027 Page Audit & Implementation — `tools/semrush-guru.html`
+# Page #19 / 102 Audit Log — `tools/semrush-guru.html`
 
-## 00. Page Identity
-- **Production URL:** https://aidigitools.tech/tools/semrush-guru.html
-- **Repository Source:** `tools/semrush-guru.html`
-- **Template:** Tool / Subscription
-- **Audit Date:** 2026-12-21
-- **Status:** Audited & Upgraded (2027 Standard)
-- **Weighted QA Score:** 95.8 / 100
+- **URL:** `https://aidigitools.tech/tools/semrush-guru.html`
+- **Audit Date:** `2026-12-21`
+- **Collaborator:** ChatGPT Chrome (`https://chatgpt.com/c/6b2880f4-9fcc-83ec-8f13-885b7dfa4193`) + live `search_web` verification
+- **Status:** Completed (`0` regression/SEO/prelaunch errors)
 
-## 01. Measured Baseline & Live Telemetry
-- **Title (55 chars):** Semrush Guru Price in Pakistan (2026 PKR) | AIDigiTools
-- **Meta Description (151 chars):** Buy Semrush Guru in Pakistan with 15-min WhatsApp delivery & 30-day warranty. Historical SEO data, topic research, Content Toolkit, and PKR bank rails.
-- **H1:** Semrush Guru Subscription Pakistan (PKR & USD) — SEO & Competitor Intelligence
-- **Canonical:** https://aidigitools.tech/tools/semrush-guru.html
-- **Word Count:** 1374
-- **Internal Inlinks / Outlinks:** 4 inlinks / 20 outlinks
-- **dateModified:** 2026-12-21T18:00:00+05:00
-- **JSON-LD Schema Types:** Organization, ImageObject, ContactPoint, WebSite, WebPage, SpeakableSpecification, Product, Brand, Offer, MerchantReturnPolicy, OfferShippingDetails, MonetaryAmount, DefinedRegion, ShippingDeliveryTime, QuantitativeValue, BreadcrumbList, ListItem, FAQPage, Question, Answer
-- **GSC Status:** Monitored in GSC
-
-## 02. Eight-Discipline Audit Summary
-- **SEO:** Canonical, title, meta description, descending heading hierarchy, breadcrumbs, and internal link graph verified.
-- **AIO & AEO:** Answer-first `.quick-answer` block, `SpeakableSpecification`, and helpful Q&A coverage verified.
-- **GEO & LLMO:** Brand identity (`AIDigiTools`, Muzaffargarh, Punjab 34200, Pakistan), verified author/organization links, and updated 2026-12 freshness verified.
-- **SXO:** Above-the-fold CTA, Quick Order / WhatsApp routing (`+92 332 6861112`), and transparent PKR/warranty expectations verified.
-- **LLMS & LLM:** Synchronized with `pricing.md`, `llms.txt`, `llms-full.txt`, and `test_commercial_fact_consistency.js`.
-
-## 03. Verified Offers / Commercial Facts
-- `PLAN-SEMRUSH-PRO-1M`: Pro Tier (1 Month) — Rs. 1900 PKR
-- `PLAN-SEMRUSH-GURU-1M`: Guru Platform (1 Month) — Rs. 2500 PKR
-- `PLAN-SEMRUSH-GURU-1M`: Guru Platform (1 Month) — Rs. 2500 PKR
-
-## 04. Top 5 Competitor Benchmark Context
-- Evaluated against `aitoolspak.tech`, `aitoolspak.com`, `subspk.com`, `amazontoolsbuy.com`, and `substore.pk` per [09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md](../../09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md).
-
-## 05. Validation Checklist
-- [x] Commercial-fact consistency (`test_commercial_fact_consistency.js`) passed
-- [x] Full SEO integrity (`audit_full_seo_integrity.js`) passed
-- [x] 19-point prelaunch (`audit_19_point_prelaunch.js`) passed
-- [x] Node CI suite (`run_node_ci_tests.js`) passed
-- [x] IndexNow submitted (`200 OK`)
+## Key Defects Found & Fixed
+1. **Removed Duplicate Plan Card, Duplicate DOM ID & Duplicate JSON-LD Offer (`P0`):**
+   - `PLAN-SEMRUSH-GURU-1M` was rendered twice in HTML (`#plan-PLAN-SEMRUSH-GURU-1M`), twice in JSON-LD `offers[]`, and twice in the Seat Mode box. Removed the duplicate and added duplicate-SKU & duplicate-DOM-ID detection to `scripts/test_commercial_fact_consistency.js`.
+2. **Corrected Official Pricing & Starting Price Consistency (`P0`):**
+   - Fixed the Quick Answer error attributing `$139.95` (Pro) to Guru (`$249.95/mo`). Updated `assets/cart.js` `starting_price_pkr` from `2500` to `1900` (`PLAN-SEMRUSH-PRO-1M`) and synced `index.html` so `cart.js`, `index.html`, `pricing.md`, and JSON-LD all agree on `Rs. 1,900` starting price.
+3. **Traditional SEO Toolkit vs. Semrush One (SEO + AI Search) & 2026 Features (`P0`):**
+   - Added complete 2026 pricing and quota tables for Pro (`$139.95`), Guru (`$249.95`), Business (`$499.95`), **Semrush One** (`SEO $139`, `Starter $199`, `Pro+ $299`, `Advanced $549`), and **AI Visibility Toolkit** (`$99/mo/domain`), plus **FY 2026–27 Section 236Y + SadaPay `6.96%`** PKR estimates at `Rs. 280/USD`.
+   - Updated **Content Studio** naming (formerly Content Toolkit), qualified **Historical Data** (varies by database), separated **Pro Reports ($20/mo/report)**, **API units**, and **MCP access**.
+4. **Confidentiality, ToS & AI-Export Compliance + Drawer Fallback (`P0/P1`):**
+   - Replaced contradictory `"Shared Dedicated Suite"` ownership label, added warnings against connecting confidential client GSC/GA4 accounts to untrusted shared workspaces or feeding proprietary Semrush exports into external LLM training datasets, pointed `MerchantReturnPolicy` to `refunds.html`, linked `warranty.html`, fixed `"Compare 1 Plan"` -> `"Compare Semrush Plans"`, and fixed the `#cartDrawer` fallback (`ChatGPT Plus / OpenAI / Rs. 2,300` -> `Semrush Pro & Guru / Semrush / Rs. 1,900 PKR`).

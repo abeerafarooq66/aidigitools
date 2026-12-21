@@ -789,45 +789,45 @@ var TOOLS_DATA = {
 "vendor": "Semrush Marketing Platform",
 "cat": "Productivity & SEO",
 "icon": "assets/product-logos/semrush-guru.svg",
-"desc": "Comprehensive digital intelligence suite with historical keyword analytics, topic research, backlink audits, and Content Marketing toolkit.",
+"desc": "SEO & digital intelligence suite (Pro, Guru, Semrush One) with keyword research, site audits, backlinks, and Content Studio.",
 "url": "tools/semrush-guru.html",
-"starting_price_pkr": 2500,
-"starting_price_usd": 9.0,
+"starting_price_pkr": 1900,
+"starting_price_usd": 7.0,
 "plans": [
-{
-"plan_id": "PLAN-SEMRUSH-GURU-1M",
-"name": "Guru Platform (1 Month)",
-"plan_type": "Guru",
-"duration": "1 Month (30 Days)",
-"seats": "1 User (Shared Dedicated Suite)",
-"price_pkr": 2500,
-"price_usd": 9.0,
-"features": [
-"15 projects & 1,500 keywords tracked daily",
-"Historical keyword & backlink data since 2012",
-"Content Marketing Platform & Topic Research",
-"Looker Studio integration & branded PDF reports"
-],
-"limits": "Subject to daily query limits",
-"badge": "SEO Agency Standard",
-"availability": "InStock"
-},
 {
 "plan_id": "PLAN-SEMRUSH-PRO-1M",
 "name": "Pro Tier (1 Month)",
 "plan_type": "Pro",
 "duration": "1 Month (30 Days)",
-"seats": "1 User",
+"seats": "1 Authorized Seat (Account Mode Confirmed Upfront)",
 "price_pkr": 1900,
 "price_usd": 7.0,
 "features": [
 "5 projects & 500 keywords tracked daily",
-"Domain & keyword analytics with competitor traffic estimates",
-"On-page SEO checker & site audit crawler (100k pages)",
-"PDF export reports"
+"Domain & keyword analytics with 10,000 results per report",
+"Site Audit crawler (100,000 pages/month) & On-Page SEO Checker",
+"AI Visibility ($99/mo), Trends & API units not included; 30-day replacement warranty"
 ],
-"limits": "Single user account terms apply",
+"limits": "Single-user official tier; account mode & daily query limits confirmed upfront",
 "badge": "Freelancer Pick",
+"availability": "InStock"
+},
+{
+"plan_id": "PLAN-SEMRUSH-GURU-1M",
+"name": "Guru Platform (1 Month)",
+"plan_type": "Guru",
+"duration": "1 Month (30 Days)",
+"seats": "1 Authorized Seat (Account Mode Confirmed Upfront)",
+"price_pkr": 2500,
+"price_usd": 9.0,
+"features": [
+"15 projects & 1,500 keywords tracked daily",
+"Historical keyword & backlink data (coverage varies by database)",
+"Content Studio & 300,000 monthly crawl pages (JS rendering)",
+"Looker Studio integration; white-label Pro Reports & AI Visibility ($99/mo) sold separately"
+],
+"limits": "Account mode, allocated project/query limits & 30-day warranty confirmed upfront",
+"badge": "SEO Agency Standard",
 "availability": "InStock"
 }
 ]
