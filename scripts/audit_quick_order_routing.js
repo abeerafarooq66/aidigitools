@@ -33,7 +33,7 @@ files.forEach(f => {
     for (const m of matches) {
       if (m[2] && !knownSkus.has(m[2])) {
         const msg = `Missing SKU '${m[2]}' in assets/cart.js for '${expectedSlug}'`;
-        if (['gemini-advanced', 'runway-gen3', 'semrush-guru', 'spotify-premium'].includes(expectedSlug)) mismatches.push(msg);
+        if (['gemini-advanced', 'runway-gen3', 'semrush-guru', 'spotify-premium', 'tradingview-pro'].includes(expectedSlug)) mismatches.push(msg);
         else skuWarnings.push(msg);
       }
     }

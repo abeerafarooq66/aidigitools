@@ -1866,12 +1866,12 @@ var TOOLS_DATA = {
 },
 "tradingview-pro": {
 "slug": "tradingview-pro",
-"name": "TradingView Essential",
+"name": "TradingView Premium",
 "brand": "TradingView",
 "vendor": "TradingView Inc.",
-"cat": "Coding & Productivity",
-"icon": "assets/product-logos/tradingview.svg",
-"desc": "Advanced financial charting platform featuring 5 indicators per chart, custom Pine Script v6 alerts, bar replay, and multi-asset screeners.",
+"cat": "Financial Charting & Market Analysis",
+"icon": "assets/product-logos/tradingview-pro.svg",
+"desc": "Financial charting platform (Premium Tier) with 8 charts/tab, 25 indicators/chart, 400 price + 400 technical alerts, and second-based intervals. Exchange data feeds billed separately.",
 "url": "tools/tradingview-pro.html",
 "starting_price_pkr": 3200,
 "starting_price_usd": 11.5,
@@ -1885,12 +1885,12 @@ var TOOLS_DATA = {
 "price_pkr": 3200,
 "price_usd": 11.5,
 "features": [
-"Up to 8 synchronized charts per single layout",
-"25 technical indicators per chart simultaneously",
-"Second-based intervals & tick-level bar replay",
-"400 server-side active price alerts"
+"Up to 8 synchronized charts per tab & 25 indicators per chart",
+"400 price + 400 technical alerts & 20,000 historical bars",
+"Second-based intervals & deep backtesting (tick replay requires Ultimate)",
+"Real-time exchange feeds (PSX $4.95/mo, NASDAQ $3/mo) sold separately; 30-day replacement warranty"
 ],
-"limits": "Personal financial charting; single active session",
+"limits": "Single active session; saved scripts/layouts do not transfer on account replacement; never connect live brokers to shared seats",
 "badge": "Trader Choice",
 "availability": "InStock"
 }
