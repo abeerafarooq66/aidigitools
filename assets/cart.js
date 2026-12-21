@@ -1214,27 +1214,45 @@ var TOOLS_DATA = {
 "vendor": "Google DeepMind Systems",
 "cat": "AI Assistant & LLM",
 "icon": "assets/product-logos/gemini-advanced.svg",
-"desc": "Google's premier multimodal AI assistant with 1M token context, Gemini Live voice chat, Deep Research agent, and 2 TB cloud storage.",
+"desc": "Google's multimodal AI subscription (Gemini Helium, Gemini 4 Neon & Argon) with 1M context, Deep Research, Workspace tools, and Google One cloud storage.",
 "url": "tools/gemini-advanced.html",
 "starting_price_pkr": 1200,
 "starting_price_usd": 4.5,
 "plans": [
 {
 "plan_id": "PLAN-GEMINI-1M",
-"name": "Advanced (1 Month)",
+"name": "Google AI Pro (1 Month)",
 "plan_type": "Monthly",
 "duration": "1 Month (30 Days)",
 "seats": "1 User Account",
 "price_pkr": 1200,
 "price_usd": 4.5,
 "features": [
-"Gemini 1.5 Pro with industry-first 2M token context",
-"Deep reasoning across 1,500 pages of documents or 1 hr video",
-"Gemini integrated directly into Gmail, Docs, and Sheets",
-"2TB secure Google One cloud storage"
+"Gemini Helium & Gemini 4 Neon/Argon with up to 1M token context",
+"Deep Research & Gemini integration in Gmail, Docs & Sheets (subject to account eligibility)",
+"Google One cloud storage & AI credits (edition confirmed upfront on WhatsApp)",
+"30-day replacement warranty; no Google password or OTP ever requested"
 ],
-"limits": "Google account activation",
-"badge": "2M Context",
+"limits": "Google account activation; compute limits & 5-hour refresh apply",
+"badge": "1M Context",
+"availability": "InStock"
+},
+{
+"plan_id": "PLAN-GEMINI-ANN-12M",
+"name": "Google AI Pro (12 Months)",
+"plan_type": "Annual",
+"duration": "12 Months (365 Days)",
+"seats": "1 User Account",
+"price_pkr": 11500,
+"price_usd": 41.5,
+"features": [
+"12-month upfront plan (Rs. 958.33/mo equiv.; 20.14% lower than 12x monthly)",
+"Gemini Helium & Gemini 4 Neon/Argon with up to 1M token context",
+"Google One cloud storage & AI credits (edition confirmed upfront on WhatsApp)",
+"30-day replacement warranty (days 31-365 outside replacement window)"
+],
+"limits": "Google account activation; 30-day replacement warranty only",
+"badge": "Save 20%",
 "availability": "InStock"
 }
 ]
