@@ -1,40 +1,17 @@
-# 2027 Page Audit & Implementation — `best/best-ai-coding-tools.html`
+# Page #32 / 102 Audit & 2027 Upgrade Log — `best/best-ai-coding-tools.html`
 
-## 00. Page Identity
-- **Production URL:** https://aidigitools.tech/best/best-ai-coding-tools.html
-- **Repository Source:** `best/best-ai-coding-tools.html`
-- **Template:** Best-Of Ranking
+- **URL:** `https://aidigitools.tech/best/best-ai-coding-tools.html`
 - **Audit Date:** 2026-12-21
-- **Status:** Audited & Upgraded (2027 Standard)
-- **Weighted QA Score:** 95.8 / 100
+- **Disciplines:** SEO, AIO, AEO, GEO, SXO, LLMS, LLMO, LLM
+- **Collaboration:** ChatGPT Chrome Advisor (`Page-32`) + live `search_web` verification (Dec 2026)
 
-## 01. Measured Baseline & Live Telemetry
-- **Title (53 chars):** Best AI Coding Tools in Pakistan (2026) | AIDigiTools
-- **Meta Description (148 chars):** Compare best AI coding tools in Pakistan (2026): Cursor, Claude Code, GitHub Copilot &amp; ChatGPT Plus. Check official USD/PKR rates and PKR plans.
-- **H1:** Best AI Coding Tools in Pakistan (2026): Official vs Local PKR Guide
-- **Canonical:** https://aidigitools.tech/best/best-ai-coding-tools.html
-- **Word Count:** 1436
-- **Internal Inlinks / Outlinks:** 76 inlinks / 22 outlinks
-- **dateModified:** 2026-12-21T18:00:00+05:00
-- **JSON-LD Schema Types:** Organization, ImageObject, ContactPoint, WebSite, WebPage, SpeakableSpecification, Article, Person, BreadcrumbList, ListItem, FAQPage, Question, Answer
-- **GSC Status:** Monitored in GSC
-
-## 02. Eight-Discipline Audit Summary
-- **SEO:** Canonical, title, meta description, descending heading hierarchy, breadcrumbs, and internal link graph verified.
-- **AIO & AEO:** Answer-first `.quick-answer` block, `SpeakableSpecification`, and helpful Q&A coverage verified.
-- **GEO & LLMO:** Brand identity (`AIDigiTools`, Muzaffargarh, Punjab 34200, Pakistan), verified author/organization links, and updated 2026-12 freshness verified.
-- **SXO:** Above-the-fold CTA, Quick Order / WhatsApp routing (`+92 332 6861112`), and transparent PKR/warranty expectations verified.
-- **LLMS & LLM:** Synchronized with `pricing.md`, `llms.txt`, `llms-full.txt`, and `test_commercial_fact_consistency.js`.
-
-## 03. Verified Offers / Commercial Facts
-- Informational / navigational page (no direct SKU offer)
-
-## 04. Top 5 Competitor Benchmark Context
-- Evaluated against `aitoolspak.tech`, `aitoolspak.com`, `subspk.com`, `amazontoolsbuy.com`, and `substore.pk` per [09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md](../../09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md).
-
-## 05. Validation Checklist
-- [x] Commercial-fact consistency (`test_commercial_fact_consistency.js`) passed
-- [x] Full SEO integrity (`audit_full_seo_integrity.js`) passed
-- [x] 19-point prelaunch (`audit_19_point_prelaunch.js`) passed
-- [x] Node CI suite (`run_node_ci_tests.js`) passed
-- [x] IndexNow submitted (`200 OK`)
+## Critical Fixes Applied
+1. **Reconciled Developer Power Suite Bundle Mismatch:**
+   - Updated bundle price from `Rs. 4,200` to **`Rs. 4,400 PKR*`** (`Save Rs. 400` vs `Rs. 4,800` combined) to match `deals.html` (`Claude Pro + ChatGPT Plus`).
+2. **Updated 2027 Model, Credit-Pool & Billing Accuracy:**
+   - Documented Cursor's Nov 30, 2026 transition to **Grok Build** (`Plus $8`, `Premium $30`, `Super $100`, `Ultra $200`, weekly shared pool, separate third-party model billing, Legacy Pro `$20` not auto-available to new users).
+   - Updated **GitHub Copilot Pro** (`$10/mo`: unlimited completions + `1,000` base + `500` flex AI Credits; Pro+ `$39`; Max `$100`; free Copilot Student tier; completions do not consume credits).
+   - Added **Claude Code** `ANTHROPIC_API_KEY` API-billing warning & 5-hr/weekly shared limits, **ChatGPT + Codex** shared usage limits, **Lovable Pro** (100 building credits vs separate hosting/deployed AI), and **n8n Cloud Starter** (2,500 executions/mo, 5 concurrent, 1 shared project, 1,600 Assistant credits, 365-day listing with days 31–365 excluded from 30-day warranty).
+3. **Updated Pakistan FY 2026–27 Section 236Y Math, NDA Security & Schema:**
+   - Replaced outdated `5%–15%` tax text with Section 236Y (`0.50% ATL / 1.00% Non-ATL`) + SadaPay `6.96%` (`~Rs. 3,008.88 ATL / ~Rs. 3,022.88 Non-ATL` on `$10`; `~Rs. 6,017.76 ATL / ~Rs. 6,045.76 Non-ATL` on `$20` @ `Rs. 280/USD`).
+   - Replaced universal rankings with use-case recommendations + 6-tool `ItemList` JSON-LD, added `Cost per accepted PR` formula, mandatory NDA/`.env`/token security notice, `openQuickOrderModal(...)` triggers, synced 8 FAQs, and direct footer links to `warranty.html`, `refunds.html`, `privacy.html`, `shipping-policy.html`, and `affiliate-disclosure.html`.
