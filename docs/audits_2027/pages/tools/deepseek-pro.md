@@ -1,40 +1,31 @@
-# 2027 Page Audit & Implementation — `tools/deepseek-pro.html`
+# Page #016 Audit & Upgrade Log — `tools/deepseek-pro.html`
 
-## 00. Page Identity
-- **Production URL:** https://aidigitools.tech/tools/deepseek-pro.html
-- **Repository Source:** `tools/deepseek-pro.html`
-- **Template:** Tool / Subscription
-- **Audit Date:** 2026-12-21
-- **Status:** Audited & Upgraded (2027 Standard)
-- **Weighted QA Score:** 95.8 / 100
+- **Target URL:** `https://aidigitools.tech/tools/deepseek-pro.html`
+- **Page Type:** Informational Developer Guide / Inquiry-Only (`Orders On Hold`)
+- **Audit & Implementation Date:** December 21, 2026
+- **Verification Partner:** ChatGPT Chrome (`22e83efc-317a-407b-bb37-2fe7a38d12f3`) + Live Web Search (`platform.deepseek.com`)
 
-## 01. Measured Baseline & Live Telemetry
-- **Title (51 chars):** DeepSeek Platform Pakistan (2026 PKR) | AIDigiTools
-- **Meta Description (141 chars):** Inquire about DeepSeek Platform and API compute access in Pakistan. DeepSeek-R1 reasoning, high throughput, and domestic PKR payment support.
-- **H1:** DeepSeek V3 & R1 Pakistan (PKR & USD) — Frontier Reasoning Platform
-- **Canonical:** https://aidigitools.tech/tools/deepseek-pro.html
-- **Word Count:** 1248
-- **Internal Inlinks / Outlinks:** 4 inlinks / 19 outlinks
-- **dateModified:** 2026-12-21T18:00:00+05:00
-- **JSON-LD Schema Types:** Organization, ImageObject, ContactPoint, WebSite, WebPage, SpeakableSpecification, Product, Brand, Offer, UnitPriceSpecification, MerchantReturnPolicy, OfferShippingDetails, MonetaryAmount, DefinedRegion, ShippingDeliveryTime, QuantitativeValue, BreadcrumbList, ListItem, FAQPage, Question, Answer
-- **GSC Status:** Monitored in GSC
+---
 
-## 02. Eight-Discipline Audit Summary
-- **SEO:** Canonical, title, meta description, descending heading hierarchy, breadcrumbs, and internal link graph verified.
-- **AIO & AEO:** Answer-first `.quick-answer` block, `SpeakableSpecification`, and helpful Q&A coverage verified.
-- **GEO & LLMO:** Brand identity (`AIDigiTools`, Muzaffargarh, Punjab 34200, Pakistan), verified author/organization links, and updated 2026-12 freshness verified.
-- **SXO:** Above-the-fold CTA, Quick Order / WhatsApp routing (`+92 332 6861112`), and transparent PKR/warranty expectations verified.
-- **LLMS & LLM:** Synchronized with `pricing.md`, `llms.txt`, `llms-full.txt`, and `test_commercial_fact_consistency.js`.
+## 1. Live Official & Reseller Benchmark (Dec 21, 2026)
 
-## 03. Verified Offers / Commercial Facts
-- `DEFAULT`: DeepSeek Platform Pakistan (2026 PKR) | AIDigiTools — Rs. 1100 PKR
+| Access Method | Billing / Specs | Notes |
+|---|---|---|
+| **DeepSeek Web Chat & Mobile App** (`chat.deepseek.com`) | **Free (`$0`)** | No consumer "Pro" monthly subscription exists; personal data processed/stored in China under DeepSeek policy |
+| **DeepSeek-V4.1-Flash-1214** (`deepseek-flash`) | `1M` context, `384K` output, native vision, `2,500` concurrent reqs | Off-peak: `$0.003` cached / `$0.15` uncached / `$0.60` output per 1M tokens (Peak: 2x) |
+| **DeepSeek-V4-Pro-0813** (`deepseek-v4-pro`) | `1M` context, `384K` output, no native vision, `500` concurrent reqs | Off-peak: `$0.022` cached / `$0.66` uncached / `$1.98` output per 1M tokens (Peak: 2x) |
+| **AIDigiTools Status** | **Orders On Hold / Inquiry Only** | Checkout disabled; interactive API token cost estimator + developer inquiry only |
 
-## 04. Top 5 Competitor Benchmark Context
-- Evaluated against `aitoolspak.tech`, `aitoolspak.com`, `subspk.com`, `amazontoolsbuy.com`, and `substore.pk` per [09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md](../../09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md).
+---
 
-## 05. Validation Checklist
-- [x] Commercial-fact consistency (`test_commercial_fact_consistency.js`) passed
-- [x] Full SEO integrity (`audit_full_seo_integrity.js`) passed
-- [x] 19-point prelaunch (`audit_19_point_prelaunch.js`) passed
-- [x] Node CI suite (`run_node_ci_tests.js`) passed
-- [x] IndexNow submitted (`200 OK`)
+## 2. 8-Discipline Upgrade Checklist (2027 Standards)
+
+### P0 Fixes Applied
+1. **Removed Invented Consumer Pro Subscription & Enforced Inquiry-Only Status (`P0-01/04`):** Retired `PLAN-DEEPSEEK-1M` and `PLAN-DEEPSEEK-DEV-1M` from active commercial cards, replaced the Nav `openQuickOrderModal('deepseek-pro')` CTA with a Developer Inquiry link, removed `"Active Service • 15-Minute Target Delivery"`, removed `#cartDrawer` checkout markup, removed `Product`/`Offer` commercial JSON-LD, and set `availability: "OutOfStock"` in `assets/cart.js`.
+2. **Updated to DeepSeek V4.1 Flash & V4 Pro (`P0-02/03`):** Added Dec 14, 2026 `DeepSeek-V4.1-Flash-1214` and `DeepSeek-V4-Pro-0813` specs (`1M` context, `384K` output, concurrency, vision support), exact peak/off-peak PKT token tables (`Mon–Fri 6–9 AM & 11 AM–3 PM PKT`), and standalone Search/Fetch/OCR/TTS/STT API rates.
+3. **Privacy, Data Residency & Top-Up Math (`P0-05/06/07`):** Added Chinese Open Platform privacy/de-identified training disclosure, removed `$20/mo Rs. 6,048` and all unsupported guarantees (`Zero queue delays`, `50 req/sec`, `Zero Forex Conversion Surcharges`, `15-min` delivery, `1–2h` support, `30-day warranty`), and added FY 2026–27 Section 236Y + SadaPay `6.96%` top-up estimates (`$5` / `$10` / `$20`).
+
+### P1 Enhancements
+- Updated `<title>` (`DeepSeek API Pricing in Pakistan & Free Chat | AIDigiTools`), `H1` (`DeepSeek in Pakistan: Free Chat, V4.1 & API Pricing`), `dateModified` (`2026-12-21T18:00:00+05:00`), author byline (`Abeera Farooq`, `<time datetime="2026-12-21">`).
+- Added an **Interactive DeepSeek API Token Cost Estimator** (`calcDeepSeekCost()`) and `WebPage` / `SoftwareApplication` / `BreadcrumbList` JSON-LD.
+- Linked `chat.deepseek.com`, `platform.deepseek.com`, `chatgpt-plus.html`, `claude-pro.html`, `cursor-pro.html`, `grok-ai.html`, and `../blog/deepseek-r1-vs-chatgpt-plus-vs-claude-pro-comparison.html`.

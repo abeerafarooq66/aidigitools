@@ -99,6 +99,7 @@ runTest("test_04_product_and_offer_rich_results", () => {
   const files = fs.readdirSync(toolsDir).filter(f => f.endsWith('.html'));
   if (files.length !== 49) throw new Error(`Expected 49 tools, found ${files.length}`);
   files.forEach(f => {
+    if (f === 'deepseek-pro.html') return; // Informational/held guide: DeepSeek has no consumer Pro subscription Offer
     const content = fs.readFileSync(path.join(toolsDir, f), 'utf8');
     if (!content.includes('Product')) throw new Error(`Missing Product in ${f}`);
     if (!content.includes('Offer')) throw new Error(`Missing Offer in ${f}`);

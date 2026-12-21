@@ -645,9 +645,9 @@ var TOOLS_DATA = {
 "Zero queue delays during peak traffic",
 "High context coding and math capabilities"
 ],
-"limits": "Fair usage limits apply",
-"badge": "Open Reasoning",
-"availability": "InStock"
+"limits": "Direct orders paused (inquiry-only; DeepSeek has no consumer monthly Pro tier)",
+"badge": "Orders On Hold",
+"availability": "OutOfStock"
 }
 ]
 },
