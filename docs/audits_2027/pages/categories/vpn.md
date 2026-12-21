@@ -1,40 +1,18 @@
-# 2027 Page Audit & Implementation — `categories/vpn.html`
+# Page #29 / 102 Audit & 2027 Upgrade Log — `categories/vpn.html`
 
-## 00. Page Identity
-- **Production URL:** https://aidigitools.tech/categories/vpn.html
-- **Repository Source:** `categories/vpn.html`
-- **Template:** Category Hub
+- **URL:** `https://aidigitools.tech/categories/vpn.html`
 - **Audit Date:** 2026-12-21
-- **Status:** Audited & Upgraded (2027 Standard)
-- **Weighted QA Score:** 95.8 / 100
+- **Disciplines:** SEO, AIO, AEO, GEO, SXO, LLMS, LLMO, LLM
+- **Collaboration:** ChatGPT Chrome Advisor (`Page-29`) + live `search_web` verification (Dec 2026)
 
-## 01. Measured Baseline & Live Telemetry
-- **Title (51 chars):** Best VPN for Pakistan: Plans & Prices | AIDigiTools
-- **Meta Description (135 chars):** Compare best VPNs in Pakistan for fast browsing &amp; AI access: NordVPN &amp; Surfshark with PKR pricing and 15-minute WhatsApp setup.
-- **H1:** Best VPNs for Secure AI Access &amp; Privacy
-- **Canonical:** https://aidigitools.tech/categories/vpn.html
-- **Word Count:** 583
-- **Internal Inlinks / Outlinks:** 133 inlinks / 18 outlinks
-- **dateModified:** 2026-12-21T18:00:00+05:00
-- **JSON-LD Schema Types:** Organization, ImageObject, ContactPoint, WebSite, WebPage, SpeakableSpecification, CollectionPage, ItemList, ListItem, BreadcrumbList, FAQPage, Question, Answer
-- **GSC Status:** Monitored in GSC
-
-## 02. Eight-Discipline Audit Summary
-- **SEO:** Canonical, title, meta description, descending heading hierarchy, breadcrumbs, and internal link graph verified.
-- **AIO & AEO:** Answer-first `.quick-answer` block, `SpeakableSpecification`, and helpful Q&A coverage verified.
-- **GEO & LLMO:** Brand identity (`AIDigiTools`, Muzaffargarh, Punjab 34200, Pakistan), verified author/organization links, and updated 2026-12 freshness verified.
-- **SXO:** Above-the-fold CTA, Quick Order / WhatsApp routing (`+92 332 6861112`), and transparent PKR/warranty expectations verified.
-- **LLMS & LLM:** Synchronized with `pricing.md`, `llms.txt`, `llms-full.txt`, and `test_commercial_fact_consistency.js`.
-
-## 03. Verified Offers / Commercial Facts
-- Informational / navigational page (no direct SKU offer)
-
-## 04. Top 5 Competitor Benchmark Context
-- Evaluated against `aitoolspak.tech`, `aitoolspak.com`, `subspk.com`, `amazontoolsbuy.com`, and `substore.pk` per [09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md](../../09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md).
-
-## 05. Validation Checklist
-- [x] Commercial-fact consistency (`test_commercial_fact_consistency.js`) passed
-- [x] Full SEO integrity (`audit_full_seo_integrity.js`) passed
-- [x] 19-point prelaunch (`audit_19_point_prelaunch.js`) passed
-- [x] Node CI suite (`run_node_ci_tests.js`) passed
-- [x] IndexNow submitted (`200 OK`)
+## Critical Fixes Applied
+1. **Reconciled Both Price & Tier Mismatches vs `assets/cart.js`:**
+   - `nordvpn`: `NordVPN Ultimate Rs. 600` -> `NordVPN Standard Rs. 850 PKR*` (`PLAN-NORD-1M`), Annual Complete `Rs. 5,400 PKR*` (`PLAN-NORD-12M`).
+   - `surfshark-vpn`: `Rs. 850` -> `Rs. 800 PKR*` (`PLAN-SURF-1M`), Annual One+ `Rs. 4,800 PKR*` (`PLAN-SURF-12M`).
+   - Added `data-tool="nordvpn"` and `data-tool="surfshark-vpn"` matching `ItemList` 1..2 and extended `scripts/test_category_commercial_consistency.js` (`30 rows` across all 4 category hubs).
+2. **PTA VPN Registration & Compliance Accuracy:**
+   - Distinguished CVAS-Data licensed providers (Nov 2025) from global consumer VPNs (NordVPN & Surfshark should not be presumed PTA-licensed).
+   - Documented `ipregistration.pta.gov.pk` freelancer registration including the mobile-number-based registration option (static IP not universally mandatory), PSEB distinctions, and that a dedicated VPN IP is not a PTA-registered IP.
+3. **Protocol, Security & AI Platform IP Disclosures:**
+   - Added accurate protocol & architecture details (`NordLynx`, `NordWhisper` vs `WireGuard`, `Dausos`, `Nexus` SDN) and official device limits (`10` vs `Unlimited`, Antivirus `5`) distinguished from delivered seat allowances.
+   - Removed unrestricted AI-access, zero-forex, zero-card-decline, and anonymity guarantees; added AI-platform IP/CAPTCHA warning, Shared-VPN Security/Banking notice, FY 2026–27 Section 236Y + SadaPay `6.96%` math (`7.46% ATL / 7.96% Non-ATL`), 30-day warranty scope (`days 31–365` excluded), and footer links to `warranty.html`, `refunds.html`, `privacy.html`, `shipping-policy.html`, and `affiliate-disclosure.html`.

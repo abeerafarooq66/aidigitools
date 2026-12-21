@@ -22,7 +22,7 @@ for (const m of cartSrc.matchAll(/"([a-z0-9-]+)"\s*:\s*\{\s*"slug"\s*:\s*"\1"([\
 const errors = [];
 let totalRows = 0;
 
-for (const catRel of ['categories/coding.html', 'categories/image.html', 'categories/video.html']) {
+for (const catRel of ['categories/coding.html', 'categories/image.html', 'categories/video.html', 'categories/vpn.html']) {
   const catHtml = fs.readFileSync(path.join(ROOT, catRel), 'utf8');
   const rowOrder = [];
   for (const rm of catHtml.matchAll(/<tr\s+data-tool="([^"]+)">([\s\S]*?)<\/tr>/g)) {
@@ -71,4 +71,4 @@ if (errors.length > 0) {
   console.error('CATEGORY COMMERCIAL CONSISTENCY FAILED:\n- ' + errors.join('\n- '));
   process.exit(1);
 }
-console.log(`CATEGORY COMMERCIAL CONSISTENCY: 100% PASS (${totalRows} rows verified across coding, image & video hubs)`);
+console.log(`CATEGORY COMMERCIAL CONSISTENCY: 100% PASS (${totalRows} rows verified across coding, image, video & vpn hubs)`);
