@@ -158,5 +158,13 @@ Disallow: /private/
 Disallow: /data/previews/
 Allow: /
 
+# 2027 Content-Signal & AI Agent Discovery Endpoints
+Content-Signal: search=yes, ai-train=yes, ai-input=yes
+Allow: /llms.txt$
+Allow: /llms-full.txt$
+Allow: /agents.md$
+Allow: /pricing.md$
+Allow: /.well-known/agent-card.json$
+
 # Sitemaps & Feeds
 Sitemap: https://aidigitools.tech/sitemap.xml

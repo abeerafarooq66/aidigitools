@@ -57,256 +57,270 @@
 
   <!-- Consolidated Schema.org Graph -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://aidigitools.tech/#organization",
-        "name": "AIDigiTools",
-        "url": "https://aidigitools.tech/",
-        "logo": {
-          "@type": "ImageObject",
-          "@id": "https://aidigitools.tech/#logo",
-          "url": "https://aidigitools.tech/assets/images/aidigitools-logo.png",
-          "caption": "AIDigiTools"
-        },
-        "sameAs": [
-          "https://github.com/abeerafarooq66",
-          "https://wa.me/923326861112"
-        ],
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+92-332-6861112",
-          "contactType": "customer service",
-          "areaServed": "PK",
-          "availableLanguage": ["English", "Urdu"]
-        }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://aidigitools.tech/#organization",
+      "name": "AIDigiTools",
+      "url": "https://aidigitools.tech/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://aidigitools.tech/#logo",
+        "url": "https://aidigitools.tech/assets/images/aidigitools-logo.png",
+        "caption": "AIDigiTools"
       },
-      {
-        "@type": "WebSite",
-        "@id": "https://aidigitools.tech/#website",
-        "url": "https://aidigitools.tech/",
-        "name": "AIDigiTools",
-        "publisher": {
-          "@id": "https://aidigitools.tech/#organization"
-        }
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://aidigitools.tech/deals.html#webpage",
-        "url": "https://aidigitools.tech/deals.html",
-        "name": "AI Software Bundles & Deals in Pakistan | AIDigiTools",
-        "isPartOf": {
-          "@id": "https://aidigitools.tech/#website"
-        },
-        "breadcrumb": {
-          "@id": "https://aidigitools.tech/deals.html#breadcrumb"
-        },
-        "mainEntity": {
-          "@id": "https://aidigitools.tech/deals.html#bundle-catalog"
-        },
-        "speakable": {
-          "@type": "SpeakableSpecification",
-          "cssSelector": [
-            ".quick-answer",
-            "h1"
-          ]
-        }
-      },
-      {
-        "@type": "ItemList",
-        "@id": "https://aidigitools.tech/deals.html#bundle-catalog",
-        "name": "Curated AI Software Bundles & Package Deals",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "item": {
-              "@type": "Product",
-              "name": "Creator Studio Bundle",
-              "description": "Complete content creation suite combining ChatGPT Plus, Canva Pro, and CapCut Pro for scripting, thumbnails, and viral 4K video editing.",
-              "image": "https://aidigitools.tech/assets/images/aidigitools-orbit-emblem.png",
-              "offers": {
-                "@type": "Offer",
-                "price": "3450",
-                "priceCurrency": "PKR",
-                "priceValidUntil": "2027-12-31",
-                "availability": "https://schema.org/InStock",
-                "seller": { "@id": "https://aidigitools.tech/#organization" },
-                "hasMerchantReturnPolicy": {
-                  "@type": "MerchantReturnPolicy",
-                  "applicableCountry": "PK",
-                  "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
-                  "merchantReturnLink": "https://aidigitools.tech/policies.html#refunds"
-                }
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "item": {
-              "@type": "Product",
-              "name": "Developer Power Suite",
-              "description": "Dual-engine software development workstation featuring Claude Pro (Sonnet & Artifacts) and ChatGPT Plus (Canvas & Architecture).",
-              "image": "https://aidigitools.tech/assets/images/aidigitools-orbit-emblem.png",
-              "offers": {
-                "@type": "Offer",
-                "price": "4400",
-                "priceCurrency": "PKR",
-                "priceValidUntil": "2027-12-31",
-                "availability": "https://schema.org/InStock",
-                "seller": { "@id": "https://aidigitools.tech/#organization" },
-                "hasMerchantReturnPolicy": {
-                  "@type": "MerchantReturnPolicy",
-                  "applicableCountry": "PK",
-                  "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
-                  "merchantReturnLink": "https://aidigitools.tech/policies.html#refunds"
-                }
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "item": {
-              "@type": "Product",
-              "name": "Privacy & AI Pro Pack",
-              "description": "Encrypted digital workstation pairing ChatGPT Plus with NordVPN Ultimate for secure, unthrottled global development.",
-              "image": "https://aidigitools.tech/assets/images/aidigitools-orbit-emblem.png",
-              "offers": {
-                "@type": "Offer",
-                "price": "2900",
-                "priceCurrency": "PKR",
-                "priceValidUntil": "2027-12-31",
-                "availability": "https://schema.org/InStock",
-                "seller": { "@id": "https://aidigitools.tech/#organization" },
-                "hasMerchantReturnPolicy": {
-                  "@type": "MerchantReturnPolicy",
-                  "applicableCountry": "PK",
-                  "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
-                  "merchantReturnLink": "https://aidigitools.tech/policies.html#refunds"
-                }
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "item": {
-              "@type": "Product",
-              "name": "AI Filmmaker Motion Studio",
-              "description": "High-end generative video production suite bundling Google Veo Omni, Runway AI Video, and CapCut Pro 4K export.",
-              "image": "https://aidigitools.tech/assets/images/aidigitools-orbit-emblem.png",
-              "offers": {
-                "@type": "Offer",
-                "price": "4200",
-                "priceCurrency": "PKR",
-                "priceValidUntil": "2027-12-31",
-                "availability": "https://schema.org/InStock",
-                "seller": { "@id": "https://aidigitools.tech/#organization" },
-                "hasMerchantReturnPolicy": {
-                  "@type": "MerchantReturnPolicy",
-                  "applicableCountry": "PK",
-                  "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
-                  "merchantReturnLink": "https://aidigitools.tech/policies.html#refunds"
-                }
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "item": {
-              "@type": "Product",
-              "name": "AI Voice & Audio Creator Pack",
-              "description": "Studio-grade audio production pack combining ElevenLabs Creator (100K chars & voice cloning) and Suno AI Pro commercial music.",
-              "image": "https://aidigitools.tech/assets/images/aidigitools-orbit-emblem.png",
-              "offers": {
-                "@type": "Offer",
-                "price": "4800",
-                "priceCurrency": "PKR",
-                "priceValidUntil": "2027-12-31",
-                "availability": "https://schema.org/InStock",
-                "seller": { "@id": "https://aidigitools.tech/#organization" },
-                "hasMerchantReturnPolicy": {
-                  "@type": "MerchantReturnPolicy",
-                  "applicableCountry": "PK",
-                  "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
-                  "merchantReturnLink": "https://aidigitools.tech/policies.html#refunds"
-                }
-              }
-            }
-          }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://aidigitools.tech/deals.html#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://aidigitools.tech/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Bundles & Deals",
-            "item": "https://aidigitools.tech/deals.html"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://aidigitools.tech/deals.html#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How do AI software bundles save money compared to individual subscriptions?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Subscribing to foreign AI software tools individually requires paying separate dollar conversion fees, bank processing markups, and multiple 16 percent withholding tax deductions. AIDigiTools packages complementary software into pre-configured bundles (such as ChatGPT Plus, Canva Pro, and CapCut Pro) with bulk volume discounts, delivering up to 40 percent net savings in Pakistani Rupees."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are AIDigiTools bundle deals private individual accounts or shared group-buys?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "AIDigiTools provides verified, private workspace access for all professional tiers. Unlike unauthorized group-buy forums that crowd 50+ users onto one shared login causing data leaks and instant bans, our accounts maintain isolated user sessions backed by a comprehensive 30-day replacement warranty."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What payment methods are accepted for software bundle deals in Pakistan?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Pakistani creators and developers can purchase all bundles using local domestic payment rails including EasyPaisa, JazzCash, SadaPay, NayaPay, and Raast Bank Transfer (IBFT). Global clients can settle via Wise or Binance Pay (USDT) without foreign transaction friction."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How quickly are bundle credentials delivered after payment confirmation?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "All software bundle activations are processed through our dedicated Muzaffargarh operations desk via WhatsApp (03326861112) within our standard 15-minute delivery SLA target."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I customize an AI software bundle with different tools?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. If our pre-packaged bundles do not match your exact creative or development workflow, you can contact our WhatsApp operations team (03326861112) to create a custom AI software stack with tailored PKR package pricing."
-            }
-          }
+      "sameAs": [
+        "https://github.com/abeerafarooq66",
+        "https://wa.me/923326861112"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+92-332-6861112",
+        "contactType": "customer service",
+        "areaServed": "PK",
+        "availableLanguage": [
+          "English",
+          "Urdu"
         ]
       }
-    ]
-  }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://aidigitools.tech/#website",
+      "url": "https://aidigitools.tech/",
+      "name": "AIDigiTools",
+      "publisher": {
+        "@id": "https://aidigitools.tech/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://aidigitools.tech/deals.html#webpage",
+      "url": "https://aidigitools.tech/deals.html",
+      "name": "AI Software Bundles & Deals in Pakistan | AIDigiTools",
+      "isPartOf": {
+        "@id": "https://aidigitools.tech/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://aidigitools.tech/deals.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://aidigitools.tech/deals.html#bundle-catalog"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          ".quick-answer",
+          "h1"
+        ]
+      },
+      "dateModified": "2026-12-21T18:00:00+05:00"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://aidigitools.tech/deals.html#bundle-catalog",
+      "name": "Curated AI Software Bundles & Package Deals",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Product",
+            "name": "Creator Studio Bundle",
+            "description": "Complete content creation suite combining ChatGPT Plus, Canva Pro, and CapCut Pro for scripting, thumbnails, and viral 4K video editing.",
+            "image": "https://aidigitools.tech/assets/images/aidigitools-orbit-emblem.png",
+            "offers": {
+              "@type": "Offer",
+              "price": "3450",
+              "priceCurrency": "PKR",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "seller": {
+                "@id": "https://aidigitools.tech/#organization"
+              },
+              "hasMerchantReturnPolicy": {
+                "@type": "MerchantReturnPolicy",
+                "applicableCountry": "PK",
+                "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+                "merchantReturnLink": "https://aidigitools.tech/policies.html#refunds"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Product",
+            "name": "Developer Power Suite",
+            "description": "Dual-engine software development workstation featuring Claude Pro (Sonnet & Artifacts) and ChatGPT Plus (Canvas & Architecture).",
+            "image": "https://aidigitools.tech/assets/images/aidigitools-orbit-emblem.png",
+            "offers": {
+              "@type": "Offer",
+              "price": "4400",
+              "priceCurrency": "PKR",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "seller": {
+                "@id": "https://aidigitools.tech/#organization"
+              },
+              "hasMerchantReturnPolicy": {
+                "@type": "MerchantReturnPolicy",
+                "applicableCountry": "PK",
+                "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+                "merchantReturnLink": "https://aidigitools.tech/policies.html#refunds"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Product",
+            "name": "Privacy & AI Pro Pack",
+            "description": "Encrypted digital workstation pairing ChatGPT Plus with NordVPN Ultimate for secure, unthrottled global development.",
+            "image": "https://aidigitools.tech/assets/images/aidigitools-orbit-emblem.png",
+            "offers": {
+              "@type": "Offer",
+              "price": "2900",
+              "priceCurrency": "PKR",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "seller": {
+                "@id": "https://aidigitools.tech/#organization"
+              },
+              "hasMerchantReturnPolicy": {
+                "@type": "MerchantReturnPolicy",
+                "applicableCountry": "PK",
+                "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+                "merchantReturnLink": "https://aidigitools.tech/policies.html#refunds"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Product",
+            "name": "AI Filmmaker Motion Studio",
+            "description": "High-end generative video production suite bundling Google Veo Omni, Runway AI Video, and CapCut Pro 4K export.",
+            "image": "https://aidigitools.tech/assets/images/aidigitools-orbit-emblem.png",
+            "offers": {
+              "@type": "Offer",
+              "price": "4200",
+              "priceCurrency": "PKR",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "seller": {
+                "@id": "https://aidigitools.tech/#organization"
+              },
+              "hasMerchantReturnPolicy": {
+                "@type": "MerchantReturnPolicy",
+                "applicableCountry": "PK",
+                "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+                "merchantReturnLink": "https://aidigitools.tech/policies.html#refunds"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Product",
+            "name": "AI Voice & Audio Creator Pack",
+            "description": "Studio-grade audio production pack combining ElevenLabs Creator (100K chars & voice cloning) and Suno AI Pro commercial music.",
+            "image": "https://aidigitools.tech/assets/images/aidigitools-orbit-emblem.png",
+            "offers": {
+              "@type": "Offer",
+              "price": "4800",
+              "priceCurrency": "PKR",
+              "priceValidUntil": "2027-12-31",
+              "availability": "https://schema.org/InStock",
+              "seller": {
+                "@id": "https://aidigitools.tech/#organization"
+              },
+              "hasMerchantReturnPolicy": {
+                "@type": "MerchantReturnPolicy",
+                "applicableCountry": "PK",
+                "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+                "merchantReturnLink": "https://aidigitools.tech/policies.html#refunds"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://aidigitools.tech/deals.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://aidigitools.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bundles & Deals",
+          "item": "https://aidigitools.tech/deals.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://aidigitools.tech/deals.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do AI software bundles save money compared to individual subscriptions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Subscribing to foreign AI software tools individually requires paying separate dollar conversion fees, bank processing markups, and multiple 16 percent withholding tax deductions. AIDigiTools packages complementary software into pre-configured bundles (such as ChatGPT Plus, Canva Pro, and CapCut Pro) with bulk volume discounts, delivering up to 40 percent net savings in Pakistani Rupees."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are AIDigiTools bundle deals private individual accounts or shared group-buys?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AIDigiTools provides verified, private workspace access for all professional tiers. Unlike unauthorized group-buy forums that crowd 50+ users onto one shared login causing data leaks and instant bans, our accounts maintain isolated user sessions backed by a comprehensive 30-day replacement warranty."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What payment methods are accepted for software bundle deals in Pakistan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pakistani creators and developers can purchase all bundles using local domestic payment rails including EasyPaisa, JazzCash, SadaPay, NayaPay, and Raast Bank Transfer (IBFT). Global clients can settle via Wise or Binance Pay (USDT) without foreign transaction friction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How quickly are bundle credentials delivered after payment confirmation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All software bundle activations are processed through our dedicated Muzaffargarh operations desk via WhatsApp (03326861112) within our standard 15-minute delivery SLA target."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I customize an AI software bundle with different tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. If our pre-packaged bundles do not match your exact creative or development workflow, you can contact our WhatsApp operations team (03326861112) to create a custom AI software stack with tailored PKR package pricing."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
   <script defer src="assets/analytics-events.js"></script>
 </head>
@@ -412,7 +426,7 @@
         <div class="price-tag">Rs. 4,400 PKR <span class="period">(~$16 USD) / month</span></div>
         <ul class="feature-list">
           <li><span class="check"><svg class="icon-svg" style="width:12px;height:12px" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span> <strong><a href="tools/claude-pro.html" style="color:inherit; text-decoration:none;">Claude Pro</a></strong>: Claude 3.5 &amp; 3.7 Sonnet + Live Artifacts</li>
-          <li><span class="check"><svg class="icon-svg" style="width:12px;height:12px" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span> <strong><a href="tools/chatgpt-plus.html" style="color:inherit; text-decoration:none;">ChatGPT Plus</a></strong>: GPT-4o Canvas &amp; System Architecture</li>
+          <li><span class="check"><svg class="icon-svg" style="width:12px;height:12px" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span> <strong><a href="tools/chatgpt-plus.html" style="color:inherit; text-decoration:none;">ChatGPT Plus</a></strong>: GPT-5 &amp; o3 Canvas &amp; System Architecture</li>
           <li><span class="check"><svg class="icon-svg" style="width:12px;height:12px" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span> EasyPaisa, JazzCash, SadaPay &amp; Raast Accepted</li>
           <li><span class="check"><svg class="icon-svg" style="width:12px;height:12px" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span> 15-Minute Target WhatsApp Setup</li>
           <li><span class="check"><svg class="icon-svg" style="width:12px;height:12px" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span> 30-Day Replacement Warranty Included</li>
@@ -435,7 +449,7 @@
         <p>Frontier intelligence combined with military-grade encryption and secure global browsing.</p>
         <div class="price-tag">Rs. 2,900 PKR <span class="period">(~$10 USD) / month</span></div>
         <ul class="feature-list">
-          <li><span class="check"><svg class="icon-svg" style="width:12px;height:12px" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span> <strong><a href="tools/chatgpt-plus.html" style="color:inherit; text-decoration:none;">ChatGPT Plus</a></strong>: Full OpenAI GPT-4o &amp; Voice Workspace</li>
+          <li><span class="check"><svg class="icon-svg" style="width:12px;height:12px" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span> <strong><a href="tools/chatgpt-plus.html" style="color:inherit; text-decoration:none;">ChatGPT Plus</a></strong>: Full OpenAI GPT-5 &amp; o3 &amp; Voice Workspace</li>
           <li><span class="check"><svg class="icon-svg" style="width:12px;height:12px" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span> <strong><a href="tools/nordvpn.html" style="color:inherit; text-decoration:none;">NordVPN Ultimate</a></strong>: 6,000+ Servers &amp; Threat Protection</li>
           <li><span class="check"><svg class="icon-svg" style="width:12px;height:12px" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span> EasyPaisa, JazzCash, SadaPay &amp; Raast Accepted</li>
           <li><span class="check"><svg class="icon-svg" style="width:12px;height:12px" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span> Rapid 15-Minute Provisioning</li>

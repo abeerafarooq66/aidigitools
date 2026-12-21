@@ -3,6 +3,13 @@
 > AIDigiTools (https://aidigitools.tech) is Pakistan's premier verified AI software subscription marketplace and enterprise digital engineering agency.
 > We offer direct domestic Pakistani payment settlement (Raast Instant 0% fee, Bank Alfalah / Meezan IBFT, SadaPay, NayaPay, JazzCash, EasyPaisa, Wise, and USDT TRC-20) with sub-second WhatsApp concierge routing (+92 332 6861112) and a 30-day replacement warranty.
 
+## Machine-Readable Agent & Pricing Endpoints
+- [Official PKR Pricing Index (Markdown)](https://aidigitools.tech/pricing.md): Token-efficient Markdown pricing table for all 49+ AI subscriptions and 19 agency services in PKR.
+- [A2A Agent Discovery Card (JSON)](https://aidigitools.tech/.well-known/agent-card.json): 2027 Agent-to-Agent discovery metadata, capabilities, and WhatsApp order endpoint.
+- [Full LLM Corpus (llms-full.txt)](https://aidigitools.tech/llms-full.txt): Complete product, service, SLA, and payment-rail catalog.
+- [Agent Operational Guide (agents.md)](https://aidigitools.tech/agents.md): Structured agent instructions for catalog lookup and WhatsApp order routing.
+- [XML Sitemap](https://aidigitools.tech/sitemap.xml): Canonical index of all public URLs.
+
 ## Main Sections
 - [Home & Storefront](https://aidigitools.tech/): Official digital marketplace index for 49+ AI subscriptions, developer stacks, and student software licenses in Pakistan.
 - [Digital & Engineering Services](https://aidigitools.tech/services.html): Professional agency services hub covering academic verification, full-stack engineering, and cloud security.
@@ -25,7 +32,7 @@
 - [Custom Web & Mobile Development](https://aidigitools.tech/services/custom-web-development.html): High-performance Next.js and full-stack web engineering achieving 99+ Lighthouse scores and microsecond speeds. (From Rs. 45,000)
 - [Vibe Coding Rescue & Production Hardening](https://aidigitools.tech/services/vibe-coding-rescue.html): Architecture refactoring, state-loop debugging, and secret leak purging for AI-generated codebases. (From Rs. 25,000)
 - [WhatsApp Business Automation](https://aidigitools.tech/services/whatsapp-automation.html): Official Meta Cloud API chatbot setups with sub-second automated responses in Roman Urdu and English. (From Rs. 35,000)
-- [AI Voice Agents & Inbound Telephony](https://aidigitools.tech/services/ai-voice-agents.html): Sub-500ms voice bots integrating Deepgram Nova-2, Claude 3.5 Sonnet, and Cartesia Sonic speech synthesis. (From Rs. 65,000)
+- [AI Voice Agents & Inbound Telephony](https://aidigitools.tech/services/ai-voice-agents.html): Sub-500ms voice bots integrating Deepgram Nova-2, Claude Sonnet 4.5, and Cartesia Sonic speech synthesis. (From Rs. 65,000)
 - [n8n Workflow Automation Engine](https://aidigitools.tech/services/n8n-workflow-automation.html): Self-hosted webhook pipelines replacing costly Zapier/Make fees with zero recurring software seat tax. (From Rs. 28,000)
 - [AI Business Brain & Private RAG](https://aidigitools.tech/services/ai-business-brain.html): Private Qdrant vector retrieval architecture grounded in internal company SOPs with zero hallucination. (From Rs. 55,000)
 - [Zero-Cost Custom Business Email](https://aidigitools.tech/services/zero-cost-custom-email.html): Cloudflare Email Routing architecture eliminating Google Workspace / MS 365 per-user monthly bills. (From Rs. 4,500)
@@ -42,12 +49,12 @@
 - [Adobe Creative Cloud All Apps](https://aidigitools.tech/tools/adobe-creative-cloud.html): Full 20+ creative app suite with Firefly credits and domestic payment support. (Rs. 1,400)
 - [Canva Pro Workspace](https://aidigitools.tech/tools/canva-pro.html): Magic Studio, brand kits, and 100M+ premium assets with 15-min delivery. (Rs. 600)
 - [CapCut Pro Video Editor](https://aidigitools.tech/tools/capcut-pro.html): 4K 60fps exports, AI auto-captions, and cloud space with PKR bank rails. (Rs. 950)
-- [ChatGPT Plus Subscription](https://aidigitools.tech/tools/chatgpt-plus.html): GPT-4o, Advanced Voice mode, DALL-E 3, and Canvas coding with zero FX markup. (Rs. 2,300)
-- [Claude Pro Anthropic](https://aidigitools.tech/tools/claude-pro.html): Claude 3.5 Sonnet, Projects, high-volume tokens, and domestic PKR settlement. (Rs. 2,500)
+- [ChatGPT Plus Subscription](https://aidigitools.tech/tools/chatgpt-plus.html): GPT-5 & o3, Advanced Voice mode, image generation, and Canvas coding with zero FX markup. (Rs. 2,300)
+- [Claude Pro Anthropic](https://aidigitools.tech/tools/claude-pro.html): Claude Sonnet 4.5 & Opus 4.5, Projects, high-volume tokens, and domestic PKR settlement. (Rs. 2,500)
 - [Cursor Pro AI Code Editor](https://aidigitools.tech/tools/cursor-pro.html): In-editor multi-file agentic refactoring and composer without credit card friction. (Rs. 3,800)
 - [ElevenLabs Creator](https://aidigitools.tech/tools/elevenlabs-creator.html): Ultra-realistic voice synthesis, voice cloning, and 100k character allocation. (Rs. 2,800)
 - [Midjourney v6.1](https://aidigitools.tech/tools/midjourney.html): High-resolution generative imaging and web editor access with PKR payment. (Rs. 2,900)
-- [Perplexity Pro](https://aidigitools.tech/tools/perplexity-pro.html): Real-time academic research with Claude 3.5 Sonnet switching and file uploads. (Rs. 2,200)
+- [Perplexity Pro](https://aidigitools.tech/tools/perplexity-pro.html): Real-time academic research with Claude Sonnet 4.5 & GPT-5 model switching and file uploads. (Rs. 2,200)
 - [QuillBot Premium](https://aidigitools.tech/tools/quillbot-premium.html): Advanced academic paraphrasing, grammar checking, and summarization in PKR. (Rs. 1,600)
 - [Runway Gen-3 Alpha](https://aidigitools.tech/tools/runway-gen3.html): State-of-the-art cinematic text-to-video, motion brush, and Act-Two camera control. (Rs. 1,800)
 - [Suno AI Music](https://aidigitools.tech/tools/suno-ai.html): Commercial AI music & song generation (2,500 credits/mo) with local PKR settlement. (Rs. 2,600)

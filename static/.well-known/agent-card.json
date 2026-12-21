@@ -1,0 +1,31 @@
+{
+  "name": "AIDigiTools Pakistan",
+  "description": "Independent AI tool subscription concierge and AI automation engineering agency in Pakistan with transparent PKR pricing, EasyPaisa/JazzCash/SadaPay/Raast checkout, 15-minute target WhatsApp delivery, and 30-day replacement warranty.",
+  "url": "https://aidigitools.tech/",
+  "version": "2027.1",
+  "provider": {
+    "organization": "AIDigiTools",
+    "location": "Muzaffargarh, Punjab 34200, Pakistan",
+    "email": "hello@aidigitools.tech",
+    "whatsapp": "+92-332-6861112"
+  },
+  "capabilities": {
+    "catalog_lookup": true,
+    "pkr_pricing_index": "https://aidigitools.tech/pricing.md",
+    "llms_index": "https://aidigitools.tech/llms.txt",
+    "llms_full": "https://aidigitools.tech/llms-full.txt",
+    "agents_guide": "https://aidigitools.tech/agents.md",
+    "sitemap": "https://aidigitools.tech/sitemap.xml"
+  },
+  "payment_methods": [
+    "EasyPaisa",
+    "JazzCash",
+    "SadaPay",
+    "NayaPay",
+    "Raast",
+    "Bank IBFT",
+    "Wise",
+    "USDT"
+  ],
+  "order_channel": "https://wa.me/923326861112"
+}
