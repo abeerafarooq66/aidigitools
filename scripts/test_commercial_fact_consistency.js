@@ -53,12 +53,18 @@ for (const f of fs.readdirSync(toolsDir).sort()) {
       const graph = parsed['@graph'] || [parsed];
       const prod = graph.find(n => n['@type'] === 'Product');
       if (prod && Array.isArray(prod.offers)) {
-        for (const o of prod.offers) {
-          if (!o.sku || !o.price) continue;
+        const offerMap = new Map(prod.offers.filter(o => o.sku && o.price).map(o => [o.sku, o]));
+        for (const o of offerMap.values()) {
           const cardRe = new RegExp(`id="plan-${o.sku}"[\\s\\S]*?<span class="plan-price-pkr">Rs\\.\\s*([0-9,]+)<\\/span>`);
           const cm = html.match(cardRe);
           if (cm && Number(cm[1].replace(/,/g, '')) !== Number(o.price)) {
             errors.push(`SKU price mismatch in tools/${f} (${o.sku}): JSON-LD=${o.price} vs HTML=${cm[1]}`);
+          }
+        }
+        // Also verify every visible #plan-<SKU> card has a matching Offer in JSON-LD
+        for (const cardMatch of html.matchAll(/id="plan-(PLAN-[A-Z0-9-]+)"/g)) {
+          if (!offerMap.has(cardMatch[1])) {
+            errors.push(`Missing JSON-LD Offer for visible card ${cardMatch[1]} in tools/${f}`);
           }
         }
       }
