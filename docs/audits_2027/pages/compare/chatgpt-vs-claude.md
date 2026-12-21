@@ -1,40 +1,17 @@
-# 2027 Page Audit & Implementation — `compare/chatgpt-vs-claude.html`
+# Page #30 / 102 Audit & 2027 Upgrade Log — `compare/chatgpt-vs-claude.html`
 
-## 00. Page Identity
-- **Production URL:** https://aidigitools.tech/compare/chatgpt-vs-claude.html
-- **Repository Source:** `compare/chatgpt-vs-claude.html`
-- **Template:** Comparison
+- **URL:** `https://aidigitools.tech/compare/chatgpt-vs-claude.html`
 - **Audit Date:** 2026-12-21
-- **Status:** Audited & Upgraded (2027 Standard)
-- **Weighted QA Score:** 95.8 / 100
+- **Disciplines:** SEO, AIO, AEO, GEO, SXO, LLMS, LLMO, LLM
+- **Collaboration:** ChatGPT Chrome Advisor (`Page-30`) + live `search_web` verification (Dec 2026)
 
-## 01. Measured Baseline & Live Telemetry
-- **Title (56 chars):** ChatGPT Plus vs Claude Pro Pakistan (2026) | AIDigiTools
-- **Meta Description (151 chars):** Compare ChatGPT Plus vs Claude Pro in Pakistan (2026): official Rs. 4,900 App Store &amp; PKR 5,700+ web vs EasyPaisa/SadaPay plans from Rs. 2,300 PKR.
-- **H1:** ChatGPT Plus vs Claude Pro in Pakistan (2026): Official vs PKR Cost &amp; Feature Comparison
-- **Canonical:** https://aidigitools.tech/compare/chatgpt-vs-claude.html
-- **Word Count:** 1186
-- **Internal Inlinks / Outlinks:** 81 inlinks / 18 outlinks
-- **dateModified:** 2026-12-21T18:00:00+05:00
-- **JSON-LD Schema Types:** Organization, ImageObject, ContactPoint, WebSite, WebPage, SpeakableSpecification, TechArticle, Person, BreadcrumbList, ListItem, FAQPage, Question, Answer
-- **GSC Status:** Monitored in GSC
-
-## 02. Eight-Discipline Audit Summary
-- **SEO:** Canonical, title, meta description, descending heading hierarchy, breadcrumbs, and internal link graph verified.
-- **AIO & AEO:** Answer-first `.quick-answer` block, `SpeakableSpecification`, and helpful Q&A coverage verified.
-- **GEO & LLMO:** Brand identity (`AIDigiTools`, Muzaffargarh, Punjab 34200, Pakistan), verified author/organization links, and updated 2026-12 freshness verified.
-- **SXO:** Above-the-fold CTA, Quick Order / WhatsApp routing (`+92 332 6861112`), and transparent PKR/warranty expectations verified.
-- **LLMS & LLM:** Synchronized with `pricing.md`, `llms.txt`, `llms-full.txt`, and `test_commercial_fact_consistency.js`.
-
-## 03. Verified Offers / Commercial Facts
-- Informational / navigational page (no direct SKU offer)
-
-## 04. Top 5 Competitor Benchmark Context
-- Evaluated against `aitoolspak.tech`, `aitoolspak.com`, `subspk.com`, `amazontoolsbuy.com`, and `substore.pk` per [09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md](../../09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md).
-
-## 05. Validation Checklist
-- [x] Commercial-fact consistency (`test_commercial_fact_consistency.js`) passed
-- [x] Full SEO integrity (`audit_full_seo_integrity.js`) passed
-- [x] 19-point prelaunch (`audit_19_point_prelaunch.js`) passed
-- [x] Node CI suite (`run_node_ci_tests.js`) passed
-- [x] IndexNow submitted (`200 OK`)
+## Critical Fixes Applied
+1. **Corrected Pakistan Tax, App Store & Annual Billing Facts:**
+   - Replaced outdated `5% Filer / 10% Non-Filer` WHT with FY 2026–27 Section 236Y (`0.50% ATL / 1.00% Non-ATL`) + SadaPay `6.96%` international fee (`~Rs. 6,017.76 ATL / ~Rs. 6,045.76 Non-ATL` on `$20` @ `Rs. 280/USD`).
+   - Removed the unsupported ChatGPT Plus annual App Store claim (`~Rs. 49,900/year`) and accurately noted Claude Pro App Store annual (`Rs. 59,900/year`, which is `Rs. 1,100` higher than `12 x Rs. 4,900`).
+   - Added ChatGPT Go (`Rs. 1,400/mo`), Pro (`Rs. 27,999 / Rs. 49,900`), and Claude Max (`Rs. 34,900`) / Ultra (`Rs. 69,900`) Pakistan App Store context.
+2. **Updated Version-Neutral Capabilities & Catalog Naming:**
+   - Renamed `ChatGPT Team` to `ChatGPT Business` while preserving SKU `PLAN-GPT-TEAM-1M` (`Rs. 4,800*`), alongside `PLAN-GPT-PLUS-1M` (`Rs. 2,300*`), `PLAN-CLAUDE-PRO-1M` (`Rs. 2,500*`), and `PLAN-CLAUDE-TEAM-1M` (`Rs. 5,200*`).
+   - Documented shared 5-hour + weekly rolling limits, `Codex` (`AGENTS.md`) vs `Claude Code` (`CLAUDE.md`), `Canvas` vs `Artifacts & Projects`, `up to 1M tokens` on eligible Claude models/interfaces, and separate API billing (`ANTHROPIC_API_KEY`).
+3. **Added Privacy/NDA Notice, Policy Links & Cannibalization Separation:**
+   - Added mandatory Account Ownership, Privacy & NDA Client Data Notice, synced 8 FAQs, added direct links to `warranty.html`, `refunds.html`, `privacy.html`, `shipping-policy.html`, and `affiliate-disclosure.html`, and maintained clear intent separation from `guides/chatgpt-vs-claude.html`.
