@@ -121,56 +121,100 @@
       "image": "https://aidigitools.tech/assets/images/google-veo.png",
       "itemCondition": "https://schema.org/NewCondition",
       "additionalType": "https://schema.org/SoftwareApplication",
-      "offers": {
-        "@type": "Offer",
-        "price": "1900",
-        "priceCurrency": "PKR",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "7.00",
-          "priceCurrency": "USD"
-        },
-        "availability": "https://schema.org/InStock",
-        "url": "https://aidigitools.tech/tools/google-veo.html",
-        "seller": {
-          "@id": "https://aidigitools.tech/#organization"
-        },
-        "hasMerchantReturnPolicy": {
-          "@type": "MerchantReturnPolicy",
-          "applicableCountry": "PK",
-          "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
-          "merchantReturnLink": "https://aidigitools.tech/policies.html#refunds"
-        },
-        "description": "Paid orders accepted via WhatsApp with manual payment verification via domestic transfer, local wallets, or Wise/USDT. Covered by 30-day replacement warranty.",
-        "@id": "https://aidigitools.tech/tools/google-veo.html#offer",
-        "shippingDetails": {
-          "@type": "OfferShippingDetails",
-          "shippingRate": {
-            "@type": "MonetaryAmount",
-            "value": "0",
-            "currency": "PKR"
+      "offers": [
+        {
+          "@type": "Offer",
+          "@id": "https://aidigitools.tech/tools/google-veo.html#offer-plan-veo-1m",
+          "sku": "PLAN-VEO-1M",
+          "name": "VideoFX Early Access (1 Month)",
+          "price": "1900",
+          "priceCurrency": "PKR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://aidigitools.tech/tools/google-veo.html#plan-PLAN-VEO-1M",
+          "seller": {
+            "@id": "https://aidigitools.tech/#organization"
           },
-          "shippingDestination": {
-            "@type": "DefinedRegion",
-            "addressCountry": "PK"
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "PK",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://aidigitools.tech/policies.html#refunds"
           },
-          "deliveryTime": {
-            "@type": "ShippingDeliveryTime",
-            "handlingTime": {
-              "@type": "QuantitativeValue",
-              "minValue": 0,
-              "maxValue": 0,
-              "unitCode": "DAY"
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0",
+              "currency": "PKR"
             },
-            "transitTime": {
-              "@type": "QuantitativeValue",
-              "minValue": 0,
-              "maxValue": 1,
-              "unitCode": "DAY"
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "PK"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 1,
+                "unitCode": "DAY"
+              }
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://aidigitools.tech/tools/google-veo.html#offer-plan-veo-studio-1m",
+          "sku": "PLAN-VEO-STUDIO-1M",
+          "name": "Studio Creator Tier (1 Month)",
+          "price": "4200",
+          "priceCurrency": "PKR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://aidigitools.tech/tools/google-veo.html#plan-PLAN-VEO-STUDIO-1M",
+          "seller": {
+            "@id": "https://aidigitools.tech/#organization"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "PK",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://aidigitools.tech/policies.html#refunds"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0",
+              "currency": "PKR"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "PK"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 1,
+                "unitCode": "DAY"
+              }
             }
           }
         }
-      },
+      ],
       "@id": "https://aidigitools.tech/tools/google-veo.html#product"
     },
     {

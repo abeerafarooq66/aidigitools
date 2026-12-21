@@ -121,56 +121,146 @@
       "image": "https://aidigitools.tech/assets/images/youtube-premium.png",
       "itemCondition": "https://schema.org/NewCondition",
       "additionalType": "https://schema.org/SoftwareApplication",
-      "offers": {
-        "@type": "Offer",
-        "price": "750",
-        "priceCurrency": "PKR",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "2.80",
-          "priceCurrency": "USD"
-        },
-        "availability": "https://schema.org/InStock",
-        "url": "https://aidigitools.tech/tools/youtube-premium.html",
-        "seller": {
-          "@id": "https://aidigitools.tech/#organization"
-        },
-        "hasMerchantReturnPolicy": {
-          "@type": "MerchantReturnPolicy",
-          "applicableCountry": "PK",
-          "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
-          "merchantReturnLink": "https://aidigitools.tech/policies.html#refunds"
-        },
-        "description": "Paid orders accepted via WhatsApp with manual payment verification via domestic transfer, local wallets, or Wise/USDT. Covered by 30-day replacement warranty.",
-        "@id": "https://aidigitools.tech/tools/youtube-premium.html#offer",
-        "shippingDetails": {
-          "@type": "OfferShippingDetails",
-          "shippingRate": {
-            "@type": "MonetaryAmount",
-            "value": "0",
-            "currency": "PKR"
+      "offers": [
+        {
+          "@type": "Offer",
+          "@id": "https://aidigitools.tech/tools/youtube-premium.html#offer-plan-yt-ind-1m",
+          "sku": "PLAN-YT-IND-1M",
+          "name": "Individual (1 Month)",
+          "price": "750",
+          "priceCurrency": "PKR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://aidigitools.tech/tools/youtube-premium.html#plan-PLAN-YT-IND-1M",
+          "seller": {
+            "@id": "https://aidigitools.tech/#organization"
           },
-          "shippingDestination": {
-            "@type": "DefinedRegion",
-            "addressCountry": "PK"
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "PK",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://aidigitools.tech/policies.html#refunds"
           },
-          "deliveryTime": {
-            "@type": "ShippingDeliveryTime",
-            "handlingTime": {
-              "@type": "QuantitativeValue",
-              "minValue": 0,
-              "maxValue": 0,
-              "unitCode": "DAY"
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0",
+              "currency": "PKR"
             },
-            "transitTime": {
-              "@type": "QuantitativeValue",
-              "minValue": 0,
-              "maxValue": 1,
-              "unitCode": "DAY"
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "PK"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 1,
+                "unitCode": "DAY"
+              }
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://aidigitools.tech/tools/youtube-premium.html#offer-plan-yt-fam-1m",
+          "sku": "PLAN-YT-FAM-1M",
+          "name": "Family Plan (1 Month)",
+          "price": "1450",
+          "priceCurrency": "PKR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://aidigitools.tech/tools/youtube-premium.html#plan-PLAN-YT-FAM-1M",
+          "seller": {
+            "@id": "https://aidigitools.tech/#organization"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "PK",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://aidigitools.tech/policies.html#refunds"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0",
+              "currency": "PKR"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "PK"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 1,
+                "unitCode": "DAY"
+              }
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://aidigitools.tech/tools/youtube-premium.html#offer-plan-yt-ann-12m",
+          "sku": "PLAN-YT-ANN-12M",
+          "name": "Individual Annual (12 Months)",
+          "price": "7500",
+          "priceCurrency": "PKR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://aidigitools.tech/tools/youtube-premium.html#plan-PLAN-YT-ANN-12M",
+          "seller": {
+            "@id": "https://aidigitools.tech/#organization"
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "PK",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": "https://aidigitools.tech/policies.html#refunds"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0",
+              "currency": "PKR"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "PK"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 1,
+                "unitCode": "DAY"
+              }
             }
           }
         }
-      },
+      ],
       "@id": "https://aidigitools.tech/tools/youtube-premium.html#product"
     },
     {
