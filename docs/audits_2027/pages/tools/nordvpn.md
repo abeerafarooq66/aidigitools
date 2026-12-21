@@ -1,41 +1,31 @@
-# 2027 Page Audit & Implementation — `tools/nordvpn.html`
+# Page #014 Audit & Upgrade Log — `tools/nordvpn.html`
 
-## 00. Page Identity
-- **Production URL:** https://aidigitools.tech/tools/nordvpn.html
-- **Repository Source:** `tools/nordvpn.html`
-- **Template:** Tool / Subscription
-- **Audit Date:** 2026-12-21
-- **Status:** Audited & Upgraded (2027 Standard)
-- **Weighted QA Score:** 95.8 / 100
+- **Target URL:** `https://aidigitools.tech/tools/nordvpn.html`
+- **Page Type:** Commercial Product Page (Tier 1 Priority)
+- **Audit & Implementation Date:** December 21, 2026
+- **Verification Partner:** ChatGPT Chrome (`3c20cafc-62df-4433-b7a6-8cd37ae164fa`) + Live Web Search (`nordvpn.com` & PTA CVAS-Data / Pakistan resellers)
 
-## 01. Measured Baseline & Live Telemetry
-- **Title (50 chars):** NordVPN Price in Pakistan (2026 PKR) | AIDigiTools
-- **Meta Description (146 chars):** Buy NordVPN Standard in Pakistan with 15-min WhatsApp delivery & 30-day warranty. 6,000+ fast servers, 10 devices, and verified PKR payment rails.
-- **H1:** NordVPN Standard Subscription Pakistan (PKR & USD) — High-Speed Security
-- **Canonical:** https://aidigitools.tech/tools/nordvpn.html
-- **Word Count:** 1238
-- **Internal Inlinks / Outlinks:** 7 inlinks / 18 outlinks
-- **dateModified:** 2026-12-21T18:00:00+05:00
-- **JSON-LD Schema Types:** Organization, ImageObject, ContactPoint, WebSite, WebPage, SpeakableSpecification, Product, Brand, Offer, MerchantReturnPolicy, OfferShippingDetails, MonetaryAmount, DefinedRegion, ShippingDeliveryTime, QuantitativeValue, BreadcrumbList, ListItem, FAQPage, Question, Answer
-- **GSC Status:** Monitored in GSC
+---
 
-## 02. Eight-Discipline Audit Summary
-- **SEO:** Canonical, title, meta description, descending heading hierarchy, breadcrumbs, and internal link graph verified.
-- **AIO & AEO:** Answer-first `.quick-answer` block, `SpeakableSpecification`, and helpful Q&A coverage verified.
-- **GEO & LLMO:** Brand identity (`AIDigiTools`, Muzaffargarh, Punjab 34200, Pakistan), verified author/organization links, and updated 2026-12 freshness verified.
-- **SXO:** Above-the-fold CTA, Quick Order / WhatsApp routing (`+92 332 6861112`), and transparent PKR/warranty expectations verified.
-- **LLMS & LLM:** Synchronized with `pricing.md`, `llms.txt`, `llms-full.txt`, and `test_commercial_fact_consistency.js`.
+## 1. Live Official & Reseller Benchmark (Dec 21, 2026)
 
-## 03. Verified Offers / Commercial Facts
-- `PLAN-NORD-1M`: Standard (1 Month) — Rs. 850 PKR
-- `PLAN-NORD-12M`: Complete Annual (12 Months) — Rs. 5400 PKR
+| Source | Monthly / Intro Upfront | Renewal / Notes |
+|---|---|---|
+| **Official NordVPN (2026)** | Basic: `$14.99/mo` (`$74.85` 15m / `$80.73` 27m); Complete: `$19.99/mo` (`$89.85` 15m / `$107.73` 27m); Prime/Ultra: `$29.99/mo` (`$134.85` 15m / `$188.73` 27m) | Renewals: `$139.08` / `$219.48` / `$296.28`; Standard/Plus remain prepaid plans; `6,800+` servers across `225` locations / `150` countries; 6th no-logs assurance announced Feb 3, 2026 |
+| **PK Local Resellers** (KingMotions, OceanComputers, AHM7) | `PKR 550–1,000+/mo` | Shared single-device slot vs private account |
+| **AIDigiTools** | `PLAN-NORD-1M`: `Rs. 850/mo`; `PLAN-NORD-12M`: `Rs. 5,400/yr` (`Rs. 450/mo` equiv.) | Domestic PKR rails, 30-day replacement warranty |
 
-## 04. Top 5 Competitor Benchmark Context
-- Evaluated against `aitoolspak.tech`, `aitoolspak.com`, `subspk.com`, `amazontoolsbuy.com`, and `substore.pk` per [09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md](../../09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md).
+---
 
-## 05. Validation Checklist
-- [x] Commercial-fact consistency (`test_commercial_fact_consistency.js`) passed
-- [x] Full SEO integrity (`audit_full_seo_integrity.js`) passed
-- [x] 19-point prelaunch (`audit_19_point_prelaunch.js`) passed
-- [x] Node CI suite (`run_node_ci_tests.js`) passed
-- [x] IndexNow submitted (`200 OK`)
+## 2. 8-Discipline Upgrade Checklist (2027 Standards)
+
+### P0 Fixes Applied
+1. **Official 2026 Plans, Intro vs Renewal & Server/No-Logs Accuracy (`P0-01/02/03`):** Added official Basic, Complete, and Prime/Ultra pricing (monthly, 15m/27m intro totals, and annual renewals), updated server coverage to **6,800+ servers across 225 locations / 150 countries**, cited NordVPN's **6th no-logs assurance engagement (Feb 3, 2026)**, and removed `"Zero logs"`, `"Complete anonymity"`, `"Guaranteed 10Gbps speeds"`, `"minimum latency"`, and `"Zero VPN required"`.
+2. **Account Ownership & NordPass/NordLocker Privacy (`P0-04`):** Added explicit warning never to store personal passwords, banking details, or private files in NordPass or NordLocker on a shared or reseller-controlled Nord Account.
+3. **Pakistan PTA Regulatory & NordWhisper Guidance (`P0-05`):** Added PTA **CVAS-Data licensing (Nov 2025)** and PTA online IP/VPN registration portal context, explicitly disclaiming PTA approval for NordVPN/AIDigiTools, and documented **NordWhisper** (upgraded obfuscated servers), NordLynx, OpenVPN, Double VPN, Onion Over VPN, and Kill Switch.
+4. **Annual 30-Day vs 335-Day Warranty Gap & FY 2026–27 Card Math (`P0-06/07`):** Disclosed that `PLAN-NORD-12M` (`Rs. 5,400`, `~47.06%` lower spend than `12 × Rs. 850 = Rs. 10,200`) covers days `1–30` under warranty and leaves days `31–365` outside warranty; distinguished NordVPN's official 30-day money-back guarantee from AIDigiTools' replacement-only policy; added illustrative PKR card totals (`~Rs. 4,510/mo` Basic, `~Rs. 6,015/mo` Complete, `~Rs. 9,024/mo` Prime).
+5. **Static Drawer Fallback & Guarantees (`P0-08/09`):** Replaced stale `ChatGPT Plus / OpenAI / Rs. 2,300 PKR` drawer fallback with `NordVPN / Nord Security / ../assets/product-logos/nordvpn.svg / Rs. 850 PKR`; removed `"Top Privacy"`, `"Save 47%"`, `"Zero Forex Conversion Surcharges"`, `"100% 30-Day Full Replacement Warranty"`, and guaranteed `15-min` / `1–2 hr` support promises.
+
+### P1 Enhancements
+- Updated `<title>` (`NordVPN Price in Pakistan & Plans | AIDigiTools`), `H1` (`NordVPN Price in Pakistan: Basic, Complete & VPN Plans`), `dateModified` (`2026-12-21T18:00:00+05:00`), and author byline (`Abeera Farooq`, `<time datetime="2026-12-21">`).
+- Updated `Brand` (`NordVPN`), `MerchantReturnPolicy` (`https://aidigitools.tech/refunds.html`), synced 5 FAQs in `FAQPage`, linked `surfshark-vpn.html`, `../categories/vpn.html`, `../warranty.html`, `../refunds.html`, `../shipping-policy.html`, and removed irrelevant `perplexity-pro.html` alternative.
