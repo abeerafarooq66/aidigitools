@@ -1,41 +1,35 @@
-# 2027 Page Audit & Implementation — `tools/capcut-pro.html`
+# Page #009 Audit & Upgrade Log — `tools/capcut-pro.html`
 
-## 00. Page Identity
-- **Production URL:** https://aidigitools.tech/tools/capcut-pro.html
-- **Repository Source:** `tools/capcut-pro.html`
-- **Template:** Tool / Subscription
-- **Audit Date:** 2026-12-21
-- **Status:** Audited & Upgraded (2027 Standard)
-- **Weighted QA Score:** 95.8 / 100
+- **Target URL:** `https://aidigitools.tech/tools/capcut-pro.html`
+- **Page Type:** Commercial Product Page (Tier 1 Priority)
+- **Audit & Implementation Date:** December 21, 2026
+- **Verification Partner:** ChatGPT Chrome (`b191e31c-9d23-4a3e-aca2-78b818e51037`) + Live Web Search (`capcut.com` & Pakistani resellers)
 
-## 01. Measured Baseline & Live Telemetry
-- **Title (53 chars):** CapCut Pro Price in Pakistan (2026 PKR) | AIDigiTools
-- **Meta Description (154 chars):** Get CapCut Pro in Pakistan with 15-min WhatsApp delivery & 30-day warranty. Unlocks 4K 60fps exports, AI auto-captions, and cloud space with PKR payments.
-- **H1:** CapCut Pro Subscription Pakistan (PKR & USD) — 4K 60fps & AI Editing
-- **Canonical:** https://aidigitools.tech/tools/capcut-pro.html
-- **Word Count:** 1266
-- **Internal Inlinks / Outlinks:** 25 inlinks / 21 outlinks
-- **dateModified:** 2026-12-21T18:00:00+05:00
-- **JSON-LD Schema Types:** Organization, ImageObject, ContactPoint, WebSite, WebPage, SpeakableSpecification, Product, Brand, Offer, MerchantReturnPolicy, OfferShippingDetails, MonetaryAmount, DefinedRegion, ShippingDeliveryTime, QuantitativeValue, BreadcrumbList, ListItem, FAQPage, Question, Answer
-- **GSC Status:** Monitored in GSC
+---
 
-## 02. Eight-Discipline Audit Summary
-- **SEO:** Canonical, title, meta description, descending heading hierarchy, breadcrumbs, and internal link graph verified.
-- **AIO & AEO:** Answer-first `.quick-answer` block, `SpeakableSpecification`, and helpful Q&A coverage verified.
-- **GEO & LLMO:** Brand identity (`AIDigiTools`, Muzaffargarh, Punjab 34200, Pakistan), verified author/organization links, and updated 2026-12 freshness verified.
-- **SXO:** Above-the-fold CTA, Quick Order / WhatsApp routing (`+92 332 6861112`), and transparent PKR/warranty expectations verified.
-- **LLMS & LLM:** Synchronized with `pricing.md`, `llms.txt`, `llms-full.txt`, and `test_commercial_fact_consistency.js`.
+## 1. Live Competitor & Official Benchmark (Dec 21, 2026)
 
-## 03. Verified Offers / Commercial Facts
-- `PLAN-CAPCUT-1M`: CapCut Pro (1 Month) — Rs. 950 PKR
-- `PLAN-CAPCUT-12M`: CapCut Pro Annual (12 Months) — Rs. 5900 PKR
+| Source | Price Range | Notes |
+|---|---|---|
+| **Official CapCut (2026)** | Free (`$0`), Standard (`~$9.99/mo`), Pro (`$19.99/mo` / `$179.99/yr`), Ultra (`$79/mo` / `$900/yr`), Teams (`$12.49/seat/mo`) | Pro includes 1 TB cloud storage, up to 4K/60fps exports, and 1,200 monthly AI credits reference (regional variance e.g. 800 credits) |
+| **PK Local Resellers** (MalikDataCentre, PakTools, GetCheapTools, DIO Pakistan, Neurotronix) | 1M: `PKR 600–1,500`; 12M: `PKR 11,500–13,500` | Wide variance between shared seats, team invites, and private accounts |
+| **AIDigiTools** | `PLAN-CAPCUT-1M`: `Rs. 950 PKR/mo`; `PLAN-CAPCUT-12M`: `Rs. 5,900 PKR/yr` (`Rs. 491.67/mo` equiv.) | Written seat-mode confirmation on WhatsApp, 30-day replacement warranty |
 
-## 04. Top 5 Competitor Benchmark Context
-- Evaluated against `aitoolspak.tech`, `aitoolspak.com`, `subspk.com`, `amazontoolsbuy.com`, and `substore.pk` per [09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md](../../09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md).
+---
 
-## 05. Validation Checklist
-- [x] Commercial-fact consistency (`test_commercial_fact_consistency.js`) passed
-- [x] Full SEO integrity (`audit_full_seo_integrity.js`) passed
-- [x] 19-point prelaunch (`audit_19_point_prelaunch.js`) passed
-- [x] Node CI suite (`run_node_ci_tests.js`) passed
-- [x] IndexNow submitted (`200 OK`)
+## 2. 8-Discipline Upgrade Checklist (2027 Standards)
+
+### P0 Fixes Applied
+1. **Official Pricing & Entitlements (`P0-01/02`):** Replaced outdated `$9.99 Pro` / `~Rs. 3,021` and `100GB` storage claims with the official 2026 lineup (`Free`, `Standard ~$9.99`, `Pro $19.99/mo`, `Ultra $79/mo`, `Teams $12.49/seat/mo`), **1 TB** cloud storage reference, and **1,200 monthly AI credits** reference (noting regional variance and non-rollover subscription expiry).
+2. **Removed Unsupported Claims (`P0-02/08`):** Removed `"Unlimited 4K exports"`, `"Zero Forex Conversion Surcharges"`, `"Top for Creators"`, `"Save 48%"`, `"100% 30-Day Full Replacement Warranty"`, `"within 15 minutes"` guarantee, and `"within 1 to 2 hours"` support promise.
+3. **Account Ownership & Project Recovery (`P0-03`):** Added explicit disclosure that seat mode is confirmed in writing on WhatsApp before payment, and replacement accounts restore Pro entitlement rather than cloud projects/drafts/credits tied to a prior seat.
+4. **Commercial Music & Materials License (`P0-04`):** Clarified that ordinary CapCut Sounds are personal/non-commercial, and **Commercial Sounds** are licensed primarily for CapCut, TikTok, and TikTok for Business under CapCut's Materials License Agreement (commercial YouTube or Meta ads may require separate rights).
+5. **Annual 30-Day vs 335-Day Warranty Gap (`P0-05`):** Disclosed that `PLAN-CAPCUT-12M` (`Rs. 5,900`, `~48.25%` lower than `12 × Rs. 950 = Rs. 11,400`) covers days `1–30` under warranty and leaves days `31–365` outside the stated warranty window.
+6. **FY 2026–27 FBR Sec 236Y & SadaPay Math (`P0-06`):** Added illustrative PKR card totals (`~Rs. 6,015/mo` on `$19.99` Pro at `~280` PKR/USD + `6.96%` SadaPay incl. FED + `0.5%` ATL / `1%` Non-ATL Sec 236Y).
+7. **Static Quick Order Drawer Fallback (`P0-07`):** Replaced stale `ChatGPT Plus / OpenAI / Rs. 2,300 PKR` fallback values in `#cartDrawer` with `CapCut Pro / ByteDance / ../assets/product-logos/capcut-pro.svg / Rs. 950 PKR`.
+
+### P1 Enhancements
+- Updated `<title>` (`CapCut Pro Price in Pakistan & Plans | AIDigiTools`), `H1` (`CapCut Pro Price in Pakistan: Monthly & Annual Plans`), `dateModified` (`2026-12-21T18:00:00+05:00`), and author byline (`Abeera Farooq`, `<time datetime="2026-12-21">`).
+- Updated `MerchantReturnPolicy` in JSON-LD to `https://aidigitools.tech/refunds.html` and synced 5 FAQs in `FAQPage`.
+- Added direct policy links (`../warranty.html`, `../refunds.html`, `../shipping-policy.html`) and video cross-links (`runway-gen3.html`, `kling-ai.html`, `suno-ai.html`, `elevenlabs-creator.html`).
+- Synced `scripts/build_standard_llms_txt.js`, `llms.txt`, and `llms-full.txt`.
