@@ -1,41 +1,16 @@
-# 2027 Page Audit & Implementation — `tools/udio-ai.html`
+# Page #23 / 102 Audit Log — `tools/udio-ai.html`
 
-## 00. Page Identity
-- **Production URL:** https://aidigitools.tech/tools/udio-ai.html
-- **Repository Source:** `tools/udio-ai.html`
-- **Template:** Tool / Subscription
-- **Audit Date:** 2026-12-21
-- **Status:** Audited & Upgraded (2027 Standard)
-- **Weighted QA Score:** 95.8 / 100
+- **URL:** `https://aidigitools.tech/tools/udio-ai.html`
+- **Audit Date:** `2026-12-21`
+- **Collaborator:** ChatGPT Chrome (`https://chatgpt.com/c/6b2880f4-9fcc-83ec-8f13-885b7dfa4193`) + live `search_web` verification
+- **Status:** Completed — **Orders Held Pending Licensing Verification** (`0` regression/SEO/prelaunch errors)
 
-## 01. Measured Baseline & Live Telemetry
-- **Title (56 chars):** Udio Standard Price in Pakistan (2026 PKR) | AIDigiTools
-- **Meta Description (146 chars):** Buy Udio Standard in Pakistan with 15-min WhatsApp delivery & 30-day warranty. 1,200 monthly credits, stem downloads, and verified PKR bank rails.
-- **H1:** Udio Standard Pakistan & Worldwide — Pricing & Rails
-- **Canonical:** https://aidigitools.tech/tools/udio-ai.html
-- **Word Count:** 1269
-- **Internal Inlinks / Outlinks:** 5 inlinks / 20 outlinks
-- **dateModified:** 2026-12-21T18:00:00+05:00
-- **JSON-LD Schema Types:** Organization, ImageObject, ContactPoint, WebSite, WebPage, SpeakableSpecification, Product, Brand, Offer, MerchantReturnPolicy, OfferShippingDetails, MonetaryAmount, DefinedRegion, ShippingDeliveryTime, QuantitativeValue, BreadcrumbList, ListItem, FAQPage, Question, Answer
-- **GSC Status:** Monitored in GSC
-
-## 02. Eight-Discipline Audit Summary
-- **SEO:** Canonical, title, meta description, descending heading hierarchy, breadcrumbs, and internal link graph verified.
-- **AIO & AEO:** Answer-first `.quick-answer` block, `SpeakableSpecification`, and helpful Q&A coverage verified.
-- **GEO & LLMO:** Brand identity (`AIDigiTools`, Muzaffargarh, Punjab 34200, Pakistan), verified author/organization links, and updated 2026-12 freshness verified.
-- **SXO:** Above-the-fold CTA, Quick Order / WhatsApp routing (`+92 332 6861112`), and transparent PKR/warranty expectations verified.
-- **LLMS & LLM:** Synchronized with `pricing.md`, `llms.txt`, `llms-full.txt`, and `test_commercial_fact_consistency.js`.
-
-## 03. Verified Offers / Commercial Facts
-- `PLAN-UDIO-1M`: Standard Tier (1 Month) — Rs. 2800 PKR
-- `PLAN-UDIO-PRO-1M`: Pro Tier (1 Month) — Rs. 6200 PKR
-
-## 04. Top 5 Competitor Benchmark Context
-- Evaluated against `aitoolspak.tech`, `aitoolspak.com`, `subspk.com`, `amazontoolsbuy.com`, and `substore.pk` per [09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md](../../09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md).
-
-## 05. Validation Checklist
-- [x] Commercial-fact consistency (`test_commercial_fact_consistency.js`) passed
-- [x] Full SEO integrity (`audit_full_seo_integrity.js`) passed
-- [x] 19-point prelaunch (`audit_19_point_prelaunch.js`) passed
-- [x] Node CI suite (`run_node_ci_tests.js`) passed
-- [x] IndexNow submitted (`200 OK`)
+## Key Defects Found & Fixed
+1. **Removed False Download, Stem & Commercial Distribution Claims (`P0`):**
+   - Following Udio's music-label agreements with UMG (Oct 2025) and WMG (Nov 2025), audio, video, and stem downloads are disabled and transition terms restrict outputs to personal, non-commercial use. Removed all MP3/WAV/stem-download and Spotify/Apple commercial distribution claims from `tools/udio-ai.html`, `assets/cart.js`, `index.html`, and `compare/suno-ai-vs-udio-pakistan.html`.
+2. **Corrected Credit Allowances & Added Missing Pro SKU (`P0`):**
+   - Updated Standard from `1,200` to **2,400 monthly credits** (`$10/mo`, `$96/yr`) and Pro from `4,800` to **6,000 monthly credits** (`$30/mo`, `$288/yr`), added the missing `PLAN-UDIO-PRO-1M` (`Rs. 6,200`) record to `assets/cart.js`, and added `udio-ai` to strict SKU enforcement in `scripts/audit_quick_order_routing.js`.
+3. **Held Both Commercial Offers (`OutOfStock` + `HELD_PRODUCTS`, `P0`):**
+   - Added `"udio-ai"` to `HELD_PRODUCTS` in `assets/cart.js`, set both `PLAN-UDIO-1M` and `PLAN-UDIO-PRO-1M` to `OutOfStock` in `assets/cart.js` and JSON-LD, and disabled checkout buttons in `tools/udio-ai.html`, `index.html`, and `compare/suno-ai-vs-udio-pakistan.html` pending fulfillment and licensing verification.
+4. **Generation Costs, Pakistan Tax Math & Drawer Fallback (`P0/P1`):**
+   - Added generation-cost math (`32s clip = 1 cr`, `130s clip = 2 cr`), trial auto-annual warning, FY 2026–27 Section 236Y + SadaPay `6.96%` PKR estimates at `Rs. 280/USD`, fixed `"Compare 1 Plan"` -> `"Compare Udio AI Plans"`, fixed `#cartDrawer` fallback (`ChatGPT Plus / OpenAI / Rs. 2,300` -> `Udio AI / Udio / Held`), pointed `MerchantReturnPolicy` to `refunds.html`, and linked `warranty.html`.

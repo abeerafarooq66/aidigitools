@@ -1386,33 +1386,51 @@ var TOOLS_DATA = {
 },
 "udio-ai": {
 "slug": "udio-ai",
-"name": "Udio Standard",
+"name": "Udio AI",
 "brand": "Udio AI",
-"vendor": "Udio AI Music Lab",
+"vendor": "Uncharted Labs Inc.",
 "cat": "AI Video & Audio",
 "icon": "assets/product-logos/udio-ai.svg",
-"desc": "High-fidelity AI music generation engine with stem separation, audio inpainting, genre blending, and commercial music licensing.",
+"desc": "AI music generation engine (2,400-6,000 monthly credits, inpainting, Udio-hosted sharing). Audio/stem downloads disabled and orders held pending licensing verification.",
 "url": "tools/udio-ai.html",
 "starting_price_pkr": 2800,
 "starting_price_usd": 10.0,
 "plans": [
 {
 "plan_id": "PLAN-UDIO-1M",
-"name": "Standard Tier (1 Month)",
-"plan_type": "Standard",
+"name": "Standard Tier (1 Month — Held)",
+"plan_type": "Held",
 "duration": "1 Month (30 Days)",
 "seats": "1 User",
 "price_pkr": 2800,
 "price_usd": 10.0,
 "features": [
-"1,200 monthly creation credits (~240 songs)",
-"Stereo audio stem downloads (vocals, drums, bass, synth)",
-"Advanced audio inpainting & track extension up to 15 mins",
-"Commercial rights for music distribution on Spotify/Apple"
+"2,400 monthly credits (~1,200 32s pairs or 600 130s pairs); no rollover",
+"Up to 6 simultaneous song creations & audio uploads",
+"Audio, video & stem downloads disabled (Udio-hosted link sharing only)",
+"Held pending fulfillment & non-commercial transition-terms verification"
 ],
-"limits": "Standard generation queue",
-"badge": "Studio Master",
-"availability": "InStock"
+"limits": "Orders temporarily held; downloads disabled; commercial distribution not cleared",
+"badge": "Held / Verify",
+"availability": "OutOfStock"
+},
+{
+"plan_id": "PLAN-UDIO-PRO-1M",
+"name": "Pro Tier (1 Month — Held)",
+"plan_type": "Held",
+"duration": "1 Month (30 Days)",
+"seats": "1 User",
+"price_pkr": 6200,
+"price_usd": 22.0,
+"features": [
+"6,000 monthly credits (~3,000 32s pairs or 1,500 130s pairs); no rollover",
+"Up to 10 simultaneous song creations & priority queue",
+"Audio, video & stem downloads disabled (Udio-hosted link sharing only)",
+"Held pending fulfillment & non-commercial transition-terms verification"
+],
+"limits": "Orders temporarily held; downloads disabled; commercial distribution not cleared",
+"badge": "Held / Verify",
+"availability": "OutOfStock"
 }
 ]
 },
@@ -1929,7 +1947,7 @@ var TOOLS_DATA = {
 ]
 }
 };
-var HELD_PRODUCTS = ["claude-artifacts", "deepseek-pro", "turnitin-student"];
+var HELD_PRODUCTS = ["claude-artifacts", "deepseek-pro", "turnitin-student", "udio-ai"];
 var currentTool = TOOLS_DATA["chatgpt-plus"];
 var currentPlan = currentTool && currentTool.plans && currentTool.plans.length > 0 ? currentTool.plans[0] : null;
 var currentPaymentRail = "SadaPay";
