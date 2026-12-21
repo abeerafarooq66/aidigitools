@@ -1,41 +1,16 @@
-# 2027 Page Audit & Implementation — `tools/runway-gen3.html`
+# Page #18 / 102 Audit Log — `tools/runway-gen3.html`
 
-## 00. Page Identity
-- **Production URL:** https://aidigitools.tech/tools/runway-gen3.html
-- **Repository Source:** `tools/runway-gen3.html`
-- **Template:** Tool / Subscription
-- **Audit Date:** 2026-12-21
-- **Status:** Audited & Upgraded (2027 Standard)
-- **Weighted QA Score:** 95.8 / 100
+- **URL:** `https://aidigitools.tech/tools/runway-gen3.html`
+- **Audit Date:** `2026-12-21`
+- **Collaborator:** ChatGPT Chrome (`https://chatgpt.com/c/6b2880f4-9fcc-83ec-8f13-885b7dfa4193`) + live `search_web` verification
+- **Status:** Completed (`0` regression/SEO/prelaunch errors)
 
-## 01. Measured Baseline & Live Telemetry
-- **Title (55 chars):** Runway Gen-3 Price in Pakistan (2026 PKR) | AIDigiTools
-- **Meta Description (148 chars):** Buy Runway Gen-3 in Pakistan with 15-min WhatsApp delivery & 30-day warranty. Gen-3 video generation, motion brush, and Act-Two with PKR bank rails.
-- **H1:** Runway Gen-3 Alpha Pakistan (PKR & USD) — Cinematic AI Video Generator
-- **Canonical:** https://aidigitools.tech/tools/runway-gen3.html
-- **Word Count:** 1302
-- **Internal Inlinks / Outlinks:** 13 inlinks / 21 outlinks
-- **dateModified:** 2026-12-21T18:00:00+05:00
-- **JSON-LD Schema Types:** Organization, ImageObject, ContactPoint, WebSite, WebPage, SpeakableSpecification, Product, Brand, Offer, MerchantReturnPolicy, OfferShippingDetails, MonetaryAmount, DefinedRegion, ShippingDeliveryTime, QuantitativeValue, BreadcrumbList, ListItem, FAQPage, Question, Answer
-- **GSC Status:** Monitored in GSC
-
-## 02. Eight-Discipline Audit Summary
-- **SEO:** Canonical, title, meta description, descending heading hierarchy, breadcrumbs, and internal link graph verified.
-- **AIO & AEO:** Answer-first `.quick-answer` block, `SpeakableSpecification`, and helpful Q&A coverage verified.
-- **GEO & LLMO:** Brand identity (`AIDigiTools`, Muzaffargarh, Punjab 34200, Pakistan), verified author/organization links, and updated 2026-12 freshness verified.
-- **SXO:** Above-the-fold CTA, Quick Order / WhatsApp routing (`+92 332 6861112`), and transparent PKR/warranty expectations verified.
-- **LLMS & LLM:** Synchronized with `pricing.md`, `llms.txt`, `llms-full.txt`, and `test_commercial_fact_consistency.js`.
-
-## 03. Verified Offers / Commercial Facts
-- `PLAN-RUNWAY-STD-1M`: Standard (1 Month) — Rs. 1800 PKR
-- `PLAN-RUNWAY-UNLTD-1M`: Unlimited Plan (1 Month) — Rs. 4900 PKR
-
-## 04. Top 5 Competitor Benchmark Context
-- Evaluated against `aitoolspak.tech`, `aitoolspak.com`, `subspk.com`, `amazontoolsbuy.com`, and `substore.pk` per [09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md](../../09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md).
-
-## 05. Validation Checklist
-- [x] Commercial-fact consistency (`test_commercial_fact_consistency.js`) passed
-- [x] Full SEO integrity (`audit_full_seo_integrity.js`) passed
-- [x] 19-point prelaunch (`audit_19_point_prelaunch.js`) passed
-- [x] Node CI suite (`run_node_ci_tests.js`) passed
-- [x] IndexNow submitted (`200 OK`)
+## Key Defects Found & Fixed
+1. **Gen-3 Retirement & Unlimited-to-Max Transition (`P0`):**
+   - Replaced legacy `Gen-3 Alpha` / `Motion Brush` claims across `tools/runway-gen3.html`, `assets/cart.js`, `index.html`, and `categories/video.html` with current **Gen-4.5** (`12 credits/sec`, 720p native + 4K upscaling), **Gen-4 Turbo** (`5 credits/sec`), and **Act-Two** (`5 credits/sec`), noting Gen-3 Alpha (July 8, 2026) and Gen-3 Alpha Turbo (July 30, 2026) retirements.
+2. **Held Legacy Unlimited SKU (`PLAN-RUNWAY-UNLTD-1M`, `P0`):**
+   - Because Runway began migrating legacy Unlimited plans to **Max (`$95/mo`, `9,500 credits/mo`)** on December 1, 2026, `PLAN-RUNWAY-UNLTD-1M` (`Rs. 4,900`) was placed on hold (`availability: "OutOfStock"` in `assets/cart.js` and JSON-LD; checkout button disabled in HTML) until exact tier & dedicated credit pool are verified.
+3. **Official 2026 Pricing & FY 2026–27 Section 236Y Math (`P0`):**
+   - Published Free (`$0`, 125 one-time), Standard (`$15/mo` / `$144/yr`, `625 cr`), Pro (`$35/mo` / `$336/yr`, `2,250 cr`), Max (`$95/mo` / `$912/yr`, `9,500 cr`, 1-mo rollover), and Team (`$69/seat/mo`, 2-seat min) with SadaPay `6.96%` + FBR Section 236Y (`0.5%` ATL / `1.0%` Non-ATL) estimates at `Rs. 280/USD`.
+4. **Metadata, Schema, Drawer Fallback & Operational Claims (`P0/P1`):**
+   - Updated `<title>`, `<h1>`, `og:*`, `twitter:*`, `Abeera Farooq` & `<time datetime="2026-12-21">` byline, removed hidden `display:none` block and unsupported forex/delivery/SLA claims, pointed `MerchantReturnPolicy` to `refunds.html`, linked `warranty.html`, and fixed the `#cartDrawer` fallback (`ChatGPT Plus / OpenAI / Rs. 2,300` -> `Runway AI Video / Runway / Rs. 1,800 PKR`).

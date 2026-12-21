@@ -740,7 +740,7 @@ var TOOLS_DATA = {
 "vendor": "Runway AI Motion Engine",
 "cat": "AI Video & Audio",
 "icon": "assets/product-logos/runway-gen3.svg",
-"desc": "Frontier generative video suite with keyframe camera control, multi-directional motion brush, Act-Two expression transfer, and 4K upscaling.",
+"desc": "Frontier generative video suite (Gen-4.5, Gen-4 Turbo, Act-Two) with 625–9,500 monthly credits, camera control, and 4K upscaling.",
 "url": "tools/runway-gen3.html",
 "starting_price_pkr": 1800,
 "starting_price_usd": 6.5,
@@ -754,32 +754,31 @@ var TOOLS_DATA = {
 "price_pkr": 1800,
 "price_usd": 6.5,
 "features": [
-"625 credits / month (~125 seconds of Gen-3 video)",
-"Motion Brush & camera control tools",
-"Export up to 4K resolution with watermark removal",
-"Train 1 custom voice or portrait generator"
+"625 monthly credits (~52s Gen-4.5 at 12 cr/s or ~125s Gen-4 Turbo/Act-Two at 5 cr/s)",
+"Gen-4.5 (720p native) & 4K upscaling with watermark removal",
+"20 GB storage (single-user plan; no monthly credit rollover)",
+"30-day replacement warranty; dedicated vs. shared credit pool confirmed upfront on WhatsApp"
 ],
-"limits": "Standard generation queue",
+"limits": "Standard generation queue; no credit rollover",
 "badge": "Video Filmmaker",
 "availability": "InStock"
 },
 {
 "plan_id": "PLAN-RUNWAY-UNLTD-1M",
-"name": "Unlimited Plan (1 Month)",
-"plan_type": "Unlimited",
+"name": "Unlimited / Pro-Tier (1 Month — Held Pending Verification)",
+"plan_type": "Held",
 "duration": "1 Month (30 Days)",
 "seats": "1 User",
 "price_pkr": 4900,
 "price_usd": 17.5,
 "features": [
-"Unlimited relaxed video generations",
-"2,250 monthly Fast credits",
-"Full commercial video licensing rights",
-"Priority enterprise rendering tier"
+"On Hold: Runway began migrating legacy Unlimited plans to Max ($95/mo, 9,500 credits) on Dec 1, 2026",
+"Exact tier (transitional Unlimited vs. Pro 2,250 credits vs. Max) requires live verification",
+"Checkout temporarily disabled until fulfillment & dedicated credit pool are verified"
 ],
-"limits": "Relaxed queue speed varies by load",
-"badge": "Pro Studio",
-"availability": "InStock"
+"limits": "Temporarily held pending entitlement verification",
+"badge": "Held / Verify",
+"availability": "OutOfStock"
 }
 ]
 },
