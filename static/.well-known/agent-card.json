@@ -1,16 +1,18 @@
 {
+  "schema_type": "custom_discovery_manifest",
+  "note": "Static discovery metadata for AI assistants and crawlers (not an interactive A2A RPC endpoint).",
   "name": "AIDigiTools Pakistan",
   "description": "Independent AI tool subscription concierge and AI automation engineering agency in Pakistan with transparent PKR pricing, EasyPaisa/JazzCash/SadaPay/Raast checkout, 15-minute target WhatsApp delivery, and 30-day replacement warranty.",
   "url": "https://aidigitools.tech/",
   "version": "2027.1",
+  "verified_at": "2026-12-21",
   "provider": {
     "organization": "AIDigiTools",
     "location": "Muzaffargarh, Punjab 34200, Pakistan",
     "email": "hello@aidigitools.tech",
     "whatsapp": "+92-332-6861112"
   },
-  "capabilities": {
-    "catalog_lookup": true,
+  "endpoints": {
     "pkr_pricing_index": "https://aidigitools.tech/pricing.md",
     "llms_index": "https://aidigitools.tech/llms.txt",
     "llms_full": "https://aidigitools.tech/llms-full.txt",

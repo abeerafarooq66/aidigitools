@@ -23,3 +23,4 @@
 - Inject the `Access Ownership & Privacy Clarity` card into all `46` remaining `tools/*.html` pages (using a clean, consistent UI block tailored to each tool's plan structure).
 - Expand `warranty.html` (adding `.quick-answer`, SLA table, and `FAQPage`) and `refunds.html` (above `350` words with clear step-by-step refund/replacement flow).
 - Add `OfferShippingDetails` (`0 PKR`, `0–1 days`, `PK`) to all `49` tool schemas so SERP snippets reflect instant digital fulfillment.
+

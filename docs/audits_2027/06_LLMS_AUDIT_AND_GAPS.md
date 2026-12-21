@@ -31,3 +31,4 @@
 2. **Create `.well-known/agent-card.json`:** 2027 A2A (Agent-to-Agent) discovery card describing `AIDigiTools`, capabilities (`catalog_lookup`, `pkr_pricing`, `whatsapp_order_routing`), endpoints (`llms.txt`, `pricing.md`, `sitemap.xml`), and contact (`hello@aidigitools.tech`, `+92 316 0699695`).
 3. **Update `scripts/build_standard_llms_txt.js`:** Ensure `llms.txt` and `llms-full.txt` reference `pricing.md`, `.well-known/agent-card.json`, and all `compare/`, `best/`, `guides/`, and `blog/` pages, surpassing `aitoolspak.tech`'s `16,823`-byte coverage cleanly without bloat.
 4. **Update `robots.txt`:** Explicitly allow `/pricing.md$` and `/.well-known/agent-card.json$` alongside `llms.txt` and `agents.md`, and add `Content-Signal: search=yes, ai-train=yes, ai-input=yes`.
+

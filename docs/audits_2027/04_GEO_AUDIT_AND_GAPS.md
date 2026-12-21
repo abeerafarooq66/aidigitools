@@ -28,3 +28,4 @@
 - Refresh stale model strings across product, service, category, and homepage files.
 - Add `Content-Signal: search=yes, ai-train=yes, ai-input=yes` to `robots.txt` and `static/robots.txt`.
 - Continue off-site authority distribution (Product Hunt launch Dec 21, 2026, GitHub, Kaggle dataset, AlternativeTo, IndieHackers, Medium).
+

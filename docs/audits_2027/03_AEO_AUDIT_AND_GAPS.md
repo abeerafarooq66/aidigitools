@@ -23,3 +23,4 @@
 - Deploy `Access Ownership & Privacy Clarity` cards across all `46` remaining `tools/*.html` pages so `49 / 49` tools explicitly state account type, email ownership, privacy isolation, and replacement warranty.
 - Add `FAQPage` schema to `warranty.html`, `shipping-policy.html`, `policies.html`, and `affiliate-disclosure.html`.
 - Remove `HowTo` JSON-LD from `guides/how-to-pay-for-ai-tools-in-pakistan.html` while keeping clean numbered HTML steps and `FAQPage`.
+

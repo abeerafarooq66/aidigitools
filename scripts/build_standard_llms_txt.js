@@ -1,4 +1,4 @@
-const fs = require('fs');
+﻿const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
@@ -54,11 +54,11 @@ const llmsHeader = `# AIDigiTools — Verified AI Subscriptions & Digital Engine
 - [Adobe Creative Cloud All Apps](https://aidigitools.tech/tools/adobe-creative-cloud.html): Full 20+ creative app suite with Firefly credits and domestic payment support. (Rs. 1,400)
 - [Canva Pro Workspace](https://aidigitools.tech/tools/canva-pro.html): Magic Studio, brand kits, and 100M+ premium assets with 15-min delivery. (Rs. 600)
 - [CapCut Pro Video Editor](https://aidigitools.tech/tools/capcut-pro.html): 4K 60fps exports, AI auto-captions, and cloud space with PKR bank rails. (Rs. 950)
-- [ChatGPT Plus Subscription](https://aidigitools.tech/tools/chatgpt-plus.html): GPT-5 & o3, Advanced Voice mode, image generation, and Canvas coding with zero FX markup. (Rs. 2,300)
+- [ChatGPT Plus Subscription](https://aidigitools.tech/tools/chatgpt-plus.html): OpenAI flagship & o3 models, Advanced Voice mode, image generation, and Canvas coding with zero FX markup. (Rs. 2,300)
 - [Claude Pro Anthropic](https://aidigitools.tech/tools/claude-pro.html): Claude Sonnet 4.5 & Opus 4.5, Projects, high-volume tokens, and domestic PKR settlement. (Rs. 2,500)
 - [Cursor Pro AI Code Editor](https://aidigitools.tech/tools/cursor-pro.html): In-editor multi-file agentic refactoring and composer without credit card friction. (Rs. 3,800)
 - [ElevenLabs Creator](https://aidigitools.tech/tools/elevenlabs-creator.html): Ultra-realistic voice synthesis, voice cloning, and 100k character allocation. (Rs. 2,800)
-- [Midjourney v6.1](https://aidigitools.tech/tools/midjourney.html): High-resolution generative imaging and web editor access with PKR payment. (Rs. 2,900)
+- [Midjourney v6.1](https://aidigitools.tech/tools/midjourney.html): High-resolution generative imaging and web editor access with PKR payment. (Rs. 2,800)
 - [Perplexity Pro](https://aidigitools.tech/tools/perplexity-pro.html): Real-time academic research with Claude Sonnet 4.5 & GPT-5 model switching and file uploads. (Rs. 2,200)
 - [QuillBot Premium](https://aidigitools.tech/tools/quillbot-premium.html): Advanced academic paraphrasing, grammar checking, and summarization in PKR. (Rs. 1,600)
 - [Runway Gen-3 Alpha](https://aidigitools.tech/tools/runway-gen3.html): State-of-the-art cinematic text-to-video, motion brush, and Act-Two camera control. (Rs. 1,800)

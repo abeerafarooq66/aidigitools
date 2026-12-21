@@ -37,3 +37,4 @@
   3. Refresh `dateModified` to `2026-12-21` across all `31` lagging pages.
   4. Expand `refunds.html` & `warranty.html` above `350` words + add `FAQPage`.
   5. Submit updated `sitemap.xml` URLs via `scripts/submit_indexnow.js` and request re-indexing in GSC for the `92` unindexed URLs (`48` Crawled + `44` Discovered) while building DR>20 dofollow links (Product Hunt, AlternativeTo, GitHub, Kaggle, Medium).
+

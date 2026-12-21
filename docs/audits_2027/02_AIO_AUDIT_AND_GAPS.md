@@ -25,3 +25,4 @@
 - Add `SpeakableSpecification` (`cssSelector: [".quick-answer", "h1"]`) to all `19` `services/*.html`, `services.html`, `about.html`, `contact.html`, `warranty.html`, `refunds.html`, `shipping-policy.html`, and `policies.html`.
 - Add `.quick-answer` block + `FAQPage` schema to `warranty.html` (and `FAQPage` to `shipping-policy.html`, `policies.html`, `affiliate-disclosure.html`).
 - Update stale model references (`GPT-4o` -> `GPT-5 / GPT-4o / o3`, `Claude 3.5 Sonnet` -> `Claude Sonnet 4.5 / Opus 4.5`, `Gemini 1.5` -> `Gemini 2.5 Pro / 3`) across product, service, category, and homepage copy while preserving historical benchmark URLs with explicit `2026-12` update notes.
+

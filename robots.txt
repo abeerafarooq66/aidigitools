@@ -21,12 +21,24 @@ User-agent: Googlebot
 Disallow: /admin/
 Disallow: /private/
 Disallow: /data/previews/
+Disallow: /*?*q=
+Disallow: /*?*search=
+Disallow: /*?*sort=
+Disallow: /*?*filter=
+Disallow: /*?*category=
+Disallow: /*?*price=
 Allow: /
 
 User-agent: Bingbot
 Disallow: /admin/
 Disallow: /private/
 Disallow: /data/previews/
+Disallow: /*?*q=
+Disallow: /*?*search=
+Disallow: /*?*sort=
+Disallow: /*?*filter=
+Disallow: /*?*category=
+Disallow: /*?*price=
 Allow: /
 
 # Generative AI Search & Answer Engine Crawlers (Allow Search & Citations, Disallow Admin)
@@ -34,24 +46,48 @@ User-agent: OAI-SearchBot
 Disallow: /admin/
 Disallow: /private/
 Disallow: /data/previews/
+Disallow: /*?*q=
+Disallow: /*?*search=
+Disallow: /*?*sort=
+Disallow: /*?*filter=
+Disallow: /*?*category=
+Disallow: /*?*price=
 Allow: /
 
 User-agent: Claude-SearchBot
 Disallow: /admin/
 Disallow: /private/
 Disallow: /data/previews/
+Disallow: /*?*q=
+Disallow: /*?*search=
+Disallow: /*?*sort=
+Disallow: /*?*filter=
+Disallow: /*?*category=
+Disallow: /*?*price=
 Allow: /
 
 User-agent: PerplexityBot
 Disallow: /admin/
 Disallow: /private/
 Disallow: /data/previews/
+Disallow: /*?*q=
+Disallow: /*?*search=
+Disallow: /*?*sort=
+Disallow: /*?*filter=
+Disallow: /*?*category=
+Disallow: /*?*price=
 Allow: /
 
 User-agent: Applebot
 Disallow: /admin/
 Disallow: /private/
 Disallow: /data/previews/
+Disallow: /*?*q=
+Disallow: /*?*search=
+Disallow: /*?*sort=
+Disallow: /*?*filter=
+Disallow: /*?*category=
+Disallow: /*?*price=
 Allow: /
 
 # Interactive Live Search & User-Triggered Fetchers

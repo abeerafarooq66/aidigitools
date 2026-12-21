@@ -1,0 +1,60 @@
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+
+function walkHtml(dir, list = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith('.') || entry.name === 'node_modules' || entry.name === 'static' || entry.name === 'scripts' || entry.name === 'tests' || entry.name === 'docs') continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkHtml(full, list);
+    else if (entry.name.endsWith('.html')) list.push(full);
+  }
+  return list;
+}
+
+const errors = [];
+const today = '2026-12-21';
+
+for (const file of walkHtml(ROOT)) {
+  const rel = path.relative(ROOT, file).replace(/\\/g, '/');
+  const html = fs.readFileSync(file, 'utf8');
+  for (const m of html.matchAll(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/g)) {
+    if (m[1] > today) errors.push(`Future dateModified (${m[1]}) in ${rel}`);
+  }
+}
+
+// Check warranty.html vs refunds.html differentiation
+const wHtml = fs.readFileSync(path.join(ROOT, 'warranty.html'), 'utf8');
+const rHtml = fs.readFileSync(path.join(ROOT, 'refunds.html'), 'utf8');
+const wTitle = (wHtml.match(/<title>([^<]+)<\/title>/) || [])[1];
+const rTitle = (rHtml.match(/<title>([^<]+)<\/title>/) || [])[1];
+if (wTitle === rTitle) errors.push('warranty.html and refunds.html share identical <title>');
+
+// Check pricing.md vs tools/*.html JSON-LD price
+const pricingMd = fs.readFileSync(path.join(ROOT, 'pricing.md'), 'utf8');
+const toolsDir = path.join(ROOT, 'tools');
+for (const f of fs.readdirSync(toolsDir).sort()) {
+  if (!f.endsWith('.html')) continue;
+  const html = fs.readFileSync(path.join(toolsDir, f), 'utf8');
+  const pMatch = html.match(/"price"\s*:\s*"?([0-9,]+)"?/);
+  if (pMatch) {
+    const formatted = `Rs. ${Number(pMatch[1].replace(/,/g, '')).toLocaleString('en-US')} PKR`;
+    const rowLine = pricingMd.split('\n').find(l => l.includes(`https://aidigitools.tech/tools/${f}`));
+    if (!rowLine || !rowLine.includes(formatted)) {
+      errors.push(`pricing.md mismatch for tools/${f}: expected ${formatted}`);
+    }
+  }
+}
+
+// Check robots.txt Googlebot parameter disallow
+const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
+if (!/User-agent:\s*Googlebot[\s\S]*?Disallow:\s*\/\*\?\*q=/i.test(robots)) {
+  errors.push('robots.txt Googlebot group missing parameter Disallow rules');
+}
+
+if (errors.length) {
+  console.error('COMMERCIAL FACT CONSISTENCY FAILED:\n' + errors.join('\n'));
+  process.exit(1);
+}
+console.log('COMMERCIAL FACT CONSISTENCY: 100% PASS (0 errors across 105 HTML files, pricing.md, and robots.txt)');

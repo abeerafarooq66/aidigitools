@@ -25,3 +25,4 @@
 - Ship `.well-known/agent-card.json` (and `static/.well-known/agent-card.json`).
 - Add `Content-Signal: search=yes, ai-train=yes, ai-input=yes` and explicit allow rules for `/pricing.md$` and `/.well-known/agent-card.json$` in `robots.txt`.
 - Update `llms.txt` to link `pricing.md` and `.well-known/agent-card.json`.
+
