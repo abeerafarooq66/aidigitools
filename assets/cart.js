@@ -1524,9 +1524,9 @@ var TOOLS_DATA = {
 "Download and fork generated Artifact code snippets",
 "Claude 3.5 Sonnet reasoning backing every generation"
 ],
-"limits": "Anthropic platform limits apply",
-"badge": "Live Prototyping",
-"availability": "InStock"
+"limits": "Built into Claude (including Free); standalone local SKU held",
+"badge": "Held / Included",
+"availability": "OutOfStock"
 }
 ]
 },
