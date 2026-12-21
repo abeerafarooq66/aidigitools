@@ -1,40 +1,18 @@
-# 2027 Page Audit & Implementation — `best/best-ai-video-generators.html`
+# Page #33 / 102 Audit & 2027 Upgrade Log — `best/best-ai-video-generators.html`
 
-## 00. Page Identity
-- **Production URL:** https://aidigitools.tech/best/best-ai-video-generators.html
-- **Repository Source:** `best/best-ai-video-generators.html`
-- **Template:** Best-Of Ranking
+- **URL:** `https://aidigitools.tech/best/best-ai-video-generators.html`
 - **Audit Date:** 2026-12-21
-- **Status:** Audited & Upgraded (2027 Standard)
-- **Weighted QA Score:** 95.8 / 100
+- **Disciplines:** SEO, AIO, AEO, GEO, SXO, LLMS, LLMO, LLM
+- **Collaboration:** ChatGPT Chrome Advisor (`Page-33`) + live `search_web` verification (Dec 2026)
 
-## 01. Measured Baseline & Live Telemetry
-- **Title (54 chars):** Best AI Video Generators Pakistan (2026) | AIDigiTools
-- **Meta Description (145 chars):** Best AI video generators in Pakistan (2026): Google Veo 3.1, Runway Gen-4.5, Kling AI &amp; CapCut Pro. Compare PKR rates and OpenAI Sora status.
-- **H1:** Best AI Video Generators in Pakistan (2026): Official vs Local PKR Guide
-- **Canonical:** https://aidigitools.tech/best/best-ai-video-generators.html
-- **Word Count:** 1381
-- **Internal Inlinks / Outlinks:** 71 inlinks / 21 outlinks
-- **dateModified:** 2026-12-21T18:00:00+05:00
-- **JSON-LD Schema Types:** Organization, ImageObject, ContactPoint, WebSite, WebPage, SpeakableSpecification, Article, Person, BreadcrumbList, ListItem, FAQPage, Question, Answer
-- **GSC Status:** Monitored in GSC
-
-## 02. Eight-Discipline Audit Summary
-- **SEO:** Canonical, title, meta description, descending heading hierarchy, breadcrumbs, and internal link graph verified.
-- **AIO & AEO:** Answer-first `.quick-answer` block, `SpeakableSpecification`, and helpful Q&A coverage verified.
-- **GEO & LLMO:** Brand identity (`AIDigiTools`, Muzaffargarh, Punjab 34200, Pakistan), verified author/organization links, and updated 2026-12 freshness verified.
-- **SXO:** Above-the-fold CTA, Quick Order / WhatsApp routing (`+92 332 6861112`), and transparent PKR/warranty expectations verified.
-- **LLMS & LLM:** Synchronized with `pricing.md`, `llms.txt`, `llms-full.txt`, and `test_commercial_fact_consistency.js`.
-
-## 03. Verified Offers / Commercial Facts
-- Informational / navigational page (no direct SKU offer)
-
-## 04. Top 5 Competitor Benchmark Context
-- Evaluated against `aitoolspak.tech`, `aitoolspak.com`, `subspk.com`, `amazontoolsbuy.com`, and `substore.pk` per [09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md](../../09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md).
-
-## 05. Validation Checklist
-- [x] Commercial-fact consistency (`test_commercial_fact_consistency.js`) passed
-- [x] Full SEO integrity (`audit_full_seo_integrity.js`) passed
-- [x] 19-point prelaunch (`audit_19_point_prelaunch.js`) passed
-- [x] Node CI suite (`run_node_ci_tests.js`) passed
-- [x] IndexNow submitted (`200 OK`)
+## Critical Fixes Applied
+1. **Reconciled AI Filmmaker Studio Bundle & Removed Retired Models:**
+   - Synced bundle price from `Rs. 4,100` to **`Rs. 4,200 PKR*`** (`Save Rs. 450`, `9.68% off` vs `Rs. 4,650` sum of `google-veo` 1,900 + `runway-gen3` 1,800 + `capcut-pro` 950) to match `deals.html`.
+   - Removed retired **Runway Gen-3** (July 2026) and **Motion Brush** claims; updated to **Gen-4.5** (`12 cr/s`), **Gen-4 Turbo** (`5 cr/s`), **Act-Two**, and **Aleph 2.0**, and disclosed `PLAN-RUNWAY-UNLTD-1M` (`Rs. 4,900`) is **Paused**.
+   - Added exact **OpenAI Sora** shutdown timeline (Mar 24, 2026 notice; Apr 26, 2026 web/app shutdown; Sep 24, 2026 API retirement).
+   - Added **Google Flow** Dec 5, 2026 changes (Veo 3.1 Fast/Quality & Omni Flash 1.1 retired on Flow -> Omni Flash 1.2 & Veo 3.1 Lite, while Veo 3.1 remains on Vertex AI), **Kling AI** (`660 cr` Standard vs `3,000 cr` Pro), and **HeyGen Creator** (`600 cr`, 1080p, max 30 min — not unlimited).
+2. **Updated Pakistan FY 2026–27 Section 236Y Math & Usable-Second Economics:**
+   - Replaced outdated `5%–15%` / `~6%` fee copy with Section 236Y (`0.50% ATL / 1.00% Non-ATL`) + SadaPay `6.96%` (`7.46% ATL / 7.96% Non-ATL` @ `Rs. 280/USD`).
+   - Added **Runway Gen-4.5 Cost Per Usable Finished Second** math (`Rs. 180.53/s` Standard, `Rs. 113.85/s` Pro, `Rs. 72.37/s` Max @ 50% acceptance, ATL).
+3. **Added Privacy/Consent/Licensing Notice, ItemList Schema & Policy Links:**
+   - Added Client-Asset Privacy, Voice Consent, SynthID/Watermark, and CapCut Commercial Sounds disclosures, 5-item `ItemList` JSON-LD, `openQuickOrderModal(...)` triggers, synced 8 FAQs, and direct footer links to `warranty.html`, `refunds.html`, `privacy.html`, `shipping-policy.html`, and `affiliate-disclosure.html`.
