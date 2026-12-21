@@ -1823,30 +1823,31 @@ var TOOLS_DATA = {
 "name": "Windows 11 Pro",
 "brand": "Microsoft",
 "vendor": "Microsoft Corporation",
-"cat": "Coding & Productivity",
+"cat": "Operating Systems & Software Licenses",
 "icon": "assets/product-logos/windows-11-pro.svg",
-"desc": "Professional PC operating system with BitLocker drive encryption, Hyper-V virtualization, Windows Sandbox, and remote desktop capabilities.",
+"desc": "Windows 11 Pro perpetual license guide (BitLocker, Hyper-V, Windows Sandbox, Remote Desktop). Local key orders are temporarily held pending license-provenance verification.",
 "url": "tools/windows-11-pro.html",
 "starting_price_pkr": 1850,
 "starting_price_usd": 6.8,
 "plans": [
 {
 "plan_id": "PLAN-WIN11-PRO-RET",
-"name": "Retail License Key (Lifetime)",
-"plan_type": "Perpetual License",
-"duration": "Lifetime Activation (1 PC)",
+"name": "Windows 11 Pro Key (1 PC — Held)",
+"plan_type": "Perpetual License (Held)",
+"billing_type": "perpetual",
+"duration": "One-Time License (1 PC)",
 "seats": "1 PC Device",
 "price_pkr": 1850,
 "price_usd": 6.8,
 "features": [
-"Genuine 25-digit alphanumeric digital retail activation key",
-"BitLocker device encryption & Windows Sandbox included",
-"Hyper-V virtualization & Remote Desktop server access",
-"Worldwide multi-language support & official Microsoft updates"
+"BitLocker encryption, Hyper-V virtualization & Windows Sandbox",
+"Remote Desktop Host & Group Policy Management",
+"One-time perpetual license (not a monthly subscription)",
+"Orders held pending supplier provenance & license-channel verification"
 ],
-"limits": "Single machine activation; binds to hardware motherboard ID",
-"badge": "Official License",
-"availability": "InStock"
+"limits": "Orders paused pending license provenance; post-warranty revocation risk applies after 30 days",
+"badge": "Held / Verify",
+"availability": "OutOfStock"
 }
 ]
 },
@@ -1947,7 +1948,7 @@ var TOOLS_DATA = {
 ]
 }
 };
-var HELD_PRODUCTS = ["claude-artifacts", "deepseek-pro", "turnitin-student", "udio-ai", "vidiq-boost"];
+var HELD_PRODUCTS = ["claude-artifacts", "deepseek-pro", "turnitin-student", "udio-ai", "vidiq-boost", "windows-11-pro"];
 var currentTool = TOOLS_DATA["chatgpt-plus"];
 var currentPlan = currentTool && currentTool.plans && currentTool.plans.length > 0 ? currentTool.plans[0] : null;
 var currentPaymentRail = "SadaPay";

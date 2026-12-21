@@ -55,7 +55,7 @@
 | Turnitin Pakistan: HEC Policy &amp; Student Access Guide | Orders Paused | Institutional Only (No Retail Plan) | University Admin / iThenticate ($125+) | 2026-12-21 | https://aidigitools.tech/tools/turnitin-student.html |
 | Udio AI Price in Pakistan: Standard, Pro &amp; Download Rules | Rs. 2,800 PKR | Orders Held (Downloads Disabled) | Pending licensing &amp; fulfillment verification | 2026-12-21 | https://aidigitools.tech/tools/udio-ai.html |
 | vidIQ Boost Price in Pakistan &amp; Plans | Rs. 2,100 PKR | Orders Held (OAuth Verification) | Customer-owned account verification required | 2026-12-21 | https://aidigitools.tech/tools/vidiq-boost.html |
-| Windows 11 Pro Pakistan & Worldwide — Pricing & Rails | Rs. 1,850 PKR | 30 Days (Prepaid) | Confirmed upfront on WhatsApp (Private / Workspace / Shared) | 2026-12-21 | https://aidigitools.tech/tools/windows-11-pro.html |
+| Windows 11 Pro Key Price in Pakistan &amp; License Guide | Rs. 1,850 PKR | One-Time License (Held) | Paused pending license-provenance verification | 2026-12-21 | https://aidigitools.tech/tools/windows-11-pro.html |
 | YouTube Premium Subscription Pakistan (PKR & USD) — Ad-Free & Music | Rs. 750 PKR | 30 Days (Prepaid) | Confirmed upfront on WhatsApp (Private / Workspace / Shared) | 2026-12-21 | https://aidigitools.tech/tools/youtube-premium.html |
 
 ## Agency & Automation Services (19 Services)

@@ -1,40 +1,16 @@
-# 2027 Page Audit & Implementation — `tools/windows-11-pro.html`
+# Page #25 / 102 Audit Log — `tools/windows-11-pro.html`
 
-## 00. Page Identity
-- **Production URL:** https://aidigitools.tech/tools/windows-11-pro.html
-- **Repository Source:** `tools/windows-11-pro.html`
-- **Template:** Tool / Subscription
-- **Audit Date:** 2026-12-21
-- **Status:** Audited & Upgraded (2027 Standard)
-- **Weighted QA Score:** 95.8 / 100
+- **URL:** `https://aidigitools.tech/tools/windows-11-pro.html`
+- **Audit Date:** `2026-12-21`
+- **Collaborator:** ChatGPT Chrome (`https://chatgpt.com/c/6b2880f4-9fcc-83ec-8f13-885b7dfa4193`) + live `search_web` verification
+- **Status:** Completed — **Orders Held Pending License-Provenance Verification** (`0` regression/SEO/prelaunch errors)
 
-## 01. Measured Baseline & Live Telemetry
-- **Title (52 chars):** Windows 11 Pro Key Pakistan (2026 PKR) | AIDigiTools
-- **Meta Description (145 chars):** Buy genuine Windows 11 Pro digital license in Pakistan with 15-min WhatsApp delivery & 30-day warranty. Lifetime activation and BitLocker in PKR.
-- **H1:** Windows 11 Pro Pakistan & Worldwide — Pricing & Rails
-- **Canonical:** https://aidigitools.tech/tools/windows-11-pro.html
-- **Word Count:** 1218
-- **Internal Inlinks / Outlinks:** 3 inlinks / 15 outlinks
-- **dateModified:** 2026-12-21T18:00:00+05:00
-- **JSON-LD Schema Types:** Organization, ImageObject, ContactPoint, WebSite, WebPage, SpeakableSpecification, Product, Brand, Offer, UnitPriceSpecification, MerchantReturnPolicy, OfferShippingDetails, MonetaryAmount, DefinedRegion, ShippingDeliveryTime, QuantitativeValue, BreadcrumbList, ListItem, FAQPage, Question, Answer
-- **GSC Status:** Monitored in GSC
-
-## 02. Eight-Discipline Audit Summary
-- **SEO:** Canonical, title, meta description, descending heading hierarchy, breadcrumbs, and internal link graph verified.
-- **AIO & AEO:** Answer-first `.quick-answer` block, `SpeakableSpecification`, and helpful Q&A coverage verified.
-- **GEO & LLMO:** Brand identity (`AIDigiTools`, Muzaffargarh, Punjab 34200, Pakistan), verified author/organization links, and updated 2026-12 freshness verified.
-- **SXO:** Above-the-fold CTA, Quick Order / WhatsApp routing (`+92 332 6861112`), and transparent PKR/warranty expectations verified.
-- **LLMS & LLM:** Synchronized with `pricing.md`, `llms.txt`, `llms-full.txt`, and `test_commercial_fact_consistency.js`.
-
-## 03. Verified Offers / Commercial Facts
-- `DEFAULT`: Windows 11 Pro Key Pakistan (2026 PKR) | AIDigiTools — Rs. 1850 PKR
-
-## 04. Top 5 Competitor Benchmark Context
-- Evaluated against `aitoolspak.tech`, `aitoolspak.com`, `subspk.com`, `amazontoolsbuy.com`, and `substore.pk` per [09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md](../../09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md).
-
-## 05. Validation Checklist
-- [x] Commercial-fact consistency (`test_commercial_fact_consistency.js`) passed
-- [x] Full SEO integrity (`audit_full_seo_integrity.js`) passed
-- [x] 19-point prelaunch (`audit_19_point_prelaunch.js`) passed
-- [x] Node CI suite (`run_node_ci_tests.js`) passed
-- [x] IndexNow submitted (`200 OK`)
+## Key Defects Found & Fixed
+1. **Placed `PLAN-WIN11-PRO-RET` on Hold (`OutOfStock` + `HELD_PRODUCTS`, `P0`):**
+   - Added `"windows-11-pro"` to `HELD_PRODUCTS`, set `PLAN-WIN11-PRO-RET` to `OutOfStock` with explicit `billing_type: "perpetual"`, disabled checkout CTAs in `tools/windows-11-pro.html` and `index.html`, synced `pricing.md`, and added `windows-11-pro` to strict SKU enforcement in `scripts/audit_quick_order_routing.js`.
+2. **Eliminated `/ month` & Retail-vs-OEM Contradictions (`P0`):**
+   - Replaced `"Rs. 1,850 PKR/month"` and `"Lifetime OEM"` with one-time perpetual framing, removed the contradiction claiming a Retail key binds permanently to a motherboard ID, and added `slmgr /dli`, `slmgr /dlv`, `slmgr /xpr` diagnostics plus Microsoft's rule that activation alone does not prove genuine licensing.
+3. **Windows 11 Servicing Lifecycle, Hardware & Security Disclosures (`P0`):**
+   - Replaced false `"lifetime updates"` and web/macOS/mobile compatibility claims with Windows 11 hardware requirements (`64-bit CPU, 4 GB RAM, 64 GB storage, TPM 2.0, UEFI Secure Boot`), servicing end dates (`24H2` ended Oct 14, 2026; `25H2` ends Oct 13, 2027; `26H1` ends Mar 15, 2028; `26H2` ends Oct 10, 2028), official-ISO-only / no-activation-script pledge, and **FY 2026–27 Section 236Y + SadaPay `6.96%`** math on `$199.99` (`Rs. 60,174.60` ATL / `Rs. 60,454.58` Non-ATL).
+4. **SKU Wiring, Deduplication & Policy Links (`P0/P1`):**
+   - Added `id="plan-PLAN-WIN11-PRO-RET"` and JSON-LD `sku: "PLAN-WIN11-PRO-RET"`, consolidated duplicate badges, quick answers, and FAQs, pointed `MerchantReturnPolicy` to `refunds.html`, and linked `warranty.html`, `shipping-policy.html`, and `microsoft-office-365.html`.
