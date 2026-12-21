@@ -57,7 +57,7 @@
 - [Perplexity Pro](https://aidigitools.tech/tools/perplexity-pro.html): Real-time academic research with Claude Sonnet 4.5 & GPT-5 model switching and file uploads. (Rs. 2,200)
 - [QuillBot Premium](https://aidigitools.tech/tools/quillbot-premium.html): Advanced academic paraphrasing, grammar checking, and summarization in PKR. (Rs. 1,600)
 - [Runway Gen-3 Alpha](https://aidigitools.tech/tools/runway-gen3.html): State-of-the-art cinematic text-to-video, motion brush, and Act-Two camera control. (Rs. 1,800)
-- [Suno AI Music](https://aidigitools.tech/tools/suno-ai.html): Commercial AI music & song generation (2,500 credits/mo) with local PKR settlement. (Rs. 2,600)
+- [Suno AI Music](https://aidigitools.tech/tools/suno-ai.html): Suno V6.1 AI music generation (2,500 song credits & 20 monthly downloads on Pro; 10,000 credits & Studio on Premier) with local PKR settlement. (Rs. 2,600)
 - [Turnitin Student](https://aidigitools.tech/tools/turnitin-student.html): Independent similarity checking and AI writing feedback for university students. (Rs. 2,800)
 
 ## Comparisons, Rankings & Payment Guides
@@ -407,9 +407,9 @@
 - Warranty: 30-Day Replacement Guarantee
 - Domestic Payment Methods: Raast Instant, Bank Alfalah, Meezan Bank, SadaPay, NayaPay, JazzCash, EasyPaisa, Wise, USDT
 
-### Suno AI Music Price in Pakistan (2026 PKR)
+### Suno AI Subscription Price in Pakistan
 - URL: https://aidigitools.tech/tools/suno-ai.html
-- Description: Buy Suno AI Music Pro in Pakistan with 15-min WhatsApp delivery & 30-day warranty. 2,500 monthly credits, commercial rights, and verified PKR rails.
+- Description: Compare Suno AI Pro and Premier prices in Pakistan, V6.1 models, song credits, download limits, Studio access, commercial rights and local payments.
 - Category: AI & Developer Software Subscriptions
 - Delivery SLA: Instant WhatsApp Delivery (10-15 Minutes)
 - Warranty: 30-Day Replacement Guarantee

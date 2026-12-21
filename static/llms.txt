@@ -57,7 +57,7 @@
 - [Perplexity Pro](https://aidigitools.tech/tools/perplexity-pro.html): Real-time academic research with Claude Sonnet 4.5 & GPT-5 model switching and file uploads. (Rs. 2,200)
 - [QuillBot Premium](https://aidigitools.tech/tools/quillbot-premium.html): Advanced academic paraphrasing, grammar checking, and summarization in PKR. (Rs. 1,600)
 - [Runway Gen-3 Alpha](https://aidigitools.tech/tools/runway-gen3.html): State-of-the-art cinematic text-to-video, motion brush, and Act-Two camera control. (Rs. 1,800)
-- [Suno AI Music](https://aidigitools.tech/tools/suno-ai.html): Commercial AI music & song generation (2,500 credits/mo) with local PKR settlement. (Rs. 2,600)
+- [Suno AI Music](https://aidigitools.tech/tools/suno-ai.html): Suno V6.1 AI music generation (2,500 song credits & 20 monthly downloads on Pro; 10,000 credits & Studio on Premier) with local PKR settlement. (Rs. 2,600)
 - [Turnitin Student](https://aidigitools.tech/tools/turnitin-student.html): Independent similarity checking and AI writing feedback for university students. (Rs. 2,800)
 
 ## Comparisons, Rankings & Payment Guides
