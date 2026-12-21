@@ -1742,8 +1742,8 @@ var TOOLS_DATA = {
 "brand": "Spotify",
 "vendor": "Spotify AB",
 "cat": "Streaming & Entertainment",
-"icon": "assets/product-logos/spotify.svg",
-"desc": "Ad-free high-fidelity audio streaming, offline song downloads, unlimited song skips, and personalized AI DJ curation.",
+"icon": "assets/product-logos/spotify-premium.svg",
+"desc": "Ad-free music streaming, up to ~320 kbps audio on supported apps, offline downloads (up to 10,000 tracks on 5 devices), and AI DJ in Pakistan.",
 "url": "tools/spotify-premium.html",
 "starting_price_pkr": 850,
 "starting_price_usd": 3.2,
@@ -1757,12 +1757,12 @@ var TOOLS_DATA = {
 "price_pkr": 850,
 "price_usd": 3.2,
 "features": [
-"100% Ad-free uninterrupted music playback",
-"Offline download support on mobile and desktop",
-"Very high audio quality (320kbps Ogg/AAC)",
-"Cross-device Spotify Connect synchronization"
+"90-day pass (Rs. 283.33/mo equiv. vs Rs. 379/mo regular PK Individual)",
+"Ad-free music & up to ~320 kbps on supported apps (256 kbps AAC on web)",
+"Up to 10,000 offline tracks on each of 5 devices; AI DJ in English",
+"30-day replacement warranty (days 31-90 outside replacement window); no password/OTP requested"
 ],
-"limits": "Personal account activation; non-commercial playback",
+"limits": "90-day personal non-commercial pass; account mode & post-warranty terms confirmed upfront on WhatsApp",
 "badge": "Everyday Audio",
 "availability": "InStock"
 }
