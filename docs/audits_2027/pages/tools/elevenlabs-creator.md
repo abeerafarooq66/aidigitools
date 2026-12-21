@@ -1,41 +1,30 @@
-# 2027 Page Audit & Implementation — `tools/elevenlabs-creator.html`
+# Page #013 Audit & Upgrade Log — `tools/elevenlabs-creator.html`
 
-## 00. Page Identity
-- **Production URL:** https://aidigitools.tech/tools/elevenlabs-creator.html
-- **Repository Source:** `tools/elevenlabs-creator.html`
-- **Template:** Tool / Subscription
-- **Audit Date:** 2026-12-21
-- **Status:** Audited & Upgraded (2027 Standard)
-- **Weighted QA Score:** 95.8 / 100
+- **Target URL:** `https://aidigitools.tech/tools/elevenlabs-creator.html`
+- **Page Type:** Commercial Product Page (Tier 1 Priority)
+- **Audit & Implementation Date:** December 21, 2026
+- **Verification Source:** Live `search_web` (`elevenlabs.io` 2026 pricing/credit structure + Pakistani resellers) & 8-discipline 2027 audit standard (Note: Chrome `remote-debugging` prompt timed out for `browser` subagent; ready for optional ChatGPT Chrome review if user clicks Allow)
 
-## 01. Measured Baseline & Live Telemetry
-- **Title (52 chars):** ElevenLabs Creator Pakistan (2026 PKR) | AIDigiTools
-- **Meta Description (142 chars):** Buy ElevenLabs Creator in Pakistan with 15-min WhatsApp delivery & 30-day warranty. 100K characters, voice cloning, and domestic PKR payments.
-- **H1:** ElevenLabs Creator Subscription Pakistan (PKR & USD) — AI Voice Cloning
-- **Canonical:** https://aidigitools.tech/tools/elevenlabs-creator.html
-- **Word Count:** 1266
-- **Internal Inlinks / Outlinks:** 15 inlinks / 19 outlinks
-- **dateModified:** 2026-12-21T18:00:00+05:00
-- **JSON-LD Schema Types:** Organization, ImageObject, ContactPoint, WebSite, WebPage, SpeakableSpecification, Product, Brand, Offer, MerchantReturnPolicy, OfferShippingDetails, MonetaryAmount, DefinedRegion, ShippingDeliveryTime, QuantitativeValue, BreadcrumbList, ListItem, FAQPage, Question, Answer
-- **GSC Status:** Monitored in GSC
+---
 
-## 02. Eight-Discipline Audit Summary
-- **SEO:** Canonical, title, meta description, descending heading hierarchy, breadcrumbs, and internal link graph verified.
-- **AIO & AEO:** Answer-first `.quick-answer` block, `SpeakableSpecification`, and helpful Q&A coverage verified.
-- **GEO & LLMO:** Brand identity (`AIDigiTools`, Muzaffargarh, Punjab 34200, Pakistan), verified author/organization links, and updated 2026-12 freshness verified.
-- **SXO:** Above-the-fold CTA, Quick Order / WhatsApp routing (`+92 332 6861112`), and transparent PKR/warranty expectations verified.
-- **LLMS & LLM:** Synchronized with `pricing.md`, `llms.txt`, `llms-full.txt`, and `test_commercial_fact_consistency.js`.
+## 1. Live Official & Reseller Benchmark (Dec 21, 2026)
 
-## 03. Verified Offers / Commercial Facts
-- `PLAN-11LABS-CREATOR-1M`: Creator Plan (1 Month) — Rs. 2800 PKR
-- `PLAN-11LABS-PRO-1M`: Pro Plan (1 Month) — Rs. 6500 PKR
+| Source | Monthly USD / PKR | Credits & Key Rules |
+|---|---|---|
+| **Official ElevenLabs (2026)** | Free: `$0`; Starter: `$6` (`$5` annual); Creator: `$22` (`$18.33` annual); Pro: `$99` (`$82.50` annual); Scale: `$299`; Business: `$990` | Free: `10k` (no commercial); Starter: `30k` (commercial + Instant Cloning); Creator: `121k` (PVC); Pro: `600k` (44.1kHz PCM); no credit rollover |
+| **PK Local Resellers** (DigitalToolsPK, OceanComputers, KingMotions, AffordableSubscriptions, Substore, TechTastic) | Starter: `PKR 1,800–3,000/mo`; Creator: `PKR 3,000–6,000/mo` | Shared vs private account variance |
+| **AIDigiTools** | `PLAN-11LABS-CREATOR-1M`: `Rs. 2,800/mo`; `PLAN-11LABS-PRO-1M`: `Rs. 6,500/mo` | Domestic PKR rails, 30-day replacement warranty |
 
-## 04. Top 5 Competitor Benchmark Context
-- Evaluated against `aitoolspak.tech`, `aitoolspak.com`, `subspk.com`, `amazontoolsbuy.com`, and `substore.pk` per [09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md](../../09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md).
+---
 
-## 05. Validation Checklist
-- [x] Commercial-fact consistency (`test_commercial_fact_consistency.js`) passed
-- [x] Full SEO integrity (`audit_full_seo_integrity.js`) passed
-- [x] 19-point prelaunch (`audit_19_point_prelaunch.js`) passed
-- [x] Node CI suite (`run_node_ci_tests.js`) passed
-- [x] IndexNow submitted (`200 OK`)
+## 2. 8-Discipline Upgrade Checklist (2027 Standards)
+
+### P0 Fixes Applied
+1. **Updated 2026 Credit System & Official Lineup:** Replaced outdated `100,000 characters` (Creator) and `500,000 characters` (Pro) with **121,000 monthly credits** and **600,000 monthly credits** respectively, and added the full official 2026 table (`Free`, `Starter $6/mo`, `Creator $22/mo`, `Pro $99/mo`, `Scale $299/mo`, `Business $990/mo`) plus no-rollover credit reset rules.
+2. **Voice Cloning Privacy, Biometric Consent & Seat Ownership:** Added explicit warning never to upload private voice samples or API keys on shared seats, requiring written private-seat confirmation on WhatsApp (`+92 332 6861112`) before payment, plus speaker consent & anti-impersonation terms.
+3. **FY 2026–27 FBR Sec 236Y & SadaPay `6.96%` Math:** Added illustrative Pakistani card totals (`~Rs. 6,620/mo` on `$22` Creator, `~Rs. 29,787/mo` on `$99` Pro at `~280` PKR/USD + `6.96%` SadaPay incl. FED + `0.5%` ATL / `1%` Non-ATL Sec 236Y).
+4. **Static Drawer Fallback & Unsupported Guarantees:** Replaced stale `ChatGPT Plus / OpenAI / Rs. 2,300 PKR` drawer fallback with `ElevenLabs Creator / ElevenLabs / ../assets/product-logos/elevenlabs-creator.svg / Rs. 2,800 PKR`; removed `"Top Audio AI"`, `"Studio Pro"`, `"Zero Forex Conversion Surcharges"`, `"Zero VPN required"`, `"100% 30-Day Full Replacement Warranty"`, and guaranteed `15-min` / `1–2 hr` support promises.
+
+### P1 Enhancements
+- Updated `<title>` (`ElevenLabs Price in Pakistan & Creator Plans | AIDigiTools`), `H1` (`ElevenLabs Price in Pakistan: Creator, Pro & Starter Plans`), `dateModified` (`2026-12-21T18:00:00+05:00`), and author byline (`Abeera Farooq`, `<time datetime="2026-12-21">`).
+- Updated `MerchantReturnPolicy` (`https://aidigitools.tech/refunds.html`), synced 5 FAQs in `FAQPage`, linked `suno-ai.html`, `capcut-pro.html`, `youtube-premium.html`, `../warranty.html`, `../refunds.html`, `../shipping-policy.html`, and synced `scripts/build_standard_llms_txt.js` (`llms.txt` & `llms-full.txt`).
