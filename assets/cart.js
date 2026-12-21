@@ -1633,28 +1633,28 @@ var TOOLS_DATA = {
 "vendor": "vidIQ Inc.",
 "cat": "Video & Motion AI",
 "icon": "assets/product-logos/vidiq-boost.svg",
-"desc": "YouTube channel growth toolkit providing AI title and description recommendations, competitor tracking, and search volume insights.",
+"desc": "YouTube channel growth toolkit with 2,000 monthly AI credits (Boost), 50 Daily Ideas, and vidIQ MCP. Held pending customer-owned OAuth & authorization verification.",
 "url": "tools/vidiq-boost.html",
 "starting_price_pkr": 2100,
 "starting_price_usd": 7.5,
 "plans": [
 {
 "plan_id": "PLAN-VIDIQ-BOOST-1M",
-"name": "Boost Plan (1 Month)",
-"plan_type": "Boost",
+"name": "Boost Plan (1 Month — Held)",
+"plan_type": "Held",
 "duration": "1 Month (30 Days)",
-"seats": "1 Channel Profile",
+"seats": "1 Customer-Owned Account (No Shared Channel Connection)",
 "price_pkr": 2100,
 "price_usd": 7.5,
 "features": [
-"50 AI Video Title, Description & Tag recommendations daily",
-"Live competitor tracking & keyword search volume metrics",
-"Historical trending video alerts & view velocity tracking",
-"SEO scorecard and thumbnail preview inspector"
+"2,000 monthly AI credits (no rollover; pooled across connected channels)",
+"50 personalized Daily Ideas per day + keyword & trend research",
+"vidIQ MCP integration (consumes shared account AI credits)",
+"Held pending written authorization & customer-owned OAuth verification"
 ],
-"limits": "Linked to 1 active YouTube channel",
-"badge": "Creator Favorite",
-"availability": "InStock"
+"limits": "Orders temporarily held; never connect YouTube channels to shared vidIQ logins",
+"badge": "Held / Verify",
+"availability": "OutOfStock"
 }
 ]
 },
@@ -1947,7 +1947,7 @@ var TOOLS_DATA = {
 ]
 }
 };
-var HELD_PRODUCTS = ["claude-artifacts", "deepseek-pro", "turnitin-student", "udio-ai"];
+var HELD_PRODUCTS = ["claude-artifacts", "deepseek-pro", "turnitin-student", "udio-ai", "vidiq-boost"];
 var currentTool = TOOLS_DATA["chatgpt-plus"];
 var currentPlan = currentTool && currentTool.plans && currentTool.plans.length > 0 ? currentTool.plans[0] : null;
 var currentPaymentRail = "SadaPay";

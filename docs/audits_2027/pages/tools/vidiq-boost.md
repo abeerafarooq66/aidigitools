@@ -1,40 +1,16 @@
-# 2027 Page Audit & Implementation — `tools/vidiq-boost.html`
+# Page #24 / 102 Audit Log — `tools/vidiq-boost.html`
 
-## 00. Page Identity
-- **Production URL:** https://aidigitools.tech/tools/vidiq-boost.html
-- **Repository Source:** `tools/vidiq-boost.html`
-- **Template:** Tool / Subscription
-- **Audit Date:** 2026-12-21
-- **Status:** Audited & Upgraded (2027 Standard)
-- **Weighted QA Score:** 95.8 / 100
+- **URL:** `https://aidigitools.tech/tools/vidiq-boost.html`
+- **Audit Date:** `2026-12-21`
+- **Collaborator:** ChatGPT Chrome (`https://chatgpt.com/c/6b2880f4-9fcc-83ec-8f13-885b7dfa4193`) + live `search_web` verification
+- **Status:** Completed — **Orders Held Pending OAuth & Authorization Verification** (`0` regression/SEO/prelaunch errors)
 
-## 01. Measured Baseline & Live Telemetry
-- **Title (54 chars):** vidIQ Boost Price in Pakistan (2026 PKR) | AIDigiTools
-- **Meta Description (146 chars):** Buy vidIQ Boost in Pakistan with 15-min WhatsApp delivery & 30-day warranty. 50 daily AI video ideas, keyword research, and channel audits in PKR.
-- **H1:** vidIQ Boost Pakistan & Worldwide — Pricing & Rails
-- **Canonical:** https://aidigitools.tech/tools/vidiq-boost.html
-- **Word Count:** 1187
-- **Internal Inlinks / Outlinks:** 3 inlinks / 14 outlinks
-- **dateModified:** 2026-12-21T18:00:00+05:00
-- **JSON-LD Schema Types:** Organization, ImageObject, ContactPoint, WebSite, WebPage, SpeakableSpecification, Product, Brand, Offer, UnitPriceSpecification, MerchantReturnPolicy, OfferShippingDetails, MonetaryAmount, DefinedRegion, ShippingDeliveryTime, QuantitativeValue, BreadcrumbList, ListItem, FAQPage, Question, Answer
-- **GSC Status:** Monitored in GSC
-
-## 02. Eight-Discipline Audit Summary
-- **SEO:** Canonical, title, meta description, descending heading hierarchy, breadcrumbs, and internal link graph verified.
-- **AIO & AEO:** Answer-first `.quick-answer` block, `SpeakableSpecification`, and helpful Q&A coverage verified.
-- **GEO & LLMO:** Brand identity (`AIDigiTools`, Muzaffargarh, Punjab 34200, Pakistan), verified author/organization links, and updated 2026-12 freshness verified.
-- **SXO:** Above-the-fold CTA, Quick Order / WhatsApp routing (`+92 332 6861112`), and transparent PKR/warranty expectations verified.
-- **LLMS & LLM:** Synchronized with `pricing.md`, `llms.txt`, `llms-full.txt`, and `test_commercial_fact_consistency.js`.
-
-## 03. Verified Offers / Commercial Facts
-- `DEFAULT`: vidIQ Boost Price in Pakistan (2026 PKR) | AIDigiTools — Rs. 2100 PKR
-
-## 04. Top 5 Competitor Benchmark Context
-- Evaluated against `aitoolspak.tech`, `aitoolspak.com`, `subspk.com`, `amazontoolsbuy.com`, and `substore.pk` per [09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md](../../09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md).
-
-## 05. Validation Checklist
-- [x] Commercial-fact consistency (`test_commercial_fact_consistency.js`) passed
-- [x] Full SEO integrity (`audit_full_seo_integrity.js`) passed
-- [x] 19-point prelaunch (`audit_19_point_prelaunch.js`) passed
-- [x] Node CI suite (`run_node_ci_tests.js`) passed
-- [x] IndexNow submitted (`200 OK`)
+## Key Defects Found & Fixed
+1. **Placed `PLAN-VIDIQ-BOOST-1M` on Hold (`OutOfStock` + `HELD_PRODUCTS`, `P0`):**
+   - Connecting a YouTube channel to vidIQ via Google OAuth grants access to monetary/non-monetary analytics and video/playlist management. Added `"vidiq-boost"` to `HELD_PRODUCTS` in `assets/cart.js`, set `PLAN-VIDIQ-BOOST-1M` to `OutOfStock`, disabled checkout CTAs in `tools/vidiq-boost.html` and `index.html`, and added `vidiq-boost` to strict SKU enforcement in `scripts/audit_quick_order_routing.js`.
+2. **YouTube OAuth, No-Password Pledge & MCP Security Disclosures (`P0`):**
+   - Published the mandatory channel-security notice prohibiting connecting YouTube channels to shared vidIQ accounts, prohibiting Google password/OTP collection, and documenting vidIQ MCP write/comment/metadata capabilities and Google Account Connections revocation.
+3. **Corrected 2026 Pricing, Multi-Channel AI Credits & Tax Math (`P0`):**
+   - Removed the outdated `$49/mo` comparison and published official **Free (`$0 / 150 cr`)**, **Boost (`$199/yr`, `2,000 cr/mo` + `50 Daily Ideas`)**, **Max (`$468/yr`, `6,000 cr/mo`)**, **Coaching**, and **Enterprise** tiers, multi-channel pooled credit limits (`1/2/3 channels`), per-operation credit burn (`10/22/25/10/5`), and **FY 2026–27 Section 236Y + SadaPay `6.96%`** PKR estimates at `Rs. 280/USD`.
+4. **SKU Wiring, Deduplication & Policy Links (`P0/P1`):**
+   - Added `id="plan-PLAN-VIDIQ-BOOST-1M"` and JSON-LD `sku: "PLAN-VIDIQ-BOOST-1M"`, consolidated duplicate badges, quick answers, and FAQs, pointed `MerchantReturnPolicy` to `refunds.html`, and linked `warranty.html`, `shipping-policy.html`, `capcut-pro.html`, `elevenlabs-creator.html`, `canva-pro.html`, and `blog/best-ai-video-generators-youtube-shorts-pakistan.html`.
