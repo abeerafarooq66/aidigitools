@@ -1898,38 +1898,38 @@ var TOOLS_DATA = {
 },
 "turnitin-student": {
 "slug": "turnitin-student",
-"name": "Turnitin Originality",
+"name": "Turnitin Access Guide (Orders Paused)",
 "brand": "Turnitin",
 "vendor": "Turnitin, LLC",
-"cat": "Coding & Productivity",
+"cat": "Academic Integrity & Institutional Guide",
 "icon": "assets/product-logos/turnitin-student.svg",
-"desc": "Institutional-grade plagiarism detection and AI writing analysis comparing submissions against billions of scholarly articles and web pages.",
+"desc": "Informational guide on university Turnitin access in Pakistan, HEC similarity rules, repository settings, AI detection limits, and official iThenticate ($125+).",
 "url": "tools/turnitin-student.html",
-"starting_price_pkr": 2800,
-"starting_price_usd": 10.0,
+"starting_price_pkr": 0,
+"starting_price_usd": 0,
 "plans": [
 {
 "plan_id": "PLAN-TURNITIN-STU-1M",
-"name": "Student Account (1 Month)",
-"plan_type": "Student Account",
-"duration": "1 Month (30 Days)",
-"seats": "1 Student Portal",
+"name": "Institutional Access Guide (Orders Paused)",
+"plan_type": "Held",
+"duration": "Institutional Only",
+"seats": "University / Authorized Admin",
 "price_pkr": 2800,
 "price_usd": 10.0,
 "features": [
-"Direct similarity index generation with non-repository option",
-"AI writing and paraphrasing detection breakdown",
-"Full PDF originality report downloads with matched sources",
-"Safe submission settings that do not store student papers in repository"
+"Orders paused: Turnitin does not sell individual student subscriptions",
+"Obtain authorized access via your university Turnitin administrator or HEC focal person",
+"Independent researchers can purchase official iThenticate ($125 single / $300 3-credit)",
+"Review HEC Anti-Plagiarism Policy 2023 & repository privacy rules on this page"
 ],
-"limits": "Non-repository class enrollment; up to 30 submissions/month",
-"badge": "Academic Guard",
-"availability": "InStock"
+"limits": "Orders & document intake paused pending institutional authorization",
+"badge": "Orders Paused",
+"availability": "OutOfStock"
 }
 ]
 }
 };
-var HELD_PRODUCTS = ["claude-artifacts", "deepseek-pro"];
+var HELD_PRODUCTS = ["claude-artifacts", "deepseek-pro", "turnitin-student"];
 var currentTool = TOOLS_DATA["chatgpt-plus"];
 var currentPlan = currentTool && currentTool.plans && currentTool.plans.length > 0 ? currentTool.plans[0] : null;
 var currentPaymentRail = "SadaPay";

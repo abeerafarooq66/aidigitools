@@ -1,40 +1,16 @@
-# 2027 Page Audit & Implementation — `tools/turnitin-student.html`
+# Page #22 / 102 Audit Log — `tools/turnitin-student.html`
 
-## 00. Page Identity
-- **Production URL:** https://aidigitools.tech/tools/turnitin-student.html
-- **Repository Source:** `tools/turnitin-student.html`
-- **Template:** Tool / Subscription
-- **Audit Date:** 2026-12-21
-- **Status:** Audited & Upgraded (2027 Standard)
-- **Weighted QA Score:** 95.8 / 100
+- **URL:** `https://aidigitools.tech/tools/turnitin-student.html`
+- **Audit Date:** `2026-12-21`
+- **Collaborator:** ChatGPT Chrome (`https://chatgpt.com/c/6b2880f4-9fcc-83ec-8f13-885b7dfa4193`) + live `search_web` verification
+- **Status:** Completed — **Orders Paused / Informational Guide** (`0` regression/SEO/prelaunch errors)
 
-## 01. Measured Baseline & Live Telemetry
-- **Title (50 chars):** Turnitin Student Pakistan (2026 PKR) | AIDigiTools
-- **Meta Description (137 chars):** Buy Turnitin Student in Pakistan with non-repository plagiarism checking, AI similarity reports, 15-minute delivery, and 30-day warranty.
-- **H1:** Turnitin Student Account Pakistan (PKR & USD) — Non-Repository Plagiarism & AI Check
-- **Canonical:** https://aidigitools.tech/tools/turnitin-student.html
-- **Word Count:** 1249
-- **Internal Inlinks / Outlinks:** 5 inlinks / 17 outlinks
-- **dateModified:** 2026-12-21T18:00:00+05:00
-- **JSON-LD Schema Types:** Organization, ImageObject, ContactPoint, WebSite, WebPage, SpeakableSpecification, Product, Brand, Offer, UnitPriceSpecification, MerchantReturnPolicy, OfferShippingDetails, MonetaryAmount, DefinedRegion, ShippingDeliveryTime, QuantitativeValue, BreadcrumbList, ListItem, FAQPage, Question, Answer
-- **GSC Status:** Monitored in GSC
-
-## 02. Eight-Discipline Audit Summary
-- **SEO:** Canonical, title, meta description, descending heading hierarchy, breadcrumbs, and internal link graph verified.
-- **AIO & AEO:** Answer-first `.quick-answer` block, `SpeakableSpecification`, and helpful Q&A coverage verified.
-- **GEO & LLMO:** Brand identity (`AIDigiTools`, Muzaffargarh, Punjab 34200, Pakistan), verified author/organization links, and updated 2026-12 freshness verified.
-- **SXO:** Above-the-fold CTA, Quick Order / WhatsApp routing (`+92 332 6861112`), and transparent PKR/warranty expectations verified.
-- **LLMS & LLM:** Synchronized with `pricing.md`, `llms.txt`, `llms-full.txt`, and `test_commercial_fact_consistency.js`.
-
-## 03. Verified Offers / Commercial Facts
-- `DEFAULT`: Turnitin Student Pakistan (2026 PKR) | AIDigiTools — Rs. 2800 PKR
-
-## 04. Top 5 Competitor Benchmark Context
-- Evaluated against `aitoolspak.tech`, `aitoolspak.com`, `subspk.com`, `amazontoolsbuy.com`, and `substore.pk` per [09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md](../../09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md).
-
-## 05. Validation Checklist
-- [x] Commercial-fact consistency (`test_commercial_fact_consistency.js`) passed
-- [x] Full SEO integrity (`audit_full_seo_integrity.js`) passed
-- [x] 19-point prelaunch (`audit_19_point_prelaunch.js`) passed
-- [x] Node CI suite (`run_node_ci_tests.js`) passed
-- [x] IndexNow submitted (`200 OK`)
+## Key Defects Found & Fixed
+1. **Placed `PLAN-TURNITIN-STU-1M` on Hold (`OutOfStock` + `HELD_PRODUCTS`, `P0`):**
+   - Turnitin explicitly confirms it does not sell individual student subscriptions (institutional B2B only). Added `"turnitin-student"` to `HELD_PRODUCTS` in `assets/cart.js`, set `PLAN-TURNITIN-STU-1M` to `OutOfStock`, disabled order CTAs/document intake, removed retail `Product`/`Offer` schema from `tools/turnitin-student.html`, exempted `turnitin-student.html` in `run_node_ci_tests.js` `test_04`, and synced `index.html` and `pricing.md`.
+2. **Removed Fabricated `$25/month` Retail Price & Redirect to Unverified Services (`P0`):**
+   - Removed the fabricated `$25/month (~Rs. 7,560)` official retail comparison and removed the redirect banner pointing to the unverified Rs. 450 Turnitin report services.
+3. **Published Authoritative HEC Pakistan, Repository & iThenticate Guide (`P0/P1`):**
+   - Added official **iThenticate** pricing (`$125` single credit / `$300` 3-credit), **HEC Anti-Plagiarism Policy 2023 (Appendix I)** (`≤19%` overall, `≥5%` single source, `≤9%` findings & conclusion, academic expert determination), **HEC 2025 Ethical Generative AI Framework**, **Repository vs No-Repository** consequences, and **Turnitin AI Writing Detection** limits (`*%` for `1–19%`, `300–30,000` words, `<100 MB`, Urdu not currently supported).
+4. **Metadata, Duplicate Sections & Policy Links (`P1`):**
+   - Updated `<title>`, `<h1>`, `og:*`, `twitter:*`, `Abeera Farooq` & `<time datetime="2026-12-21">` byline, consolidated duplicate quick answers and duplicate FAQs, and linked `refunds.html`, `privacy.html`, `terms.html`, and `turnitin@hec.gov.pk`.
