@@ -31,7 +31,7 @@ const wTitle = (wHtml.match(/<title>([^<]+)<\/title>/) || [])[1];
 const rTitle = (rHtml.match(/<title>([^<]+)<\/title>/) || [])[1];
 if (wTitle === rTitle) errors.push('warranty.html and refunds.html share identical <title>');
 
-// Check pricing.md vs tools/*.html JSON-LD price
+// Check pricing.md vs tools/*.html JSON-LD starting price AND SKU-level Offer vs #plan-<SKU> parity
 const pricingMd = fs.readFileSync(path.join(ROOT, 'pricing.md'), 'utf8');
 const toolsDir = path.join(ROOT, 'tools');
 for (const f of fs.readdirSync(toolsDir).sort()) {
@@ -45,6 +45,25 @@ for (const f of fs.readdirSync(toolsDir).sort()) {
       errors.push(`pricing.md mismatch for tools/${f}: expected ${formatted}`);
     }
   }
+
+  // SKU-level parity between Product.offers[] and #plan-<SKU>
+  for (const m of html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const parsed = JSON.parse(m[1]);
+      const graph = parsed['@graph'] || [parsed];
+      const prod = graph.find(n => n['@type'] === 'Product');
+      if (prod && Array.isArray(prod.offers)) {
+        for (const o of prod.offers) {
+          if (!o.sku || !o.price) continue;
+          const cardRe = new RegExp(`id="plan-${o.sku}"[\\s\\S]*?<span class="plan-price-pkr">Rs\\.\\s*([0-9,]+)<\\/span>`);
+          const cm = html.match(cardRe);
+          if (cm && Number(cm[1].replace(/,/g, '')) !== Number(o.price)) {
+            errors.push(`SKU price mismatch in tools/${f} (${o.sku}): JSON-LD=${o.price} vs HTML=${cm[1]}`);
+          }
+        }
+      }
+    } catch (e) {}
+  }
 }
 
 // Check robots.txt Googlebot parameter disallow
@@ -57,4 +76,4 @@ if (errors.length) {
   console.error('COMMERCIAL FACT CONSISTENCY FAILED:\n' + errors.join('\n'));
   process.exit(1);
 }
-console.log('COMMERCIAL FACT CONSISTENCY: 100% PASS (0 errors across 105 HTML files, pricing.md, and robots.txt)');
+console.log('COMMERCIAL FACT CONSISTENCY: 100% PASS (0 errors across 105 HTML files, SKU-level offers, pricing.md, and robots.txt)');

@@ -58,7 +58,7 @@ const llmsHeader = `# AIDigiTools — Verified AI Subscriptions & Digital Engine
 - [Claude Pro Anthropic](https://aidigitools.tech/tools/claude-pro.html): Claude Sonnet 4.5 & Opus 4.5, Projects, high-volume tokens, and domestic PKR settlement. (Rs. 2,500)
 - [Cursor Pro AI Code Editor](https://aidigitools.tech/tools/cursor-pro.html): In-editor multi-file agentic refactoring and composer without credit card friction. (Rs. 3,800)
 - [ElevenLabs Creator](https://aidigitools.tech/tools/elevenlabs-creator.html): Ultra-realistic voice synthesis, voice cloning, and 100k character allocation. (Rs. 2,800)
-- [Midjourney v6.1](https://aidigitools.tech/tools/midjourney.html): High-resolution generative imaging and web editor access with PKR payment. (Rs. 2,800)
+- [Midjourney V9](https://aidigitools.tech/tools/midjourney.html): High-resolution generative imaging (V9 default) and Edit Model web interface with PKR payment. (Rs. 2,800)
 - [Perplexity Pro](https://aidigitools.tech/tools/perplexity-pro.html): Real-time academic research with Claude Sonnet 4.5 & GPT-5 model switching and file uploads. (Rs. 2,200)
 - [QuillBot Premium](https://aidigitools.tech/tools/quillbot-premium.html): Advanced academic paraphrasing, grammar checking, and summarization in PKR. (Rs. 1,600)
 - [Runway Gen-3 Alpha](https://aidigitools.tech/tools/runway-gen3.html): State-of-the-art cinematic text-to-video, motion brush, and Act-Two camera control. (Rs. 1,800)
