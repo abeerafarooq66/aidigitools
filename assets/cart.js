@@ -2086,7 +2086,11 @@ var tool = TOOLS_DATA[slug] || currentTool;
 currentTool = tool;
 if (planId && tool.plans) {
 var target = tool.plans.find(function (p) { return p.plan_id === planId; });
-currentPlan = target || tool.plans[0];
+if (!target) {
+console.error('Invalid planId passed to openQuickOrderModal:', planId);
+return;
+}
+currentPlan = target;
 } else if (tool.plans && tool.plans.length > 0) {
 currentPlan = tool.plans[0];
 } else {
