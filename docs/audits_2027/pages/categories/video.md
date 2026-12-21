@@ -1,40 +1,23 @@
-# 2027 Page Audit & Implementation — `categories/video.html`
+# Page #28 / 102 Audit & 2027 Upgrade Log — `categories/video.html`
 
-## 00. Page Identity
-- **Production URL:** https://aidigitools.tech/categories/video.html
-- **Repository Source:** `categories/video.html`
-- **Template:** Category Hub
+- **URL:** `https://aidigitools.tech/categories/video.html`
 - **Audit Date:** 2026-12-21
-- **Status:** Audited & Upgraded (2027 Standard)
-- **Weighted QA Score:** 95.8 / 100
+- **Disciplines:** SEO, AIO, AEO, GEO, SXO, LLMS, LLMO, LLM
+- **Collaboration:** ChatGPT Chrome Advisor (`Page-28`) + live `search_web` verification (Dec 2026)
 
-## 01. Measured Baseline & Live Telemetry
-- **Title (56 chars):** AI Video Generators in Pakistan (2026 PKR) | AIDigiTools
-- **Meta Description (139 chars):** Top AI video tools in Pakistan: Runway Gen-3, CapCut Pro, Kling AI &amp; HeyGen. Verified PKR rates, 15-min delivery &amp; 30-day warranty.
-- **H1:** Best AI Video Generators &amp; Movie Tools
-- **Canonical:** https://aidigitools.tech/categories/video.html
-- **Word Count:** 784
-- **Internal Inlinks / Outlinks:** 175 inlinks / 28 outlinks
-- **dateModified:** 2026-12-21T18:00:00+05:00
-- **JSON-LD Schema Types:** Organization, ImageObject, ContactPoint, WebSite, WebPage, SpeakableSpecification, CollectionPage, ItemList, ListItem, BreadcrumbList, FAQPage, Question, Answer
-- **GSC Status:** Monitored in GSC
-
-## 02. Eight-Discipline Audit Summary
-- **SEO:** Canonical, title, meta description, descending heading hierarchy, breadcrumbs, and internal link graph verified.
-- **AIO & AEO:** Answer-first `.quick-answer` block, `SpeakableSpecification`, and helpful Q&A coverage verified.
-- **GEO & LLMO:** Brand identity (`AIDigiTools`, Muzaffargarh, Punjab 34200, Pakistan), verified author/organization links, and updated 2026-12 freshness verified.
-- **SXO:** Above-the-fold CTA, Quick Order / WhatsApp routing (`+92 332 6861112`), and transparent PKR/warranty expectations verified.
-- **LLMS & LLM:** Synchronized with `pricing.md`, `llms.txt`, `llms-full.txt`, and `test_commercial_fact_consistency.js`.
-
-## 03. Verified Offers / Commercial Facts
-- Informational / navigational page (no direct SKU offer)
-
-## 04. Top 5 Competitor Benchmark Context
-- Evaluated against `aitoolspak.tech`, `aitoolspak.com`, `subspk.com`, `amazontoolsbuy.com`, and `substore.pk` per [09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md](../../09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md).
-
-## 05. Validation Checklist
-- [x] Commercial-fact consistency (`test_commercial_fact_consistency.js`) passed
-- [x] Full SEO integrity (`audit_full_seo_integrity.js`) passed
-- [x] 19-point prelaunch (`audit_19_point_prelaunch.js`) passed
-- [x] Node CI suite (`run_node_ci_tests.js`) passed
-- [x] IndexNow submitted (`200 OK`)
+## Critical Fixes Applied
+1. **Reconciled 6 Commercial & Status Mismatches vs `assets/cart.js`:**
+   - `kling-ai`: `Rs. 2,900` -> `Rs. 700 PKR*`
+   - `minimax-ai`: `Rs. 2,800` -> `Rs. 1,600 PKR*`
+   - `elevenlabs-creator`: `Rs. 1,900` -> `Rs. 2,800 PKR*`
+   - `suno-ai`: `Rs. 1,500` -> `Rs. 2,600 PKR*`
+   - `vidiq-boost`: Active `Rs. 2,100` -> `Orders Paused` (OAuth security review)
+   - `udio-ai`: Active `Rs. 2,400` -> `Orders Paused` (download & licensing review)
+2. **Closed Plan-Level Checkout Bypass in `assets/cart.js`:**
+   - Updated `selectPlanInDrawer` so `plan.plan_type === 'Held'` or `plan.availability === 'OutOfStock'` (including `PLAN-RUNWAY-UNLTD-1M`) forces inquiry-only WhatsApp copy instead of order confirmation.
+3. **Removed Retired & Ungrounded Claims:**
+   - Replaced retired `Runway Gen-3` / `Motion Brush` references with `Runway Gen-4.5 (12 cr/s)` & `Gen-4 Turbo (5 cr/s)` + paused Unlimited disclosure.
+   - Removed Pika from quick-answer (kept `compare/runway-vs-pika.html` as editorial link), removed ungrounded `Tier A` label, and removed zero-tax / zero-downtime / "Ironclad" warranty guarantees.
+4. **Added 2027 Creator Economics, Pakistan Disclosures & Policy Links:**
+   - Added **Cost per usable finished second** benchmark, role-based Pakistan creator stacks, TikTok Seller Center Pakistan & YouTube synthetic-content disclosure accuracy, FY 2026–27 Section 236Y + SadaPay 6.96% math (`7.46% ATL / 7.96% Non-ATL`), voice-cloning consent & YouTube OAuth warning, and footer links to `warranty.html`, `refunds.html`, `privacy.html`, `shipping-policy.html`, and `affiliate-disclosure.html`.
+   - Extended `scripts/test_category_commercial_consistency.js` to validate `categories/video.html` (`28` total rows across coding, image & video hubs).

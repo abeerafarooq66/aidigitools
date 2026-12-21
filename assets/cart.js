@@ -2256,7 +2256,7 @@ if (discountRowEl) discountRowEl.style.display = (discountPkr > 0) ? 'flex' : 'n
 if (discountEl) discountEl.textContent = "- Rs. " + discountPkr.toLocaleString() + " PKR (" + discPct + "%)";
 if (totalPkrEl) totalPkrEl.textContent = "Rs. " + pricePkr.toLocaleString() + " PKR";
 if (totalUsdEl) totalUsdEl.textContent = "(~$" + priceUsd.toFixed(2) + " USD)";
-var isHeld = HELD_PRODUCTS.indexOf(currentTool.slug || '') !== -1;
+var isHeld = (HELD_PRODUCTS.indexOf(currentTool.slug || '') !== -1) || (currentPlan && (currentPlan.plan_type === 'Held' || currentPlan.availability === 'OutOfStock'));
 var refTag = "[REF: " + (currentTool.slug || 'tool') + " | " + getAttributionSource() + "]";
 var waMsg;
 if (isHeld) {
