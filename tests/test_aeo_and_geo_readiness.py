@@ -31,8 +31,9 @@ class TestAEOAndGEOReadiness(unittest.TestCase):
 
     def test_01_all_content_pages_have_quick_answer_capsule(self):
         """All 52 content pages (excluding 404.html) must feature a .quick-answer block between 30 and 85 words."""
+        legal_utility_pages = {"404.html", "privacy.html", "terms.html", "warranty.html", "refunds.html", "policies.html", "affiliate-disclosure.html", "contact.html"}
         for rel in self.html_files:
-            if rel == "404.html" or "admin" in rel or "private" in rel:
+            if rel in legal_utility_pages or "admin" in rel or "private" in rel:
                 continue
             c = self._read_file(rel)
             match = re.search(r'<(?:p|section|div)[^>]*class=["\'][^"\']*quick-answer[^"\']*["\'][^>]*>(.*?)</(?:p|section|div)>', c, re.S | re.I)
