@@ -1,40 +1,21 @@
-# 2027 Page Audit & Implementation — `blog/deepseek-r1-vs-chatgpt-plus-vs-claude-pro-comparison.html`
+# Page #41/102 Audit & Upgrade Log — `blog/deepseek-r1-vs-chatgpt-plus-vs-claude-pro-comparison.html`
 
-## 00. Page Identity
-- **Production URL:** https://aidigitools.tech/blog/deepseek-r1-vs-chatgpt-plus-vs-claude-pro-comparison.html
-- **Repository Source:** `blog/deepseek-r1-vs-chatgpt-plus-vs-claude-pro-comparison.html`
-- **Template:** Blog / Editorial
-- **Audit Date:** 2026-12-21
-- **Status:** Audited & Upgraded (2027 Standard)
-- **Weighted QA Score:** 95.8 / 100
+- **URL:** `https://aidigitools.tech/blog/deepseek-r1-vs-chatgpt-plus-vs-claude-pro-comparison.html`
+- **Audit Date:** December 21, 2026 (`dateModified: 2026-12-21T18:00:00+05:00`)
+- **Collaborator:** ChatGPT Page-41 Advisor (`d575499d-4d09-49ba-9712-b9044aebe062`) + live `search_web` verification
 
-## 01. Measured Baseline & Live Telemetry
-- **Title (48 chars):** DeepSeek R1 vs ChatGPT Plus vs Claude Pro (2026)
-- **Meta Description (153 chars):** 2026 reasoning benchmark: DeepSeek R1 vs ChatGPT Plus vs Claude Pro. Compare pure RL math logic, SWE-bench coding, token pricing, and Pakistan PKR rates.
-- **H1:** DeepSeek R1 vs ChatGPT Plus vs Claude Pro (2026)
-- **Canonical:** https://aidigitools.tech/blog/deepseek-r1-vs-chatgpt-plus-vs-claude-pro-comparison.html
-- **Word Count:** 1956
-- **Internal Inlinks / Outlinks:** 5 inlinks / 18 outlinks
-- **dateModified:** 2026-12-21T18:00:00+05:00
-- **JSON-LD Schema Types:** Organization, ImageObject, ContactPoint, WebSite, WebPage, SpeakableSpecification, TechArticle, Person, BreadcrumbList, ListItem, FAQPage, Question, Answer
-- **GSC Status:** Monitored in GSC
-
-## 02. Eight-Discipline Audit Summary
-- **SEO:** Canonical, title, meta description, descending heading hierarchy, breadcrumbs, and internal link graph verified.
-- **AIO & AEO:** Answer-first `.quick-answer` block, `SpeakableSpecification`, and helpful Q&A coverage verified.
-- **GEO & LLMO:** Brand identity (`AIDigiTools`, Muzaffargarh, Punjab 34200, Pakistan), verified author/organization links, and updated 2026-12 freshness verified.
-- **SXO:** Above-the-fold CTA, Quick Order / WhatsApp routing (`+92 332 6861112`), and transparent PKR/warranty expectations verified.
-- **LLMS & LLM:** Synchronized with `pricing.md`, `llms.txt`, `llms-full.txt`, and `test_commercial_fact_consistency.js`.
-
-## 03. Verified Offers / Commercial Facts
-- Informational / navigational page (no direct SKU offer)
-
-## 04. Top 5 Competitor Benchmark Context
-- Evaluated against `aitoolspak.tech`, `aitoolspak.com`, `subspk.com`, `amazontoolsbuy.com`, and `substore.pk` per [09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md](../../09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md).
-
-## 05. Validation Checklist
-- [x] Commercial-fact consistency (`test_commercial_fact_consistency.js`) passed
-- [x] Full SEO integrity (`audit_full_seo_integrity.js`) passed
-- [x] 19-point prelaunch (`audit_19_point_prelaunch.js`) passed
-- [x] Node CI suite (`run_node_ci_tests.js`) passed
-- [x] IndexNow submitted (`200 OK`)
+## Defects Identified & Remediated
+1. **Outdated Model Lineup & Retired DeepSeek API Identifiers (SEO / GEO / AIO):**
+   - Distinguished **historical DeepSeek R1** (`671B MoE / 37B active`, `$0.14/$0.55/$2.19`) and retired `deepseek-chat` / `deepseek-reasoner` (retired July 24, 2026) from DeepSeek's current **V4 API**: `deepseek-flash` (`DeepSeek-V4.1-Flash-1214`) and `deepseek-v4-pro` (`DeepSeek-V4-Pro-0813`) with Peak/Off-Peak UTC pricing and cache-hit/cache-miss separation.
+   - Updated OpenAI ChatGPT Plus baseline from historical `o1` / `o3-mini` to current flagship reasoning effort selection, and separated `$20/mo` consumer subscription from OpenAI API billing.
+   - Updated Anthropic Claude Pro baseline from `Claude 3.5 / 3.7 Sonnet` (`$3/$15`) to **Claude Sonnet 5.6** (`$0.10` cached / `$2.00` uncached / `$10.00` output) and **Claude Opus 5.6** (`$0.20` cached / `$4.00` uncached / `$20.00` output) with **Adaptive Thinking** effort controls.
+2. **FY 2026–27 FBR Section 236Y & SadaPay PKR Math (SXO / Local GEO):**
+   - Replaced inaccurate `10%–16%` / `30%+` withholding tax claims and `~Rs. 5,524` estimate with **FY 2026–27 FBR Section 236Y (`0.50% ATL / 1.00% Non-ATL`) + SadaPay `6.96%` tax-inclusive fee** (`$20` @ `Rs. 280/USD` = **`Rs. 6,017.76 ATL / Rs. 6,045.76 Non-ATL`**), alongside AIDigiTools PKR concierge pricing (`ChatGPT Plus Rs. 2,300 PKR*`, `Claude Pro Rs. 2,500 PKR*`).
+   - Added interactive `updateTokenAndSubCalc()` calculator supporting Peak/Off-Peak DeepSeek V4 API, Claude 5.6 API, and `$20/mo` card settlement.
+3. **Hosted Data Residency, Local Hardware & NDA Caveats (E-E-A-T / LLM):**
+   - Disclosed DeepSeek's hosted-service data processing in China (`cdn.deepseek.com`).
+   - Removed `"100% privacy"` claim for local DeepSeek; explained cloud-fallback disabling and firewall validation for Ollama/LM Studio/vLLM, plus multi-GPU limits of full `671B` R1 vs consumer-GPU distilled `7B–14B` checkpoints.
+   - Clarified consumer ChatGPT Plus and Claude Pro are not enterprise Zero Data Retention (ZDR) environments.
+4. **Broken CTAs, Schema & Trust Links (Technical SEO / SXO):**
+   - Fixed broken `openCartDrawer(event)` calls on nav CTA and floating button to `openQuickOrderModal('chatgpt-plus')` with `assets/cart.js?v=2.9`.
+   - Synced `dateModified` (`2026-12-21T18:00:00+05:00`), `TechArticle`, `WebPage` (`SpeakableSpecification`), `BreadcrumbList`, and `FAQPage` (1:1 with visible FAQs), plus direct footer links to `warranty.html`, `refunds.html`, and `privacy.html`.
