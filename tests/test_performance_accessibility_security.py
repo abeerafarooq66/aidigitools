@@ -50,8 +50,9 @@ class TestPerformanceAccessibilitySecurity(unittest.TestCase):
         for html_file in self.all_html_files:
             with open(html_file, "r", encoding="utf-8") as f:
                 content = f.read()
-            self.assertNotIn(
-                'fonts.googleapis.com', content,
+            self.assertNotRegex(
+                content,
+                r'<link\b[^>]*fonts\.googleapis\.com',
                 f"{os.path.basename(html_file)} links to external blocking Google Fonts."
             )
 

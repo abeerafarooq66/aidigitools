@@ -133,9 +133,13 @@ class TestGoogleSearchVisibility(unittest.TestCase):
 
     def test_07_rich_result_enhancement_readiness(self):
         """Verify readiness for Google Search Console enhancement reports."""
+        held_informational = {"tools/deepseek-pro.html", "tools/turnitin-student.html"}
         for rel in self.html_files:
             c = self._read_file(rel)
             if rel.startswith("tools/"):
+                if rel in held_informational:
+                    self.assertTrue(re.search(r'"@type":\s*"BreadcrumbList"', c), f"Missing BreadcrumbList in {rel}")
+                    continue
                 # Product & Offer
                 self.assertTrue(re.search(r'"@type":\s*"Product"', c), f"Missing Product schema in {rel}")
                 self.assertTrue(re.search(r'"@type":\s*"Offer"', c), f"Missing Offer schema in {rel}")
