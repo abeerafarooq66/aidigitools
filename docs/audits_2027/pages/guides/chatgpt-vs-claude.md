@@ -1,40 +1,17 @@
-# 2027 Page Audit & Implementation — `guides/chatgpt-vs-claude.html`
+# Page #34 / 102 Audit & 2027 Upgrade Log — `guides/chatgpt-vs-claude.html`
 
-## 00. Page Identity
-- **Production URL:** https://aidigitools.tech/guides/chatgpt-vs-claude.html
-- **Repository Source:** `guides/chatgpt-vs-claude.html`
-- **Template:** Practical Guide
+- **URL:** `https://aidigitools.tech/guides/chatgpt-vs-claude.html`
 - **Audit Date:** 2026-12-21
-- **Status:** Audited & Upgraded (2027 Standard)
-- **Weighted QA Score:** 95.8 / 100
+- **Disciplines:** SEO, AIO, AEO, GEO, SXO, LLMS, LLMO, LLM
+- **Collaboration:** ChatGPT Chrome Advisor (`Page-34`)
 
-## 01. Measured Baseline & Live Telemetry
-- **Title (53 chars):** ChatGPT vs Claude Workflow Guide (2026) | AIDigiTools
-- **Meta Description (153 chars):** Master ChatGPT Plus vs Claude Pro workflows in 2026: Claude Code vs Codex agents, Artifacts vs Canvas, CLAUDE.md memory, and copy-paste prompt templates.
-- **H1:** ChatGPT vs Claude Workflow &amp; Prompt Engineering Guide (2026)
-- **Canonical:** https://aidigitools.tech/guides/chatgpt-vs-claude.html
-- **Word Count:** 1268
-- **Internal Inlinks / Outlinks:** 54 inlinks / 17 outlinks
-- **dateModified:** 2026-12-21T18:00:00+05:00
-- **JSON-LD Schema Types:** Organization, ImageObject, ContactPoint, WebSite, WebPage, SpeakableSpecification, TechArticle, Person, BreadcrumbList, ListItem, FAQPage, Question, Answer
-- **GSC Status:** Monitored in GSC
-
-## 02. Eight-Discipline Audit Summary
-- **SEO:** Canonical, title, meta description, descending heading hierarchy, breadcrumbs, and internal link graph verified.
-- **AIO & AEO:** Answer-first `.quick-answer` block, `SpeakableSpecification`, and helpful Q&A coverage verified.
-- **GEO & LLMO:** Brand identity (`AIDigiTools`, Muzaffargarh, Punjab 34200, Pakistan), verified author/organization links, and updated 2026-12 freshness verified.
-- **SXO:** Above-the-fold CTA, Quick Order / WhatsApp routing (`+92 332 6861112`), and transparent PKR/warranty expectations verified.
-- **LLMS & LLM:** Synchronized with `pricing.md`, `llms.txt`, `llms-full.txt`, and `test_commercial_fact_consistency.js`.
-
-## 03. Verified Offers / Commercial Facts
-- Informational / navigational page (no direct SKU offer)
-
-## 04. Top 5 Competitor Benchmark Context
-- Evaluated against `aitoolspak.tech`, `aitoolspak.com`, `subspk.com`, `amazontoolsbuy.com`, and `substore.pk` per [09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md](../../09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md).
-
-## 05. Validation Checklist
-- [x] Commercial-fact consistency (`test_commercial_fact_consistency.js`) passed
-- [x] Full SEO integrity (`audit_full_seo_integrity.js`) passed
-- [x] 19-point prelaunch (`audit_19_point_prelaunch.js`) passed
-- [x] Node CI suite (`run_node_ci_tests.js`) passed
-- [x] IndexNow submitted (`200 OK`)
+## Critical Fixes Applied
+1. **Resolved Keyword Cannibalization vs `compare/chatgpt-vs-claude.html` & Removed Stale Bundle Price:**
+   - Removed the stale `Rs. 4,200` bundle badge, commercial 3-step activation section, and payment FAQ from this informational workflow guide, replacing them with a `Related Developer Resources` block linking cleanly to `compare/chatgpt-vs-claude.html`, `guides/how-to-pay-for-ai-tools-in-pakistan.html`, `best/best-ai-coding-tools.html`, and `deals.html`.
+2. **Updated 2027 Surfaces, Context Windows, Quotas & API Auth:**
+   - Replaced obsolete standalone `Canvas` references with current ChatGPT writing blocks, code blocks, Work, and Codex.
+   - Replaced fixed `200K+` context claim with `up to 1M tokens on eligible models and interfaces`.
+   - Documented shared 5-hour & weekly rolling usage pools across ChatGPT+Codex and Claude Pro+Claude Code (noting Instant chat conditions and that 5-hour resets do not replenish weekly pools).
+   - Added `ANTHROPIC_API_KEY` separate API-billing warning for Claude Code and `AGENTS.md` vs `CLAUDE.md` permission boundaries.
+3. **Added Copyable Prompt Templates, Sanitized Dual-AI Loop, NDA Notice & Policy Links:**
+   - Added 4 copy-ready prompt templates with accessible `copyPromptTemplate()` buttons, a 6-step sanitized Dual-AI Cross-Check workflow, 10 quota-conservation tips, mandatory NDA/secret-hygiene notice, synced 8 FAQs, and direct footer links to `warranty.html`, `refunds.html`, `privacy.html`, `shipping-policy.html`, and `affiliate-disclosure.html`.
