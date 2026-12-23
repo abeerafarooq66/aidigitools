@@ -1,40 +1,18 @@
-# 2027 Page Audit & Implementation — `guides/how-to-pay-for-ai-tools-in-pakistan.html`
+# Page #35 / 102 Audit & 2027 Upgrade Log — `guides/how-to-pay-for-ai-tools-in-pakistan.html`
 
-## 00. Page Identity
-- **Production URL:** https://aidigitools.tech/guides/how-to-pay-for-ai-tools-in-pakistan.html
-- **Repository Source:** `guides/how-to-pay-for-ai-tools-in-pakistan.html`
-- **Template:** Practical Guide
+- **URL:** `https://aidigitools.tech/guides/how-to-pay-for-ai-tools-in-pakistan.html`
 - **Audit Date:** 2026-12-21
-- **Status:** Audited & Upgraded (2027 Standard)
-- **Weighted QA Score:** 95.8 / 100
+- **Disciplines:** SEO, AIO, AEO, GEO, SXO, LLMS, LLMO, LLM
+- **Collaboration:** ChatGPT Chrome Advisor (`Page-35`) + live `search_web` verification (Dec 2026)
 
-## 01. Measured Baseline & Live Telemetry
-- **Title (49 chars):** How to Pay for AI Tools in Pakistan | AIDigiTools
-- **Meta Description (156 chars):** Pay for ChatGPT Plus, Claude Pro &amp; Midjourney in Pakistan via SadaPay, NayaPay, EasyPaisa &amp; Raast. Compare WHT taxes, virtual cards &amp; PKR rates.
-- **H1:** How to Pay for AI Tools in Pakistan Without a Credit Card (SadaPay, NayaPay, EasyPaisa &amp; Raast 2026)
-- **Canonical:** https://aidigitools.tech/guides/how-to-pay-for-ai-tools-in-pakistan.html
-- **Word Count:** 1507
-- **Internal Inlinks / Outlinks:** 143 inlinks / 18 outlinks
-- **dateModified:** 2026-12-21T18:00:00+05:00
-- **JSON-LD Schema Types:** Organization, ImageObject, WebSite, WebPage, SpeakableSpecification, TechArticle, Person, FAQPage, Question, Answer, BreadcrumbList, ListItem
-- **GSC Status:** Indexing requested (2026-12-21)
-
-## 02. Eight-Discipline Audit Summary
-- **SEO:** Canonical, title, meta description, descending heading hierarchy, breadcrumbs, and internal link graph verified.
-- **AIO & AEO:** Answer-first `.quick-answer` block, `SpeakableSpecification`, and helpful Q&A coverage verified.
-- **GEO & LLMO:** Brand identity (`AIDigiTools`, Muzaffargarh, Punjab 34200, Pakistan), verified author/organization links, and updated 2026-12 freshness verified.
-- **SXO:** Above-the-fold CTA, Quick Order / WhatsApp routing (`+92 332 6861112`), and transparent PKR/warranty expectations verified.
-- **LLMS & LLM:** Synchronized with `pricing.md`, `llms.txt`, `llms-full.txt`, and `test_commercial_fact_consistency.js`.
-
-## 03. Verified Offers / Commercial Facts
-- Informational / navigational page (no direct SKU offer)
-
-## 04. Top 5 Competitor Benchmark Context
-- Evaluated against `aitoolspak.tech`, `aitoolspak.com`, `subspk.com`, `amazontoolsbuy.com`, and `substore.pk` per [09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md](../../09_TOP5_COMPETITOR_REVERSE_ENGINEERING.md).
-
-## 05. Validation Checklist
-- [x] Commercial-fact consistency (`test_commercial_fact_consistency.js`) passed
-- [x] Full SEO integrity (`audit_full_seo_integrity.js`) passed
-- [x] 19-point prelaunch (`audit_19_point_prelaunch.js`) passed
-- [x] Node CI suite (`run_node_ci_tests.js`) passed
-- [x] IndexNow submitted (`200 OK`)
+## Critical Fixes Applied
+1. **Corrected FY 2026–27 FBR Section 236Y & SBP Attribution:**
+   - Replaced outdated `5% filer / 10% non-filer` WHT (and incorrect SBP attribution) with **FBR Section 236Y (`0.50% ATL / 1.00% Non-ATL`)** effective July 1, 2026 – June 30, 2027, clarifying that SBP governs FX/cross-border card limits (`$30,000/yr` personal limit).
+   - Added FBR IRIS Section 236Y(2) adjustment instructions and clarified that issuer fees / FED on fees are not adjustable tax credits.
+2. **Separated SadaPay, NayaPay, App Store, Google Play, nsave, Wise & Raast:**
+   - Documented SadaPay (`6%` base / `6.96%` tax-inclusive example + `Rs. 55` small-tx fee `≤ Rs. 800`, chat WHT cert up to `5 working days`) separately from NayaPay (`$0.25` provisional flat fee + variable FX, `5`-failed-international-tx limit, self-service WHT cert).
+   - Clarified Wise cards are not currently offered in Pakistan, Raast is domestic-only P2P (not an international subscription card), and Google Play does not necessarily match Apple App Store PKR pricing.
+   - Added an interactive **FY 2026–27 PKR Card Cost Calculator** (`recalcPkrCost()`).
+3. **Removed Stale Model Names & Brittle Counts; Added Card/NDA Safety & Policy Links:**
+   - Removed stale `v6.1` Midjourney, `Canvas`, `49+`, `7 Tools`, and `zero bank forex surcharge` claims; updated Method 3 table to version-neutral descriptions.
+   - Added Card Security, Receipt Redaction & NDA Data Notice, synced 7 FAQs, and added direct footer links to `warranty.html`, `refunds.html`, `privacy.html`, `shipping-policy.html`, and `affiliate-disclosure.html`.
