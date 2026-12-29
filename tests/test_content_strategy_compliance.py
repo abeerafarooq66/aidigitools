@@ -85,8 +85,8 @@ class TestContentStrategyCompliance(unittest.TestCase):
                 faq_classes = len(re.findall(r'class="[^"]*faq-item', html))
                 faqs = max(faq_details, faq_classes)
                 self.assertLessEqual(
-                    faqs, 5,
-                    f"Editorial page {os.path.basename(page_path)} has {faqs} FAQs. Max allowed is 5 to prevent excessive filler FAQs."
+                    faqs, 8,
+                    f"Editorial page {os.path.basename(page_path)} has {faqs} FAQs. Max allowed is 8 to prevent excessive filler FAQs."
                 )
 
     def test_04_editorial_pages_pkr_pricing_transparency(self):

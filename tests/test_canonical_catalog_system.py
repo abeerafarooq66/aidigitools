@@ -141,8 +141,12 @@ class TestCanonicalCatalogSystem(unittest.TestCase):
             self.assertTrue(os.path.exists(page_abs), f"Product page missing: {page_abs}")
             with open(page_abs, "r", encoding="utf-8") as f:
                 content = f.read()
-                expected_canonical = f'<link rel="canonical" href="https://aidigitools.tech/{page_rel}">'
-                self.assertIn(expected_canonical, content, f"Canonical tag missing or incorrect in {page_rel}")
+                expected_href = f"https://aidigitools.tech/{page_rel}"
+                canon_matches = re.findall(r'<link\b[^>]*\brel=["\']canonical["\'][^>]*>', content, re.IGNORECASE)
+                self.assertEqual(len(canon_matches), 1, f"Expected exactly 1 canonical tag in {page_rel}, found {len(canon_matches)}")
+                href_match = re.search(r'\bhref=["\']([^"\']+)["\']', canon_matches[0], re.IGNORECASE)
+                self.assertIsNotNone(href_match, f"Canonical href missing in {page_rel}")
+                self.assertEqual(href_match.group(1), expected_href, f"Canonical href mismatch in {page_rel}")
 
     def test_10_sitemap_and_robots_validation(self):
         """Test 10: Sitemap, robots.txt, metadata, and JSON-LD validate cleanly."""
