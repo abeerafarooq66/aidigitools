@@ -41,6 +41,9 @@ Disallow: /*?*category=
 Disallow: /*?*price=
 Allow: /
 
+User-agent: Googlebot-Image
+Allow: /
+
 User-agent: Bingbot
 Disallow: /admin/
 Disallow: /private/
