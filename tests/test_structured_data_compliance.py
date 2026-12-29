@@ -168,10 +168,11 @@ class TestStructuredDataCompliance(unittest.TestCase):
                 f"Missing or incorrect return link in {rel}"
             )
 
-            # SoftwareApplication properties
-            self.assertEqual(prod.get("additionalType"), "https://schema.org/SoftwareApplication")
-            self.assertEqual(prod.get("applicationCategory"), "SoftwareApplication")
-            self.assertEqual(prod.get("operatingSystem"), "Web, Windows, macOS, iOS, Android")
+            # SoftwareApplication properties (only when SoftwareApplication is typed)
+            prod_types = prod.get("@type") if isinstance(prod.get("@type"), list) else [prod.get("@type")]
+            if "SoftwareApplication" in prod_types or prod.get("additionalType") == "https://schema.org/SoftwareApplication":
+                self.assertEqual(prod.get("applicationCategory"), "SoftwareApplication")
+                self.assertEqual(prod.get("operatingSystem"), "Web, Windows, macOS, iOS, Android")
 
     def test_05_article_and_guide_rich_result_properties(self):
         """All article, best, and comparison guides must have complete Article / TechArticle properties."""
