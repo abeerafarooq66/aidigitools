@@ -38,3 +38,4 @@
 - [x] 19-point prelaunch (`audit_19_point_prelaunch.js`) passed
 - [x] Node CI suite (`run_node_ci_tests.js`) passed
 - [x] IndexNow submitted (`200 OK`)
+- [x] 2026-12-29 Page Audit Pass: Added `../assets/cart.js?v=2.9`; verified no `openCartDrawer(event)`, `<title>` <= 60 chars (44 chars), `dateModified` = `2026-12-21T18:00:00+05:00`, `SpeakableSpecification` + `FAQPage` present, no `<img>` missing `decoding="async"`, and no outdated 5%/10% Section 236Y claims.

@@ -38,3 +38,11 @@
 - [x] 19-point prelaunch (`audit_19_point_prelaunch.js`) passed
 - [x] Node CI suite (`run_node_ci_tests.js`) passed
 - [x] IndexNow submitted (`200 OK`)
+
+## 06. 2026-12-29 Verification & Remediation Log
+- **Cart Script:** Added `<script src="../assets/cart.js?v=2.9" defer></script>` before `</body>`.
+- **Legacy Handlers:** Verified 0 occurrences of `openCartDrawer(event)`.
+- **Images:** Verified 0 `<img>` tags missing `decoding="async"` (0 `<img>` elements present).
+- **Title Length:** Verified `<title>` is 48 chars (`<= 60` chars).
+- **Freshness & Schema:** Verified `dateModified` is `2026-12-21T18:00:00+05:00`, and both `SpeakableSpecification` and `FAQPage` are present.
+- **Compliance:** Verified 0 outdated 5%/10% Section 236Y claims remain.
