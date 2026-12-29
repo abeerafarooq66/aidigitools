@@ -146,8 +146,10 @@ class TestStructuredDataCompliance(unittest.TestCase):
                 self.assertIn(offer.get("availability"), ["https://schema.org/InStock", "https://schema.org/OutOfStock"], f"Product {rel} must have valid availability")
                 self.assertNotIn("priceValidUntil", offer, f"priceValidUntil must not be present in {rel}")
                 self.assertIn("seller", offer, f"Missing seller in {rel}")
-                self.assertEqual(offer["seller"].get("@type"), "Organization")
-                self.assertEqual(offer["seller"].get("name"), "AIDigiTools")
+                seller = offer["seller"]
+                is_org_ref = seller.get("@id") == "https://aidigitools.tech/#organization"
+                is_org_inline = seller.get("@type") == "Organization" and seller.get("name") == "AIDigiTools"
+                self.assertTrue(is_org_ref or is_org_inline, f"Invalid seller in {rel}: {seller}")
                 if "hasMerchantReturnPolicy" in offer:
                     policy = offer["hasMerchantReturnPolicy"]
                     self.assertEqual(policy.get("returnPolicyCategory"), "https://schema.org/MerchantReturnFiniteReturnWindow", f"Return window category missing in {rel}")

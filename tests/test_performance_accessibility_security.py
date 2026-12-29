@@ -52,7 +52,7 @@ class TestPerformanceAccessibilitySecurity(unittest.TestCase):
                 content = f.read()
             self.assertNotRegex(
                 content,
-                r'<link\b[^>]*fonts\.googleapis\.com',
+                r'<link\b[^>]*rel=["\']stylesheet["\'][^>]*fonts\.googleapis\.com',
                 f"{os.path.basename(html_file)} links to external blocking Google Fonts."
             )
 

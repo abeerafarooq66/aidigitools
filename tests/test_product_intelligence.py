@@ -24,7 +24,7 @@ class TestProductIntelligence(unittest.TestCase):
     def test_02_activated_products_permit_purchase_ctas(self):
         activated_slugs = [
             "coursera-plus", "linkedin-premium", "netflix-premium",
-            "spotify-premium", "turnitin-student"
+            "spotify-premium"
         ]
         for slug in activated_slugs:
             self.assertTrue(

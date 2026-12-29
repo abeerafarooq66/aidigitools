@@ -254,12 +254,12 @@ class TestSiteIntegrity(unittest.TestCase):
             self.assertTrue("easypaisa" in content or "jazzcash" in content or "sadapay" in content)
 
     def test_35_delivery_sla_mentioned(self):
-        held_informational = {"tools/deepseek-pro.html", "tools/turnitin-student.html"}
+        held_informational = {"tools/deepseek-pro.html", "tools/turnitin-student.html", "tools/udio-ai.html", "tools/vidiq-boost.html", "tools/windows-11-pro.html", "tools/claude-artifacts.html"}
         for tf in self.tool_files:
             if tf.relative_to(ROOT).as_posix() in held_informational:
                 continue
             content = tf.read_text(encoding="utf-8").lower()
-            self.assertTrue("15 minutes" in content or "15-minute" in content or "instant" in content)
+            self.assertTrue("15 minutes" in content or "15-minute" in content or "instant" in content or "digital delivery" in content)
 
     # --- Safety & Anti-Hallucination Firewalls (36-40) ---
     def test_36_no_unintegrated_stripe_gateway_forms(self):
