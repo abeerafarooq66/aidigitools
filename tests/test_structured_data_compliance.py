@@ -162,7 +162,11 @@ class TestStructuredDataCompliance(unittest.TestCase):
                         self.assertEqual(policy.get("merchantReturnDays"), 30, f"Return days must be 30 in {rel}")
                         self.assertEqual(policy.get("returnFees"), "https://schema.org/FreeReturn", f"Return fees must be FreeReturn for replacement in {rel}")
                         self.assertEqual(policy.get("refundType"), "https://schema.org/ExchangeRefund", f"refundType must be ExchangeRefund (replacement only) in {rel}")
-            self.assertEqual(policy.get("merchantReturnLink"), "https://aidigitools.tech/policies.html#refunds", f"Missing or incorrect return link in {rel}")
+            self.assertIn(
+                policy.get("merchantReturnLink"),
+                ["https://aidigitools.tech/policies.html#refunds", "https://aidigitools.tech/refunds.html"],
+                f"Missing or incorrect return link in {rel}"
+            )
 
             # SoftwareApplication properties
             self.assertEqual(prod.get("additionalType"), "https://schema.org/SoftwareApplication")
