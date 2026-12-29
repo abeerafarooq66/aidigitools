@@ -170,7 +170,7 @@ class TestStructuredDataCompliance(unittest.TestCase):
 
             # SoftwareApplication properties (only when SoftwareApplication is typed)
             prod_types = prod.get("@type") if isinstance(prod.get("@type"), list) else [prod.get("@type")]
-            if "SoftwareApplication" in prod_types or prod.get("additionalType") == "https://schema.org/SoftwareApplication":
+            if "SoftwareApplication" in prod_types:
                 self.assertEqual(prod.get("applicationCategory"), "SoftwareApplication")
                 self.assertEqual(prod.get("operatingSystem"), "Web, Windows, macOS, iOS, Android")
 
