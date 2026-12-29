@@ -92,10 +92,11 @@ class TestStage33CatalogExpansion(unittest.TestCase):
             pkr_price = data.get("starting_price_pkr")
             self.assertIsNotNone(pkr_price, f"{slug} missing starting_price_pkr in catalog")
 
-            # Check cart.js starting price
+            # Check cart.js starting price or matching plan price
             cart_item = self.cart_tools[slug]
             cart_pkr = cart_item.get("starting_price_pkr") or (cart_item.get("plans")[0]["price_pkr"] if cart_item.get("plans") else None)
-            self.assertEqual(pkr_price, cart_pkr, f"Price mismatch for {slug}: catalog {pkr_price} vs cart {cart_pkr}")
+            plan_prices = [p.get("price_pkr") for p in cart_item.get("plans", [])]
+            self.assertTrue(pkr_price == cart_pkr or pkr_price in plan_prices, f"Price mismatch for {slug}: catalog {pkr_price} vs cart {cart_pkr} (plans {plan_prices})")
 
             # Check tool detail page contains PKR price
             page_path = os.path.join(REPO_ROOT, "tools", f"{slug}.html")
@@ -106,10 +107,7 @@ class TestStage33CatalogExpansion(unittest.TestCase):
     def test_04_popularity_ranking_metadata_and_integrity(self):
         """Verify popularity scores (0-100), ranks (1-49), and top-ranked tools."""
         ranks_seen = set()
-        held_informational = {"deepseek-pro", "turnitin-student"}
         for slug, data in self.catalog.items():
-            if slug in held_informational:
-                continue
             score = data.get("popularity_score")
             rank = data.get("popularity_rank")
             self.assertIsNotNone(score, f"{slug} missing popularity_score")

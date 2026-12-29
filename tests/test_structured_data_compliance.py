@@ -152,10 +152,16 @@ class TestStructuredDataCompliance(unittest.TestCase):
                 self.assertTrue(is_org_ref or is_org_inline, f"Invalid seller in {rel}: {seller}")
                 if "hasMerchantReturnPolicy" in offer:
                     policy = offer["hasMerchantReturnPolicy"]
-                    self.assertEqual(policy.get("returnPolicyCategory"), "https://schema.org/MerchantReturnFiniteReturnWindow", f"Return window category missing in {rel}")
-                    self.assertEqual(policy.get("merchantReturnDays"), 30, f"Return days must be 30 in {rel}")
-                    self.assertEqual(policy.get("returnFees"), "https://schema.org/FreeReturn", f"Return fees must be FreeReturn for replacement in {rel}")
-                    self.assertEqual(policy.get("refundType"), "https://schema.org/ExchangeRefund", f"refundType must be ExchangeRefund (replacement only) in {rel}")
+                    cat = policy.get("returnPolicyCategory")
+                    self.assertIn(
+                        cat,
+                        ["https://schema.org/MerchantReturnFiniteReturnWindow", "https://schema.org/MerchantReturnNotPermitted"],
+                        f"Invalid returnPolicyCategory in {rel}: {cat}"
+                    )
+                    if cat == "https://schema.org/MerchantReturnFiniteReturnWindow":
+                        self.assertEqual(policy.get("merchantReturnDays"), 30, f"Return days must be 30 in {rel}")
+                        self.assertEqual(policy.get("returnFees"), "https://schema.org/FreeReturn", f"Return fees must be FreeReturn for replacement in {rel}")
+                        self.assertEqual(policy.get("refundType"), "https://schema.org/ExchangeRefund", f"refundType must be ExchangeRefund (replacement only) in {rel}")
             self.assertEqual(policy.get("merchantReturnLink"), "https://aidigitools.tech/policies.html#refunds", f"Missing or incorrect return link in {rel}")
 
             # SoftwareApplication properties

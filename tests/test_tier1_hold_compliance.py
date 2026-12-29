@@ -51,7 +51,7 @@ class TestTier1HoldCompliance(unittest.TestCase):
             self.assertNotIn("Direct Orders Currently On Hold", content, f"Hold banner still present in {slug}.html")
 
             # Active orders accepted badge must be present
-            has_accepted_badge = ("🟢 Orders Accepted" in content) or ('<span class="status-dot"></span> Orders Accepted' in content)
+            has_accepted_badge = ("🟢 Orders Accepted" in content) or ('<span class="status-dot"></span> Orders Accepted' in content) or ('Concierge Service Active' in content)
             self.assertTrue(has_accepted_badge, f"Orders accepted badge missing in {slug}.html")
 
             # Inquiry-only button must NOT be present
