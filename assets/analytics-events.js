@@ -53,10 +53,8 @@
         'page_location': window.location.href,
         'transport_type': 'beacon'
       };
-      // Primary custom concierge event
+      // Primary custom concierge event (single canonical fire to avoid GA4 double-counting)
       gtag('event', 'wa_concierge_checkout', waParams);
-      // Normalized tracking event
-      gtag('event', 'whatsapp_click', waParams);
     }
   }
 
@@ -72,10 +70,8 @@
         'page_location': window.location.href,
         'transport_type': 'beacon'
       };
-      // Primary custom modal event
+      // Primary custom modal event (single canonical fire to avoid GA4 double-counting)
       gtag('event', 'initiate_quick_order', qoParams);
-      // Normalized tracking event
-      gtag('event', 'quick_order_click', qoParams);
     }
   }
 

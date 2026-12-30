@@ -370,7 +370,6 @@ if (typeof gtag === 'function') {
     'transport_type': 'beacon'
   };
   gtag('event', 'payment_rail_selected', railParams);
-  gtag('event', 'select_payment_rail', railParams);
 }
 };
 function getAttributionSource() {

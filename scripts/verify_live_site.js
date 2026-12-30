@@ -28,7 +28,7 @@ async function run() {
   
   await checkUrl('https://aidigitools.tech/assets/cart.js', [
     ['Contains payment_rail_selected GA4 event', d => d.includes('payment_rail_selected')],
-    ['Contains select_payment_rail GA4 event', d => d.includes('select_payment_rail')]
+    ['Contains payment_rail_selected GA4 event', d => d.includes('payment_rail_selected')]
   ]);
 
   await checkUrl('https://aidigitools.tech/tools/cursor-pro.html', [
