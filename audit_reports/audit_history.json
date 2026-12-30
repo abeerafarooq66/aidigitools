@@ -518,5 +518,73 @@
     "repairs_applied": false,
     "repairs_rolled_back": false,
     "issues": []
+  },
+  {
+    "run_id": "run-2026-12-30_15-28-37_PKT",
+    "timestamp_pkt": "2026-12-30 15:28:37 PKT",
+    "health_score": 91,
+    "pages_scanned": 103,
+    "critical_count": 0,
+    "warning_count": 9,
+    "broken_links_count": 0,
+    "all_live_checks_passed": true,
+    "repairs_applied": false,
+    "repairs_rolled_back": false,
+    "issues": [
+      {
+        "file": "blog/cursor-ai-vs-github-copilot-comparison.html",
+        "severity": "WARNING",
+        "type": "quick_answer_length",
+        "msg": "Quick answer word count 173 outside [30, 85]"
+      },
+      {
+        "file": "blog/deepseek-r1-vs-chatgpt-plus-vs-claude-pro-comparison.html",
+        "severity": "WARNING",
+        "type": "quick_answer_length",
+        "msg": "Quick answer word count 149 outside [30, 85]"
+      },
+      {
+        "file": "blog/how-to-pay-for-midjourney-in-pakistan-without-credit-card.html",
+        "severity": "WARNING",
+        "type": "quick_answer_length",
+        "msg": "Quick answer word count 197 outside [30, 85]"
+      },
+      {
+        "file": "blog/runway-gen3-vs-capcut-pro-video-comparison.html",
+        "severity": "WARNING",
+        "type": "quick_answer_length",
+        "msg": "Quick answer word count 286 outside [30, 85]"
+      },
+      {
+        "file": "services/business-brain-package.html",
+        "severity": "WARNING",
+        "type": "quick_answer_length",
+        "msg": "Quick answer word count 91 outside [30, 85]"
+      },
+      {
+        "file": "services/secure-save-package.html",
+        "severity": "WARNING",
+        "type": "quick_answer_length",
+        "msg": "Quick answer word count 100 outside [30, 85]"
+      },
+      {
+        "file": "tools/deepseek-pro.html",
+        "severity": "WARNING",
+        "type": "reseller_disclosure_missing",
+        "msg": "Tool page tools/deepseek-pro.html missing independent reseller transparency notice."
+      },
+      {
+        "file": "tools/turnitin-student.html",
+        "severity": "WARNING",
+        "type": "pricing_transparency",
+        "msg": "Tool page tools/turnitin-student.html must state both PKR and USD pricing figures."
+      },
+      {
+        "file": "tools/turnitin-student.html",
+        "severity": "WARNING",
+        "type": "reseller_disclosure_missing",
+        "msg": "Tool page tools/turnitin-student.html missing independent reseller transparency notice."
+      }
+    ]
   }
 ]
