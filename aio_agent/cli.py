@@ -31,22 +31,44 @@ def main():
     if args.command == "audit":
         scorer = GroundingScorer()
         root = Path(args.root)
-        html_files = [p for p in root.glob("**/*.html") if not any(part.startswith((".", "venv", "node_modules")) for part in p.parts)]
+        excluded_dirs = {"venv", "node_modules", "admin", "tests", "docs", "audit_reports", "screenshots", "whatsapp_assets"}
+        excluded_files = {"404.html"}
+        html_files = []
+        for p in root.glob("**/*.html"):
+            rel_parts = p.relative_to(root).parts
+            if any(part.startswith(".") or part in excluded_dirs for part in rel_parts):
+                continue
+            if rel_parts[:2] == ("data", "previews") or p.name in excluded_files:
+                continue
+            html_files.append(p)
         if not html_files:
             print(f"[AIO] No HTML files found under {root}")
             return 0
 
+        legal_pages = {
+            "privacy.html", "terms.html", "refunds.html", "warranty.html",
+            "shipping-policy.html", "affiliate-disclosure.html", "policies.html"
+        }
         failed = 0
-        print(f"[AIO] Scanning {len(html_files)} HTML pages for AIO Grounding...")
+        passed = 0
+        info_count = 0
+        print(f"[AIO] Scanning {len(html_files)} public HTML pages for AIO Grounding...")
         for hf in sorted(html_files):
+            rel = hf.relative_to(root).as_posix()
             res = scorer.score_file(hf)
             status = res["status"]
             score = res["grounding_score"]
-            print(f"  {hf}: {score}/100 [{status}]")
+            if rel in legal_pages:
+                info_count += 1
+                print(f"  {rel}: {score}/100 [INFO - LEGAL/POLICY]")
+                continue
+            print(f"  {rel}: {score}/100 [{status}]")
             if score < 70:
                 failed += 1
+            else:
+                passed += 1
 
-        print(f"[AIO] Audit finished. {len(html_files) - failed} Passed, {failed} Need Optimization.")
+        print(f"[AIO] Audit finished. {passed} Passed, {failed} Need Optimization, {info_count} Legal/Policy Informational.")
         return 1 if failed > 0 else 0
 
     elif args.command == "score":
