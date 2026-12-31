@@ -248,11 +248,20 @@ runTest("test_10_services_and_packages_integrity", () => {
     }
   });
 
-  // Check llms.txt contains links to services
+  // Check llms.txt & llms-full.txt contain all service deep links and clean pricing
   const llms = fs.readFileSync(path.join(repoRoot, 'llms.txt'), 'utf8');
-  if (!llms.includes('https://aidigitools.tech/services/turnitin-plagiarism-report.html') ||
-      !llms.includes('https://aidigitools.tech/services/google-play-20-testers.html')) {
-    throw new Error('llms.txt missing deep links to service pages');
+  const llmsFull = fs.readFileSync(path.join(repoRoot, 'llms-full.txt'), 'utf8');
+  serviceFiles.forEach(f => {
+    const svcUrl = `https://aidigitools.tech/services/${f}`;
+    if (!llms.includes(svcUrl)) {
+      throw new Error(`llms.txt missing deep link to ${svcUrl}`);
+    }
+    if (!llmsFull.includes(svcUrl)) {
+      throw new Error(`llms-full.txt missing deep link to ${svcUrl}`);
+    }
+  });
+  if (/\(Pricing:\s*Rs\.\s*280\)/i.test(llms) || /\(Pricing:\s*Rs\.\s*\d+,\)/i.test(llms)) {
+    throw new Error('llms.txt contains malformed or exchange-rate pricing extracted from body copy');
   }
 });
 

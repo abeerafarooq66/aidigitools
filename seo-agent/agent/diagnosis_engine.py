@@ -44,7 +44,8 @@ class DiagnosisEngine:
         discovery_report: Optional[Dict[str, Any]] = None,
         cwv_local_report: Optional[Dict[str, Any]] = None,
         gsc_report: Optional[Dict[str, Any]] = None,
-        link_graph_report: Optional[Dict[str, Any]] = None
+        link_graph_report: Optional[Dict[str, Any]] = None,
+        persist: bool = True
     ) -> Dict[str, Any]:
         """
         Gathers evidence across all systems, determines root causes, and ranks issues by impact.
@@ -192,12 +193,14 @@ class DiagnosisEngine:
             "issues": diagnosed_issues
         }
 
-        self._save_report(report)
+        if persist:
+            self._save_report(report)
         return report
 
     def _save_report(self, report: Dict[str, Any]):
-        DATA_DIR.mkdir(parents=True, exist_ok=True)
-        with open(DIAGNOSIS_OUTPUT_PATH, "w", encoding="utf-8") as f:
+        out_dir = self.root / "data"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        with open(out_dir / "technical_diagnosis_latest.json", "w", encoding="utf-8") as f:
             json.dump(report, f, indent=2, ensure_ascii=False)
 
 

@@ -240,7 +240,8 @@ class TestAutonomousSEOIntelligence(unittest.TestCase):
         diag = self.diagnosis_engine.diagnose_all_systems(
             discovery_report=mock_discovery,
             cwv_local_report=mock_cwv,
-            gsc_report=mock_gsc
+            gsc_report=mock_gsc,
+            persist=False
         )
 
         self.assertEqual(diag["status"], "ACTION_REQUIRED")
