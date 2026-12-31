@@ -27,18 +27,6 @@ Disallow: /*?*sort=
 Disallow: /*?*filter=
 Disallow: /*?*category=
 Disallow: /*?*price=
-Disallow: /*?*q=
-Disallow: /*?*search=
-Disallow: /*?*sort=
-Disallow: /*?*filter=
-Disallow: /*?*category=
-Disallow: /*?*price=
-Disallow: /*?*q=
-Disallow: /*?*search=
-Disallow: /*?*sort=
-Disallow: /*?*filter=
-Disallow: /*?*category=
-Disallow: /*?*price=
 Allow: /
 
 User-agent: Googlebot-Image
@@ -48,18 +36,6 @@ User-agent: Bingbot
 Disallow: /admin/
 Disallow: /private/
 Disallow: /data/previews/
-Disallow: /*?*q=
-Disallow: /*?*search=
-Disallow: /*?*sort=
-Disallow: /*?*filter=
-Disallow: /*?*category=
-Disallow: /*?*price=
-Disallow: /*?*q=
-Disallow: /*?*search=
-Disallow: /*?*sort=
-Disallow: /*?*filter=
-Disallow: /*?*category=
-Disallow: /*?*price=
 Disallow: /*?*q=
 Disallow: /*?*search=
 Disallow: /*?*sort=
@@ -79,36 +55,12 @@ Disallow: /*?*sort=
 Disallow: /*?*filter=
 Disallow: /*?*category=
 Disallow: /*?*price=
-Disallow: /*?*q=
-Disallow: /*?*search=
-Disallow: /*?*sort=
-Disallow: /*?*filter=
-Disallow: /*?*category=
-Disallow: /*?*price=
-Disallow: /*?*q=
-Disallow: /*?*search=
-Disallow: /*?*sort=
-Disallow: /*?*filter=
-Disallow: /*?*category=
-Disallow: /*?*price=
 Allow: /
 
 User-agent: Claude-SearchBot
 Disallow: /admin/
 Disallow: /private/
 Disallow: /data/previews/
-Disallow: /*?*q=
-Disallow: /*?*search=
-Disallow: /*?*sort=
-Disallow: /*?*filter=
-Disallow: /*?*category=
-Disallow: /*?*price=
-Disallow: /*?*q=
-Disallow: /*?*search=
-Disallow: /*?*sort=
-Disallow: /*?*filter=
-Disallow: /*?*category=
-Disallow: /*?*price=
 Disallow: /*?*q=
 Disallow: /*?*search=
 Disallow: /*?*sort=
@@ -127,36 +79,12 @@ Disallow: /*?*sort=
 Disallow: /*?*filter=
 Disallow: /*?*category=
 Disallow: /*?*price=
-Disallow: /*?*q=
-Disallow: /*?*search=
-Disallow: /*?*sort=
-Disallow: /*?*filter=
-Disallow: /*?*category=
-Disallow: /*?*price=
-Disallow: /*?*q=
-Disallow: /*?*search=
-Disallow: /*?*sort=
-Disallow: /*?*filter=
-Disallow: /*?*category=
-Disallow: /*?*price=
 Allow: /
 
 User-agent: Applebot
 Disallow: /admin/
 Disallow: /private/
 Disallow: /data/previews/
-Disallow: /*?*q=
-Disallow: /*?*search=
-Disallow: /*?*sort=
-Disallow: /*?*filter=
-Disallow: /*?*category=
-Disallow: /*?*price=
-Disallow: /*?*q=
-Disallow: /*?*search=
-Disallow: /*?*sort=
-Disallow: /*?*filter=
-Disallow: /*?*category=
-Disallow: /*?*price=
 Disallow: /*?*q=
 Disallow: /*?*search=
 Disallow: /*?*sort=
@@ -279,3 +207,4 @@ Allow: /.well-known/agent-card.json$
 
 # Sitemaps & Feeds
 Sitemap: https://aidigitools.tech/sitemap.xml
+

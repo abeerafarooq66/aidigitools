@@ -107,4 +107,39 @@
       return;
     }
   }, true);
+
+  // Privacy-safe form funnel tracking (zero PII: never reads or sends field values)
+  var startedForms = (typeof WeakSet === 'function') ? new WeakSet() : null;
+
+  function getFormMeta(formEl) {
+    return {
+      'form_id': formEl.id || formEl.getAttribute('name') || 'unnamed_form',
+      'form_role': formEl.getAttribute('role') || 'inquiry',
+      'page_path': window.location.pathname,
+      'transport_type': 'beacon'
+    };
+  }
+
+  document.addEventListener('focusin', function (e) {
+    var formEl = e.target && e.target.closest ? e.target.closest('form') : null;
+    if (!formEl) return;
+    if (startedForms) {
+      if (startedForms.has(formEl)) return;
+      startedForms.add(formEl);
+    } else {
+      if (formEl.getAttribute('data-ga-form-started') === '1') return;
+      formEl.setAttribute('data-ga-form-started', '1');
+    }
+    if (typeof gtag === 'function') {
+      gtag('event', 'form_start', getFormMeta(formEl));
+    }
+  }, true);
+
+  document.addEventListener('submit', function (e) {
+    var formEl = e.target && e.target.closest ? e.target.closest('form') : null;
+    if (!formEl) return;
+    if (typeof gtag === 'function') {
+      gtag('event', 'form_submit', getFormMeta(formEl));
+    }
+  }, true);
 })();
