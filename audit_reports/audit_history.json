@@ -736,5 +736,55 @@
         "msg": "Tool page tools/turnitin-student.html missing independent reseller transparency notice."
       }
     ]
+  },
+  {
+    "run_id": "run-2027-01-02_15-03-50_PKT",
+    "timestamp_pkt": "2027-01-02 15:03:50 PKT",
+    "health_score": 94,
+    "pages_scanned": 103,
+    "critical_count": 0,
+    "warning_count": 6,
+    "broken_links_count": 0,
+    "all_live_checks_passed": true,
+    "repairs_applied": false,
+    "repairs_rolled_back": false,
+    "issues": [
+      {
+        "file": "blog/cursor-ai-vs-github-copilot-comparison.html",
+        "severity": "WARNING",
+        "type": "quick_answer_length",
+        "msg": "Quick answer word count 173 outside [30, 85]"
+      },
+      {
+        "file": "blog/deepseek-r1-vs-chatgpt-plus-vs-claude-pro-comparison.html",
+        "severity": "WARNING",
+        "type": "quick_answer_length",
+        "msg": "Quick answer word count 149 outside [30, 85]"
+      },
+      {
+        "file": "blog/how-to-pay-for-midjourney-in-pakistan-without-credit-card.html",
+        "severity": "WARNING",
+        "type": "quick_answer_length",
+        "msg": "Quick answer word count 197 outside [30, 85]"
+      },
+      {
+        "file": "blog/runway-gen3-vs-capcut-pro-video-comparison.html",
+        "severity": "WARNING",
+        "type": "quick_answer_length",
+        "msg": "Quick answer word count 286 outside [30, 85]"
+      },
+      {
+        "file": "tools/deepseek-pro.html",
+        "severity": "WARNING",
+        "type": "reseller_disclosure_missing",
+        "msg": "Tool page tools/deepseek-pro.html missing independent reseller transparency notice."
+      },
+      {
+        "file": "tools/turnitin-student.html",
+        "severity": "WARNING",
+        "type": "reseller_disclosure_missing",
+        "msg": "Tool page tools/turnitin-student.html missing independent reseller transparency notice."
+      }
+    ]
   }
 ]
